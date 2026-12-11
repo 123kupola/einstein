@@ -1,0 +1,29 @@
+---
+interface Props {
+	videoId: string;
+	title: string;
+	badge?: string;
+}
+
+const { videoId, title, badge = 'Unlisted Preview · R&D Walkthrough' } = Astro.props;
+const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`;
+---
+
+<div class="yt-card not-content">
+	<div class="yt-card-header">
+		<strong>{title}</strong>
+		<span class="yt-card-badge">{badge}</span>
+	</div>
+	<div class="yt-frame-wrap">
+		<iframe
+			src={embedUrl}
+			title={title}
+			width="1280"
+			height="720"
+			loading="lazy"
+			allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+			referrerpolicy="strict-origin-when-cross-origin"
+			allowfullscreen
+		></iframe>
+	</div>
+</div>

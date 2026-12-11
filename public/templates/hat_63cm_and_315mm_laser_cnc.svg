@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1420mm" height="860mm" viewBox="0 0 1420 860">
+  <!--
+    ONLY ONE / SAMO ENA — 1:1 MILLIMETER-CALIBRATED OPEN-HARDWARE CUT FILE (1 SVG unit = 1.000 mm)
+    Red (#ff0000, 0.2mm stroke)  = Outer 1:1 laser / CNC / sheet-press cut paths
+    Blue (#0055ff, 0.25mm stroke) = Reference labels & 100.00 x 100.00 mm calibration check square
+  -->
+  <g id="Calibration_100mm_Square" stroke="#0055ff" stroke-width="0.3" fill="none">
+    <rect x="30" y="30" width="100.000" height="100.000"/>
+    <text x="34" y="82" fill="#0055ff" font-family="monospace" font-size="7">100.00 x 100.00 mm CHECK</text>
+  </g>
+
+  <g id="Tile_A_630mm_Standard" stroke="#ff0000" stroke-width="0.25" fill="none">
+    <polygon points="207.500,425.466 50.000,516.399 102.500,607.332 312.500,607.332 365.000,516.399 522.500,607.332 680.000,516.399 627.500,425.466 522.500,425.466 522.500,243.601 365.000,152.668 312.500,243.601 207.500,243.601"/>
+    <text x="315" y="382" fill="#0055ff" stroke="none" font-family="monospace" font-size="11">TILE A (630.0 x 454.7 mm · ~87%)</text>
+  </g>
+
+  <g id="Tile_B_630mm_Mirror" stroke="#ff0000" stroke-width="0.25" fill="none">
+    <polygon points="1212.500,425.466 1370.000,516.399 1317.500,607.332 1107.500,607.332 1055.000,516.399 897.500,607.332 740.000,516.399 792.500,425.466 897.500,425.466 897.500,243.601 1055.000,152.668 1107.500,243.601 1212.500,243.601"/>
+    <text x="995" y="382" fill="#0055ff" stroke="none" font-family="monospace" font-size="11">MIRROR TILE B (630.0 x 454.7 mm · ~13%)</text>
+  </g>
+
+  <g id="Tile_A_315mm_HalfScale" stroke="#ff0000" stroke-width="0.25" fill="none">
+    <polygon points="286.250,742.733 207.500,788.200 233.750,833.666 338.750,833.666 365.000,788.200 443.750,833.666 522.500,788.200 496.250,742.733 443.750,742.733 443.750,651.801 365.000,606.334 338.750,651.801 286.250,651.801"/>
+    <text x="315" y="722" fill="#0055ff" stroke="none" font-family="monospace" font-size="9">HALF-SCALE A (315.0 mm)</text>
+  </g>
+
+  <g id="Tile_B_315mm_HalfScale_Mirror" stroke="#ff0000" stroke-width="0.25" fill="none">
+    <polygon points="898.750,742.733 977.500,788.200 951.250,833.666 846.250,833.666 820.000,788.200 741.250,833.666 662.500,788.200 688.750,742.733 741.250,742.733 741.250,651.801 820.000,606.334 846.250,651.801 898.750,651.801"/>
+    <text x="765" y="722" fill="#0055ff" stroke="none" font-family="monospace" font-size="9">HALF-SCALE MIRROR B (315.0 mm)</text>
+  </g>
+</svg>

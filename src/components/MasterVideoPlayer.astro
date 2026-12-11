@@ -1,0 +1,34 @@
+---
+interface Props {
+	src?: string;
+	title?: string;
+}
+
+const {
+	src = '/videos/einstein_master_showcase.mp4',
+	title = 'ein·stein Master Showcase (01:12) — From 2-Hole Wooden Ruler & 8 mm Bricks to Domes, Spheres & 4D Geometry',
+} = Astro.props;
+---
+
+<div class="yt-card not-content">
+	<div class="yt-card-header">
+		<strong>{title}</strong>
+		<span class="yt-card-badge">Master Supercut · 6 Chapters</span>
+	</div>
+	<div class="yt-frame-wrap">
+		<video
+			src={src}
+			controls
+			autoplay
+			muted
+			loop
+			playsinline
+			preload="metadata"
+			width="1280"
+			height="720"
+			style="width:100%;height:100%;object-fit:cover;display:block;"
+		>
+			Your browser does not support HTML5 video. <a href={src}>Download the MP4 showcase</a>.
+		</video>
+	</div>
+</div>

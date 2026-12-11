@@ -1,0 +1,15 @@
+# Build output & caches
+dist/
+.astro/
+node_modules/
+.vercel/
+
+# OS & editor files
+.DS_Store
+*.log
+npm-debug.log*
+
+# Local environment secrets
+.env
+.env.*
+!.env.example
