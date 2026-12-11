@@ -3,6 +3,16 @@
   "framework": "astro",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/overview/why-one-tile/:path*", "destination": "/", "statusCode": 301 },
+    { "source": "/diy/printable-templates/:path*", "destination": "/#methods", "statusCode": 301 },
+    { "source": "/diy/wooden-ruler-mold/:path*", "destination": "/#jig", "statusCode": 301 },
+    { "source": "/diy/pin-jig-and-laying/:path*", "destination": "/#pour", "statusCode": 301 },
+    { "source": "/school-3d/brick-multimaterial-kit/:path*", "destination": "/#bricks", "statusCode": 301 },
+    { "source": "/domes/123kupola-architecture/:path*", "destination": "/#goal", "statusCode": 301 },
+    { "source": "/lab/falsification-experiments/:path*", "destination": "/#proven", "statusCode": 301 },
+    { "source": "/support/front-seat-roadmap/:path*", "destination": "/#goal", "statusCode": 301 }
+  ],
   "headers": [
     {
       "source": "/templates/(.*)",

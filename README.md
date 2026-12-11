@@ -36,23 +36,25 @@ We didn't invent this 2023 geometry — we are builders turning brand-new mathem
 
 Drive one nail, tie a pencil to a `31.5 cm` string, draw a circle, walk the same radius around the rim six times into a hexagon, connect every second point into a 6-point star, and use the `10.5 cm` (`1/3` radius) star crossing to step out the final corners. Cut the shape once from thin plywood — **flip it over** and you also have the mirror template.
 
-![String & nail 4-step mold layout](src/assets/mold_01_string_method_steps.png)
+![String & nail Step 1: 31.5 cm circle & hexagon walk](src/assets/slides/string_01_circle_hexagon.png)
+
+![String & nail Step 3: locking all 13 corners with 10.5 cm steps](src/assets/slides/string_03_all_13_corners.png)
 
 ### B & C · Protractor Walk, 2-Hole Wooden Ruler & `30°/45°` Wooden Mold Box
 
 Prefer a ruler and protractor on paper, or a miter saw in the shop? Only **three edge lengths** (`105 mm`, `181.9 mm`, `210 mm` at full `63 cm` patio scale) and **two miter-saw angles (`30°` and `45°`)** appear around the entire 13-sided box:
 
-![2-hole wooden ruler compass and wooden mold walls](src/assets/annotated_18_wooden_trammel_mold_preview.png)
+![Cut list of all 7 strip sizes using 30 and 45 degree miter cuts](src/assets/slides/jig_03_seven_strip_profiles.png)
 
-![Cut list blueprint for all 13 mold wall strips using 30 and 45 degree miter cuts](src/assets/mold_04_wall_strips_cutlist_blueprint.png)
+![Assembly map showing where all 13 wall strips sit around Mold A](src/assets/slides/jig_04_mold_a_assembly.png)
 
-_(See the interactive 13-edge protractor walk & casting steps on **[einstein.smilepowered.org](https://einstein.smilepowered.org#protractor)**.)_
+_(See all 5 sequential high-res mold slides, the interactive 13-edge protractor walk, and workshop safety rules on **[einstein.smilepowered.org](https://einstein.smilepowered.org#jig)**.)_
 
 ### D · Classrooms, Kids & Popular `8 mm` Toy Bricks
 
 Because six walls of the tile run at `30° / 60°` diagonals, they cannot snap onto a square studded baseplate. Instead, `13` small 3D-printed top-clip corners press **downward from above** onto `13` standard straight `8 mm` bricks on any flat table, while `1×1` bricks act as reusable spacers.
 
-[![8 mm brick mold and multi-color mosaic](src/assets/mold_09_8mm_brick_multimaterial_school_kit.png)](https://youtu.be/MSTWPAa8XBE)
+[![8 mm brick mold with 13 top-clip corners](src/assets/slides/brick_01_top_clutch_mold.png)](https://youtu.be/MSTWPAa8XBE)
 
 ▶ **[Watch the 02:15 brick mold & 61-tile mosaic walkthrough on YouTube](https://youtu.be/MSTWPAa8XBE)**
 

@@ -1,17 +1,117 @@
 ---
-import { Image } from 'astro:assets';
 import ColibriLayout from '../layouts/ColibriLayout.astro';
 import VideoPlayer from '../components/MasterVideoPlayer.astro';
 import YouTubeEmbed from '../components/YouTubeEmbed.astro';
 import ProtractorWalk from '../components/ProtractorWalk.astro';
+import ImageCarousel from '../components/ImageCarousel.astro';
 
-import imgString from '../assets/mold_01_string_method_steps.png';
-import imgRuler from '../assets/annotated_18_wooden_trammel_mold_preview.png';
-import imgCutlist from '../assets/mold_04_wall_strips_cutlist_blueprint.png';
-import imgBrick from '../assets/mold_09_8mm_brick_multimaterial_school_kit.png';
 import imgGoalPoster from '../assets/custom_floor_goal_poster.png';
 
+import str01 from '../assets/slides/string_01_circle_hexagon.png';
+import str02 from '../assets/slides/string_02_star_knot.png';
+import str03 from '../assets/slides/string_03_all_13_corners.png';
+import str04 from '../assets/slides/string_04_flip_mirror.png';
+
+import jig01 from '../assets/slides/jig_01_two_hole_ruler.png';
+import jig02 from '../assets/slides/jig_02_miter_fence_rule.png';
+import jig03 from '../assets/slides/jig_03_seven_strip_profiles.png';
+import jig04 from '../assets/slides/jig_04_mold_a_assembly.png';
+import jig05 from '../assets/slides/jig_05_mold_b_mirror.png';
+
+import brk01 from '../assets/slides/brick_01_top_clutch_mold.png';
+import brk02 from '../assets/slides/brick_02_vgroove_hinge.png';
+import brk03 from '../assets/slides/brick_03_scale_ladder.png';
+import brk04 from '../assets/slides/brick_04_sun_mosaic.png';
+
 const DONATE = 'https://revolut.me/clawdie';
+const NOTIFY = 'https://github.com/123kupola/einstein/issues';
+
+const stringSlides = [
+	{
+		img: str01,
+		pill: 'Circle & rim',
+		caption: '31.5 CM CIRCLE & 6-STEP HEXAGON WALK',
+		alt: 'Step 1 of string method: 31.5 cm circle and 6 hexagon rim marks',
+	},
+	{
+		img: str02,
+		pill: 'Star & knot',
+		caption: '6-POINT STAR & AUTOMATIC 10.5 CM KNOT',
+		alt: 'Step 2 of string method: 6-point star crossings and 10.5 cm string knot',
+	},
+	{
+		img: str03,
+		pill: '13 corners',
+		caption: 'FIVE 10.5 CM STEPS LOCK ALL 13 CORNERS',
+		alt: 'Step 3 of string method: stepping five 10.5 cm segments to lock all 13 corners',
+	},
+	{
+		img: str04,
+		pill: 'Flip mirror',
+		caption: 'CUT ONE TEMPLATE — FLIP FOR MIRROR MOLD B',
+		alt: 'Step 4 of string method: flipping one plywood template over for Mirror Mold B',
+	},
+];
+
+const jigSlides = [
+	{
+		img: jig01,
+		pill: '2-hole ruler',
+		caption: 'DRILL Ø5 MM HOLES AT 0, 105 & 315 MM',
+		alt: '2-hole wooden ruler compass with holes at 0, 105 and 315 mm',
+	},
+	{
+		img: jig02,
+		pill: 'Miter rule',
+		caption: '(+) OUTWARD MITERS VS. (-) INWARD V-NOTCH SPEARS',
+		alt: 'How to cut +30/+45 outward miters vs -30/-45 inward V-notch spear cuts against the saw fence',
+	},
+	{
+		img: jig03,
+		pill: '7 strip sizes',
+		caption: 'TRUE-SCALE PROFILES OF ALL 7 STRIP PARTS',
+		alt: 'True-proportion profiles and inner/outer lengths of all 7 mold wall strips',
+	},
+	{
+		img: jig04,
+		pill: 'Mold A map',
+		caption: 'WHERE ALL 13 STRIPS SIT AROUND MOLD A (~6 IN 7)',
+		alt: 'Color-coded assembly placement map of all 13 wall strips around Mold A',
+	},
+	{
+		img: jig05,
+		pill: 'Mirror B map',
+		caption: 'SAME 7 STRIP SIZES FLIPPED FOR MIRROR MOLD B (~1 IN 7)',
+		alt: 'Color-coded assembly placement map for Mirror Mold B using the same 7 strip sizes',
+	},
+];
+
+const brickSlides = [
+	{
+		img: brk01,
+		pill: 'Top-clip mold',
+		caption: '13 STRAIGHT 8 MM BRICKS + 13 TOP-CLIP CORNERS',
+		alt: '13 straight 8 mm toy bricks joined from above by 13 3D-printed top-clip corners',
+	},
+	{
+		img: brk02,
+		pill: 'Flex & spacers',
+		caption: 'FLEXIBLE V-GROOVE BASE + REUSABLE 1×1 SPACERS',
+		alt: 'Cross-section of rigid colored facets over a flexible V-groove base plus 1x1 brick spacer',
+	},
+	{
+		img: brk03,
+		pill: 'Scale ladder',
+		caption: '19.2 CM DESK SCALE UP TO 63 CM PATIO PAVERS',
+		alt: 'Modular 8.00 mm scale ladder from 19.2 cm classroom tiles up to 63 cm patio slabs',
+	},
+	{
+		img: brk04,
+		pill: '61-tile mosaic',
+		caption: 'SOLID-COLOR 61-TILE CLASSROOM SUN (ZERO PAINT)',
+		alt: 'Completed 61-tile multi-color 3D-printed classroom sun mosaic spaced with 1x1 bricks',
+	},
+];
 
 const walkRows = [
 	['1', '90.9', '45.5', 'left 90°'],
@@ -39,8 +139,8 @@ const walkRows = [
 					<p class="eyebrow">EIN STEIN = ONE STONE · SAMO ENA PLOŠČICA</p>
 					<h1 class="hero-title">One tile.<br /><em>A floor that never repeats.</em></h1>
 					<p class="lead">
-						One 13-sided shape covers any floor without ever making the same pattern twice.
-						Make the mold yourself this weekend: a pencil, a string, a few wooden strips. Everything here is free.
+						One 13-sided shape covers a floor without ever making the same pattern twice.
+						Make a test mold yourself this weekend: a pencil, a string, a few wooden strips. All plans and 1:1 templates are free.
 					</p>
 					<div class="hero-cta-row">
 						<a class="btn btn-primary" href="#methods">Build the mold ↓</a>
@@ -65,7 +165,7 @@ const walkRows = [
 		</div>
 	</section>
 
-	<!-- PICK A METHOD -->
+	<!-- PICK A METHOD + HOW FAR THIS IS PROVEN -->
 	<section id="methods" class="band band-light">
 		<div class="container">
 			<p class="eyebrow">STEP 0 · PICK YOUR METHOD</p>
@@ -77,6 +177,22 @@ const walkRows = [
 				<a class="method-card" href="#bricks"><span class="m-num">D</span><strong>Toy bricks</strong><small>Kids &amp; classrooms. 19.2 cm.</small></a>
 			</div>
 			<p class="hint">No time? <a href="/templates/hat_63cm_tile_A_1to1_A4_tiled.pdf" download>Print the 1:1 template</a> instead and skip to <a href="#jig">C</a>.</p>
+
+			<!-- HOW FAR THIS IS PROVEN -->
+			<div id="proven" class="proof-box">
+				<div class="proof-head">
+					<span class="mono-kicker" style="margin:0;">HOW FAR THIS IS PROVEN TODAY</span>
+					<span class="proof-sub">What is verified vs. what you should test before building a large patio</span>
+				</div>
+				<div class="proof-grid">
+					<div class="proof-item"><span class="badge ok">PROVEN</span><span><strong>13-sided tile geometry</strong> — exact 2023 monotile math &amp; closed seams</span></div>
+					<div class="proof-item"><span class="badge ok">PROVEN</span><span><strong>1:1 printable &amp; CNC templates</strong> — verified against 100.0 mm scale bar</span></div>
+					<div class="proof-item"><span class="badge mid">BENCH-VERIFIED</span><span><strong>String, protractor, 30°/45° wood &amp; 8 mm brick layouts</strong> — CAD &amp; workshop scale</span></div>
+					<div class="proof-item"><span class="badge wait">NOT TESTED YET</span><span><strong>Outdoor winter frost &amp; freeze-thaw</strong> — cast 1 tile &amp; winter-test first</span></div>
+					<div class="proof-item"><span class="badge wait">NOT TESTED YET</span><span><strong>Vehicle / structural load-bearing</strong> — pedestrian / garden tests pending</span></div>
+					<div class="proof-item"><span class="badge wait">SIMULATION ONLY</span><span><strong>12 m (809-tile) custom-artwork floors</strong> — software simulation, not built yet</span></div>
+				</div>
+			</div>
 		</div>
 	</section>
 
@@ -91,10 +207,12 @@ const walkRows = [
 					<li><span class="rule-num">02</span><div><strong>Walk the string around the rim</strong><p>Same string length, step it around the circle 6 times. You now have 6 points (a hexagon).</p></div></li>
 					<li><span class="rule-num">03</span><div><strong>Draw the star</strong><p>Join every second point → two triangles (a 6-point star). The crossings are 3 more corners.</p></div></li>
 					<li><span class="rule-num">04</span><div><strong>Knot the string at 10.5 cm</strong><p>Where the star line crosses a spoke is exactly ⅓ of the radius. Use that short length to step out the last 5 corners.</p></div></li>
-					<li><span class="rule-num">05</span><div><strong>Join corners, cut once</strong><p>Connect all 13 corners, cut from 4 mm plywood, write “TOP” on it. Flip it over and you have the mirror tile.</p></div></li>
+					<li><span class="rule-num">05</span><div><strong>Join corners, cut once</strong><p>Connect all 13 corners, cut from 4 mm plywood, write &ldquo;TOP&rdquo; on it. Flip it over and you have the mirror tile.</p></div></li>
 				</ol>
 			</div>
-			<div class="figure-frame"><Image src={imgString} alt="String method: circle, hexagon, star, 13 corners" /><div class="figure-cap">STRING METHOD · 4 STEPS ON ONE SHEET</div></div>
+			<div>
+				<ImageCarousel label="STRING & NAIL · 4 SEQUENTIAL STEPS" slides={stringSlides} />
+			</div>
 		</div>
 	</section>
 
@@ -125,46 +243,56 @@ const walkRows = [
 			<div class="grid-2">
 				<div>
 					<ol class="rule-steps">
-						<li><span class="rule-num">01</span><div><strong>Make the 2-hole ruler</strong><p>Scrap wooden slat. Drill Ø5 mm holes at 0, 105 and 315 mm. Nail through hole 0 = compass.</p></div></li>
+						<li><span class="rule-num">01</span><div><strong>Make the 2-hole ruler</strong><p>Scrap wooden slat. Drill Ø5 mm holes at 0, 105 and 315 mm. Nail through hole 0 = zero-stretch compass.</p></div></li>
 						<li><span class="rule-num">02</span><div><strong>Mark the shape on melamine</strong><p>Use method A or your printed template. Trace with a sharp pencil.</p></div></li>
-						<li><span class="rule-num">03</span><div><strong>Cut 13 strips (25 × 15 mm)</strong><p>About 2.6 m of batten. Follow the cut list. 90° corners = two 45° cuts; 120° corners = two 30° cuts.</p></div></li>
-						<li><span class="rule-num">04</span><div><strong>Dry-fit, then glue &amp; screw</strong><p>Inside edges sit on your pencil line. Check every corner before glue. Seal joints with silicone.</p></div></li>
-						<li><span class="rule-num">05</span><div><strong>Build the mirror box</strong><p>Same strips, traced from the flipped template. You need about 1 mirror tile per 7.</p></div></li>
+						<li><span class="rule-num">03</span><div><strong>Cut 13 strips (25 × 15 mm)</strong><p>About 2.15 m of batten per box. Hold the inner face against the fence: <code>+</code> flares outward, <code>-</code> pokes into the 4 inward notches.</p></div></li>
+						<li><span class="rule-num">04</span><div><strong>Dry-fit, then glue &amp; screw</strong><p>Clamp all 13 strips snug around your plywood cutout first. Check every miter before screws, then seal joints with silicone.</p></div></li>
+						<li><span class="rule-num">05</span><div><strong>Build the mirror box</strong><p>Flip the template over and flip skewed strips end-for-end. You need roughly 1 mirror tile per 7.</p></div></li>
 					</ol>
 					<div class="spec-table-wrap" style="margin-top:20px;">
 						<table class="spec-table">
-							<thead><tr><th>Part</th><th>Qty</th><th>Inner</th><th>Miter L / R</th></tr></thead>
+							<thead><tr><th>Part</th><th>Qty</th><th>Inner (mm)</th><th>Outer (mm)</th><th>Miter L / R</th></tr></thead>
 							<tbody>
-								<tr><td>D1</td><td>1</td><td>208.0</td><td>45° / 30°</td></tr>
-								<tr><td>S1</td><td>2</td><td>105.0</td><td>45° / 30°</td></tr>
-								<tr><td>S2</td><td>2</td><td>103.2</td><td>30° / 30°</td></tr>
-								<tr><td>S3</td><td>2</td><td>101.9</td><td>45° / 30°</td></tr>
-								<tr><td>L1</td><td>2</td><td>181.9</td><td>45° / 45°</td></tr>
-								<tr><td>L2</td><td>2</td><td>180.1</td><td>45° / 45°</td></tr>
-								<tr><td>L3</td><td>2</td><td>179.9</td><td>30° / 45°</td></tr>
+								<tr><td>D1</td><td>1×</td><td>210.0</td><td>238.9</td><td>+30° / +30°</td></tr>
+								<tr><td>S1</td><td>2×</td><td>105.0</td><td>144.4</td><td>+45° / +30°</td></tr>
+								<tr><td>S2</td><td>2×</td><td>105.0</td><td>115.6</td><td>+45° / -30°</td></tr>
+								<tr><td>S3</td><td>2×</td><td>105.0</td><td>94.4</td><td>+30° / -45°</td></tr>
+								<tr><td>L1</td><td>2×</td><td>181.9</td><td>221.3</td><td>+30° / +45°</td></tr>
+								<tr><td>L2</td><td>2×</td><td>181.9</td><td>192.5</td><td>-30° / +45°</td></tr>
+								<tr><td>L3</td><td>2×</td><td>181.9</td><td>171.3</td><td>-45° / +30°</td></tr>
 							</tbody>
 						</table>
 					</div>
 				</div>
-				<div style="display:flex;flex-direction:column;gap:16px;">
-					<div class="figure-frame"><Image src={imgRuler} alt="Wooden ruler mold build storyboard" /><div class="figure-cap">2-HOLE RULER → MOLD BOX</div></div>
-					<div class="figure-frame"><Image src={imgCutlist} alt="Cut list blueprint for 13 wall strips" /><div class="figure-cap">CUT LIST · LENGTHS IN MM</div></div>
+				<div>
+					<ImageCarousel label="WOODEN MOLD BOX · 5 HIGH-RES SLIDES" slides={jigSlides} />
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- CAST -->
-	<section class="band band-light">
+	<!-- CAST & SAFETY -->
+	<section id="pour" class="band band-light">
 		<div class="container">
-			<p class="eyebrow">THEN · POUR &amp; LAY</p>
+			<p class="eyebrow">THEN · POUR, LAY &amp; STAY SAFE</p>
 			<h2 class="section-title">Pour, wait, pop out.</h2>
 			<div class="grid-3">
-				<div class="card"><span class="mono-kicker">01 · PREP</span><p>Oil the mold. Fiberglass mesh halfway up so the narrow waist doesn't crack.</p></div>
-				<div class="card"><span class="mono-kicker">02 · POUR</span><p>30–40 mm concrete. Tap the sides or run a sander along the walls for 30 s to release bubbles.</p></div>
-				<div class="card"><span class="mono-kicker">03 · LAY</span><p>Demold after 48 h. Lay from the center outward with 3.5 mm spacers. Gloves &amp; mask: wet cement burns.</p></div>
+				<div class="card"><span class="mono-kicker">01 · PREP</span><p>Lightly oil the mold. Lay alkali-resistant fiberglass mesh halfway up so the narrow waist resists cracking.</p></div>
+				<div class="card"><span class="mono-kicker">02 · POUR</span><p>30–40 mm low-water concrete. Tap the sides or press an orbital sander (no pad) along the walls for 30 s to release air bubbles.</p></div>
+				<div class="card"><span class="mono-kicker">03 · LAY</span><p>Demold after 48 h and damp-cure. Lay outward from a center tile with 3.5 mm spacers (~6 Tile A per 1 Mirror Tile B).</p></div>
 			</div>
-			<div class="dl-strip" style="margin-top:28px;">
+
+			<div class="safety-box">
+				<span class="mono-kicker" style="color:#b45309;margin-bottom:6px;">BEFORE YOU CUT OR POUR · FOUR WORKSHOP RULES</span>
+				<ul>
+					<li><strong>Wet cement &amp; lime burn skin (pH 12–13):</strong> wear waterproof nitrile gloves and eye protection whenever mixing or pouring.</li>
+					<li><strong>Sawing &amp; dry-mix dust:</strong> wear an FFP2/FFP3 dust mask and hearing/eye protection when cutting wood, plywood, or dry concrete.</li>
+					<li><strong>Mold release &amp; sealants:</strong> apply release agents and silicone in a ventilated area away from heat or flames, following the label.</li>
+					<li><strong>Winter-test one tile first:</strong> cast a single test paver and leave it outside through rain and frost before committing to a full patio.</li>
+				</ul>
+			</div>
+
+			<div class="dl-strip" style="margin-top:26px;">
 				<a class="dl-tile featured" href="/templates/hat_63cm_tile_A_1to1_A4_tiled.pdf" download><strong>63 cm tile</strong><small>A4 pages, 1:1</small><span class="dl-foot"><span>PDF</span><span>↓</span></span></a>
 				<a class="dl-tile" href="/templates/hat_63cm_tile_B_mirror_1to1_A4_tiled.pdf" download><strong>63 cm mirror</strong><small>A4 pages, 1:1</small><span class="dl-foot"><span>PDF</span><span>↓</span></span></a>
 				<a class="dl-tile" href="/templates/hat_315mm_halfscale_AB_1to1_A4.pdf" download><strong>31.5 cm pair</strong><small>Test size</small><span class="dl-foot"><span>PDF</span><span>↓</span></span></a>
@@ -176,22 +304,24 @@ const walkRows = [
 
 	<!-- D: BRICKS -->
 	<section id="bricks" class="band band-dark">
-		<div class="container grid-2" style="align-items:center;">
-			<div>
-				<p class="eyebrow">METHOD D · TOY BRICKS</p>
-				<h2 class="section-title">Snap a mold from bricks you already own.</h2>
-				<p class="lead">13 standard 8 mm bricks + 13 small 3D-printed corners that clip on from above. 1×1 bricks work as spacers, then pop out to build on top.</p>
-				<p class="lead" style="margin:0;">Print tiles in solid colors and you get a mosaic with zero paint.</p>
-			</div>
-			<div style="display:flex;flex-direction:column;gap:16px;">
-				<YouTubeEmbed videoId="MSTWPAa8XBE" title="BRICK MOLD & 61-TILE MOSAIC" badge="02:15" />
-				<div class="figure-frame"><Image src={imgBrick} alt="Toy brick mold with clip-on corners" /></div>
+		<div class="container">
+			<div class="grid-2" style="align-items:start;">
+				<div>
+					<p class="eyebrow">METHOD D · TOY BRICKS &amp; 3D PRINTING</p>
+					<h2 class="section-title">Snap a mold from bricks you already own.</h2>
+					<p class="lead">13 standard 8 mm straight bricks + 13 small 3D-printed corners that clip on from above on any flat table. 1×1 bricks work as reusable spacers, then pop out to build on top.</p>
+					<p class="lead" style="margin-bottom:22px;">Print tiles in solid filament colors with flexible V-groove hinges and you get a durable classroom mosaic with zero paint.</p>
+					<YouTubeEmbed videoId="MSTWPAa8XBE" title="BRICK MOLD & 61-TILE MOSAIC" badge="02:15" />
+				</div>
+				<div>
+					<ImageCarousel label="8 MM BRICK SYSTEM · 4 HIGH-RES SLIDES" slides={brickSlides} />
+				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- OUR GOAL + DONATE -->
-	<section class="band band-light">
+	<!-- OUR GOAL + ATTRIBUTION + DONATE -->
+	<section id="goal" class="band band-light">
 		<div class="container grid-2" style="align-items:center;">
 			<div>
 				<VideoPlayer
@@ -212,13 +342,18 @@ const walkRows = [
 					Where we want to take this:<span class="muted-line">pre-sorted motif crates &amp; real floors.</span>
 				</h2>
 				<p class="lead">
-					We didn&rsquo;t invent this 13-sided shape — mathematicians discovered it in 2023. Because it&rsquo;s so new, practical real-world tooling around it barely exists yet.
+					<strong>Attribution:</strong> The 13-sided <em>einstein</em> (&ldquo;Hat&rdquo;) monotile was discovered in 2023 by
+					<strong>David Smith, Joseph Samuel Myers, Craig S. Kaplan, and Chaim Goodman-Strauss</strong>
+					(<em>&ldquo;An aperiodic monotile&rdquo;</em>). What we added here are the open-source workshop methods: the string-and-star layout, 13-step protractor walk, 30°/45° miter-saw mold box, and 8 mm top-clip brick frame.
 				</p>
 				<p class="lead">
-					Right now, these 809-tile 12 m floors exist <strong>only in our computer simulations</strong>. We&rsquo;re figuring out how to keep DIY molds 100% free and open-source while gathering enough resources for the next dev cycle: physical tile tests, pre-sorted motif crates, and real custom floors.
+					Right now, the 809-tile 12 m custom floors on the left exist <strong>only in our computer simulations</strong>. We&rsquo;re keeping all DIY mold plans free while gathering community support for the next R&amp;D cycle: winter durability tests, durable molds, and pre-sorted motif crates.
 				</p>
-				<a class="btn btn-primary" href={DONATE} rel="noopener">Donate ♥</a>
-				<p class="hint" style="margin-top:16px;">Donations fund physical workshop tests and next-cycle R&amp;D. No products are sold or shipped yet, and all DIY templates stay free (BSD-3-Clause).</p>
+				<div class="hero-cta-row" style="margin:18px 0 0 0;">
+					<a class="btn btn-primary" href={DONATE} rel="noopener">Donate ♥</a>
+					<a class="btn btn-ghost-light" href={NOTIFY} rel="noopener">Questions / Follow R&amp;D on GitHub →</a>
+				</div>
+				<p class="hint" style="margin-top:14px;">Donations fund physical workshop tests and next-cycle tooling. No products are sold or shipped yet, and all DIY templates stay free (BSD-3-Clause).</p>
 			</div>
 		</div>
 	</section>
@@ -240,5 +375,22 @@ const walkRows = [
 	.spec-light th, .spec-light td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #e3eaf4; }
 	.spec-light th { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--blue-500); }
 	.card p { margin: 6px 0 0; color: var(--ink-body); }
-	@media (max-width: 1040px) { .method-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+	.proof-box { margin-top: 26px; background: #fff; border: 1.5px solid var(--card-border); border-radius: 16px; padding: 20px 22px; }
+	.proof-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+	.proof-sub { font-size: .88rem; color: var(--ink-muted); }
+	.proof-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; font-size: .92rem; color: var(--ink-body); }
+	.proof-item { display: flex; align-items: baseline; gap: 10px; }
+	.badge { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: .08em; padding: 3px 8px; border-radius: 6px; white-space: nowrap; flex-shrink: 0; }
+	.badge.ok { background: rgba(16, 185, 129, 0.14); color: #047857; }
+	.badge.mid { background: rgba(58, 122, 254, 0.13); color: #1d4ed8; }
+	.badge.wait { background: rgba(245, 158, 11, 0.16); color: #b45309; }
+
+	.safety-box { margin-top: 20px; background: #fffbf2; border: 1.5px solid #f3d28c; border-left: 5px solid var(--amber-500); border-radius: 14px; padding: 18px 22px; }
+	.safety-box ul { margin: 6px 0 0; padding-left: 18px; color: var(--ink-body); font-size: .92rem; }
+	.safety-box li + li { margin-top: 6px; }
+
+	@media (max-width: 1040px) {
+		.method-grid, .proof-grid { grid-template-columns: 1fr; }
+	}
 </style>
