@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Repository funding links — enables the "Sponsor" button on GitHub
+# When GitHub Sponsors is enabled later, uncomment:
+# github: [samob]
+
+custom: ["https://revolut.me/clawdie", "https://einstein.smilepowered.org"]
