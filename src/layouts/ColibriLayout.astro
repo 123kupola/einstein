@@ -1,0 +1,107 @@
+---
+import '../styles/colibri.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = 'ein·stein · Only 1 Tile — Open DIY Molds, 8mm Brick Kits & 123kupola Domes',
+	description = 'One 13-sided einstein Hat monotile (German ein Stein = "one stone" · Samo ena ploščica). Zero repeating floor patterns. 100% free BSD-3-Clause DIY templates, 8.00 mm classroom brick kits, 123kupola dome floors, and Founding Front-Seat backing.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link
+			rel="preload"
+			href="/fonts/JetBrainsMono-Regular.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
+		<link
+			rel="preload"
+			href="/fonts/JetBrainsMono-Bold.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://einstein.smilepowered.org/" />
+		<meta property="og:image" content="https://einstein.smilepowered.org/og-image.png" />
+		<meta name="twitter:card" content="summary_large_image" />
+	</head>
+	<body>
+		<header class="topbar">
+			<div class="topbar-inner">
+				<a class="brand-link" href="#top">
+					<svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+						<polygon
+							points="18,12 31,12 37,22 49,22 55,33 48,45 36,45 30,54 18,54 12,44 19,33 10,27 10,17"
+							fill="rgba(58,122,254,0.22)"
+							stroke="#5b9cff"
+							stroke-width="3.2"
+							stroke-linejoin="round"
+						/>
+						<circle cx="31" cy="12" r="2.6" fill="#5b9cff" />
+						<circle cx="55" cy="33" r="2.6" fill="#5b9cff" />
+						<circle cx="18" cy="54" r="2.6" fill="#5b9cff" />
+					</svg>
+					<span class="brand-text">EIN·STEIN <span>·</span> ONLY 1 TILE</span>
+				</a>
+
+				<nav class="topnav" aria-label="Sections">
+					<a href="#string">String</a>
+					<a href="#protractor">Protractor</a>
+					<a href="#jig">Mold box</a>
+					<a href="#bricks">Toy bricks</a>
+				</nav>
+
+				<div class="topbar-actions">
+					<a class="btn btn-sm btn-primary" href="https://revolut.me/clawdie" rel="noopener">Donate ♥</a>
+				</div>
+			</div>
+		</header>
+
+		<main id="top">
+			<slot />
+		</main>
+
+		<footer class="site-footer">
+			<div class="container">
+				<dl class="footer-meta">
+					<div>
+						<dt>Portal</dt>
+						<dd><a href="https://einstein.smilepowered.org">einstein.smilepowered.org</a></dd>
+					</div>
+					<div>
+						<dt>Open Commons · DIY</dt>
+						<dd><a href="https://github.com/samob/only-1-tile" rel="noopener">github.com/samob/only-1-tile</a></dd>
+					</div>
+					<div>
+						<dt>Geodesic Architecture</dt>
+						<dd><a href="https://github.com/123kupola" rel="noopener">github.com/123kupola</a></dd>
+					</div>
+					<div>
+						<dt>License &amp; Ethos</dt>
+						<dd>BSD-3-Clause · <a href="https://osa.smilepowered.org" rel="noopener">smilepowered.org</a></dd>
+					</div>
+				</dl>
+				<div class="footer-bottom">
+					<span>EIN·STEIN · ONE STONE · SAMO ENA PLOŠČICA</span>
+					<span>FREE · DIY FRIENDLY</span>
+				</div>
+			</div>
+		</footer>
+	</body>
+</html>

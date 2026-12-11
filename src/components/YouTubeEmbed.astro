@@ -5,16 +5,17 @@ interface Props {
 	badge?: string;
 }
 
-const { videoId, title, badge = 'Unlisted Preview · R&D Walkthrough' } = Astro.props;
+const { videoId, title, badge = 'FULL BUILD WALKTHROUGH · 02:15' } = Astro.props;
 const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`;
 ---
 
-<div class="yt-card not-content">
-	<div class="yt-card-header">
-		<strong>{title}</strong>
-		<span class="yt-card-badge">{badge}</span>
+<div class="video-shell">
+	<div class="video-topbar">
+		<span class="video-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+		<span>{title}</span>
+		<span style="color:#5b9cff;">{badge}</span>
 	</div>
-	<div class="yt-frame-wrap">
+	<div class="video-aspect">
 		<iframe
 			src={embedUrl}
 			title={title}

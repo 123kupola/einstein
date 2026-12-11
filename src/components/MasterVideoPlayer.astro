@@ -1,34 +1,44 @@
 ---
+interface Chapter { t: number; label: string }
 interface Props {
-	src?: string;
-	title?: string;
+	src: string;
+	label: string;
+	meta?: string;
+	chapters?: Chapter[];
+	poster?: string;
 }
-
-const {
-	src = '/videos/einstein_master_showcase.mp4',
-	title = 'ein·stein Master Showcase (01:12) — From 2-Hole Wooden Ruler & 8 mm Bricks to Domes, Spheres & 4D Geometry',
-} = Astro.props;
+const { src, label, meta = '', chapters = [], poster } = Astro.props;
 ---
 
-<div class="yt-card not-content">
-	<div class="yt-card-header">
-		<strong>{title}</strong>
-		<span class="yt-card-badge">Master Supercut · 6 Chapters</span>
+<div class="video-shell" data-video-shell>
+	<div class="video-topbar">
+		<span class="video-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+		<span>{label}</span>
+		<span style="color:#5b9cff;">{meta}</span>
 	</div>
-	<div class="yt-frame-wrap">
-		<video
-			src={src}
-			controls
-			autoplay
-			muted
-			loop
-			playsinline
-			preload="metadata"
-			width="1280"
-			height="720"
-			style="width:100%;height:100%;object-fit:cover;display:block;"
-		>
-			Your browser does not support HTML5 video. <a href={src}>Download the MP4 showcase</a>.
+	<div class="video-aspect">
+		<video src={src} poster={poster} controls muted playsinline preload="metadata" width="1280" height="720">
+			<a href={src}>Download the video</a>
 		</video>
 	</div>
+	{chapters.length > 0 && (
+		<div class="chapter-bar" role="toolbar" aria-label="Jump to step">
+			{chapters.map((c, i) => (
+				<button type="button" class={`chapter-btn${i === 0 ? ' is-active' : ''}`} data-seek={c.t}>{c.label}</button>
+			))}
+		</div>
+	)}
 </div>
+
+<script>
+	document.querySelectorAll('[data-video-shell]').forEach((shell) => {
+		const video = shell.querySelector('video');
+		const btns = Array.from(shell.querySelectorAll<HTMLButtonElement>('[data-seek]'));
+		if (!video) return;
+		btns.forEach((btn) => btn.addEventListener('click', () => {
+			video.currentTime = Number(btn.dataset.seek || '0');
+			video.play().catch(() => {});
+			btns.forEach((b) => b.classList.toggle('is-active', b === btn));
+		}));
+	});
+</script>

@@ -1,0 +1,225 @@
+---
+import { Image } from 'astro:assets';
+import ColibriLayout from '../layouts/ColibriLayout.astro';
+import VideoPlayer from '../components/MasterVideoPlayer.astro';
+import YouTubeEmbed from '../components/YouTubeEmbed.astro';
+import ProtractorWalk from '../components/ProtractorWalk.astro';
+
+import imgString from '../assets/mold_01_string_method_steps.png';
+import imgRuler from '../assets/annotated_18_wooden_trammel_mold_preview.png';
+import imgCutlist from '../assets/mold_04_wall_strips_cutlist_blueprint.png';
+import imgBrick from '../assets/mold_09_8mm_brick_multimaterial_school_kit.png';
+import imgSun from '../assets/sun_output_809_floor.png';
+
+const DONATE = 'https://revolut.me/clawdie';
+
+const walkRows = [
+	['1', '90.9', '45.5', 'left 90°'],
+	['2', '52.5', '26.3', 'left 60°'],
+	['3', '105.0', '52.5', 'left 60°'],
+	['4', '52.5', '26.3', 'right 90°'],
+	['5', '90.9', '45.5', 'left 60°'],
+	['6', '90.9', '45.5', 'left 90°'],
+	['7', '52.5', '26.3', 'left 60°'],
+	['8', '52.5', '26.3', 'right 90°'],
+	['9', '90.9', '45.5', 'left 60°'],
+	['10', '90.9', '45.5', 'left 90°'],
+	['11', '52.5', '26.3', 'right 60°'],
+	['12', '52.5', '26.3', 'left 90°'],
+	['13', '90.9', '45.5', 'closes at start'],
+];
+---
+
+<ColibriLayout>
+	<!-- HERO -->
+	<section class="band band-dark band-hero">
+		<div class="container">
+			<div class="hero-grid">
+				<div>
+					<p class="eyebrow">EIN STEIN = ONE STONE · SAMO ENA PLOŠČICA</p>
+					<h1 class="hero-title">One tile.<br /><em>A floor that never repeats.</em></h1>
+					<p class="lead">
+						One 13-sided shape covers any floor without ever making the same pattern twice.
+						Make the mold yourself this weekend: a pencil, a string, a few wooden strips. Everything here is free.
+					</p>
+					<div class="hero-cta-row">
+						<a class="btn btn-primary" href="#methods">Build the mold ↓</a>
+						<a class="btn btn-ghost-dark" href={DONATE} rel="noopener">Donate ♥</a>
+					</div>
+				</div>
+				<div>
+					<VideoPlayer
+						src="/videos/mold_howto.mp4"
+						label="MOLD BUILD · START TO FINISH"
+						meta="02:12"
+						chapters={[
+							{ t: 0, label: 'Ruler' },
+							{ t: 20, label: 'Circle & corners' },
+							{ t: 60, label: 'Cut strips' },
+							{ t: 100, label: 'Glue walls' },
+							{ t: 120, label: 'Flip for mirror' },
+						]}
+					/>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- PICK A METHOD -->
+	<section id="methods" class="band band-light">
+		<div class="container">
+			<p class="eyebrow">STEP 0 · PICK YOUR METHOD</p>
+			<h2 class="section-title">Four ways to the same shape.<span class="muted-line">Choose what's on your bench.</span></h2>
+			<div class="method-grid">
+				<a class="method-card" href="#string"><span class="m-num">A</span><strong>String &amp; nail</strong><small>No tools at all. 63 cm full size.</small></a>
+				<a class="method-card" href="#protractor"><span class="m-num">B</span><strong>Protractor</strong><small>Fastest on paper. 31.5 cm test size.</small></a>
+				<a class="method-card featured" href="#jig"><span class="m-num">C</span><strong>Wooden mold box</strong><small>Miter saw, 30° &amp; 45° only. For casting.</small></a>
+				<a class="method-card" href="#bricks"><span class="m-num">D</span><strong>Toy bricks</strong><small>Kids &amp; classrooms. 19.2 cm.</small></a>
+			</div>
+			<p class="hint">No time? <a href="/templates/hat_63cm_tile_A_1to1_A4_tiled.pdf" download>Print the 1:1 template</a> instead and skip to <a href="#jig">C</a>.</p>
+		</div>
+	</section>
+
+	<!-- A: STRING -->
+	<section id="string" class="band band-light alt">
+		<div class="container grid-2">
+			<div>
+				<p class="eyebrow">METHOD A · STRING &amp; NAIL</p>
+				<h2 class="section-title">One circle gives you every corner.</h2>
+				<ol class="rule-steps">
+					<li><span class="rule-num">01</span><div><strong>Nail + 31.5 cm string</strong><p>Tie a pencil to the string. Draw a circle on plywood. Draw a horizontal line through the nail.</p></div></li>
+					<li><span class="rule-num">02</span><div><strong>Walk the string around the rim</strong><p>Same string length, step it around the circle 6 times. You now have 6 points (a hexagon).</p></div></li>
+					<li><span class="rule-num">03</span><div><strong>Draw the star</strong><p>Join every second point → two triangles (a 6-point star). The crossings are 3 more corners.</p></div></li>
+					<li><span class="rule-num">04</span><div><strong>Knot the string at 10.5 cm</strong><p>Where the star line crosses a spoke is exactly ⅓ of the radius. Use that short length to step out the last 5 corners.</p></div></li>
+					<li><span class="rule-num">05</span><div><strong>Join corners, cut once</strong><p>Connect all 13 corners, cut from 4 mm plywood, write “TOP” on it. Flip it over and you have the mirror tile.</p></div></li>
+				</ol>
+			</div>
+			<div class="figure-frame"><Image src={imgString} alt="String method: circle, hexagon, star, 13 corners" /><div class="figure-cap">STRING METHOD · 4 STEPS ON ONE SHEET</div></div>
+		</div>
+	</section>
+
+	<!-- B: PROTRACTOR -->
+	<section id="protractor" class="band band-light">
+		<div class="container grid-2">
+			<div>
+				<p class="eyebrow">METHOD B · PROTRACTOR WALK</p>
+				<h2 class="section-title">Draw a line, turn, repeat 13×.</h2>
+				<p class="lead">Start at the green circle, draw edge 1 to the right, then follow the table. Blue dots = turn left, orange = turn right. Only three lengths and three angles appear.</p>
+				<div class="spec-light">
+					<table>
+						<thead><tr><th>Edge</th><th>31.5 cm (mm)</th><th>15.75 cm (mm)</th><th>Then turn</th></tr></thead>
+						<tbody>{walkRows.map((r) => <tr><td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td></tr>)}</tbody>
+					</table>
+				</div>
+				<p class="hint">Tip: for 63 cm, double every length. If your last line doesn't land on the start within 2 mm, re-check turns 4 and 8 (the two right turns of 90°).</p>
+			</div>
+			<div class="card"><ProtractorWalk scale={0.5} /></div>
+		</div>
+	</section>
+
+	<!-- C: WOODEN JIG -->
+	<section id="jig" class="band band-dark">
+		<div class="container">
+			<p class="eyebrow">METHOD C · WOODEN MOLD BOX FOR CASTING</p>
+			<h2 class="section-title">13 strips, two saw angles.<span class="muted-line">Every corner is 30° or 45°.</span></h2>
+			<div class="grid-2">
+				<div>
+					<ol class="rule-steps">
+						<li><span class="rule-num">01</span><div><strong>Make the 2-hole ruler</strong><p>Scrap wooden slat. Drill Ø5 mm holes at 0, 105 and 315 mm. Nail through hole 0 = compass.</p></div></li>
+						<li><span class="rule-num">02</span><div><strong>Mark the shape on melamine</strong><p>Use method A or your printed template. Trace with a sharp pencil.</p></div></li>
+						<li><span class="rule-num">03</span><div><strong>Cut 13 strips (25 × 15 mm)</strong><p>About 2.6 m of batten. Follow the cut list. 90° corners = two 45° cuts; 120° corners = two 30° cuts.</p></div></li>
+						<li><span class="rule-num">04</span><div><strong>Dry-fit, then glue &amp; screw</strong><p>Inside edges sit on your pencil line. Check every corner before glue. Seal joints with silicone.</p></div></li>
+						<li><span class="rule-num">05</span><div><strong>Build the mirror box</strong><p>Same strips, traced from the flipped template. You need about 1 mirror tile per 7.</p></div></li>
+					</ol>
+					<div class="spec-table-wrap" style="margin-top:20px;">
+						<table class="spec-table">
+							<thead><tr><th>Part</th><th>Qty</th><th>Inner</th><th>Miter L / R</th></tr></thead>
+							<tbody>
+								<tr><td>D1</td><td>1</td><td>208.0</td><td>45° / 30°</td></tr>
+								<tr><td>S1</td><td>2</td><td>105.0</td><td>45° / 30°</td></tr>
+								<tr><td>S2</td><td>2</td><td>103.2</td><td>30° / 30°</td></tr>
+								<tr><td>S3</td><td>2</td><td>101.9</td><td>45° / 30°</td></tr>
+								<tr><td>L1</td><td>2</td><td>181.9</td><td>45° / 45°</td></tr>
+								<tr><td>L2</td><td>2</td><td>180.1</td><td>45° / 45°</td></tr>
+								<tr><td>L3</td><td>2</td><td>179.9</td><td>30° / 45°</td></tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+				<div style="display:flex;flex-direction:column;gap:16px;">
+					<div class="figure-frame"><Image src={imgRuler} alt="Wooden ruler mold build storyboard" /><div class="figure-cap">2-HOLE RULER → MOLD BOX</div></div>
+					<div class="figure-frame"><Image src={imgCutlist} alt="Cut list blueprint for 13 wall strips" /><div class="figure-cap">CUT LIST · LENGTHS IN MM</div></div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- CAST -->
+	<section class="band band-light">
+		<div class="container">
+			<p class="eyebrow">THEN · POUR &amp; LAY</p>
+			<h2 class="section-title">Pour, wait, pop out.</h2>
+			<div class="grid-3">
+				<div class="card"><span class="mono-kicker">01 · PREP</span><p>Oil the mold. Fiberglass mesh halfway up so the narrow waist doesn't crack.</p></div>
+				<div class="card"><span class="mono-kicker">02 · POUR</span><p>30–40 mm concrete. Tap the sides or run a sander along the walls for 30 s to release bubbles.</p></div>
+				<div class="card"><span class="mono-kicker">03 · LAY</span><p>Demold after 48 h. Lay from the center outward with 3.5 mm spacers. Gloves &amp; mask: wet cement burns.</p></div>
+			</div>
+			<div class="dl-strip" style="margin-top:28px;">
+				<a class="dl-tile featured" href="/templates/hat_63cm_tile_A_1to1_A4_tiled.pdf" download><strong>63 cm tile</strong><small>A4 pages, 1:1</small><span class="dl-foot"><span>PDF</span><span>↓</span></span></a>
+				<a class="dl-tile" href="/templates/hat_63cm_tile_B_mirror_1to1_A4_tiled.pdf" download><strong>63 cm mirror</strong><small>A4 pages, 1:1</small><span class="dl-foot"><span>PDF</span><span>↓</span></span></a>
+				<a class="dl-tile" href="/templates/hat_315mm_halfscale_AB_1to1_A4.pdf" download><strong>31.5 cm pair</strong><small>Test size</small><span class="dl-foot"><span>PDF</span><span>↓</span></span></a>
+				<a class="dl-tile" href="/templates/hat_8mm_brick_school_kindergarten_1to1_A4.pdf" download><strong>Brick size</strong><small>19.2 cm</small><span class="dl-foot"><span>PDF</span><span>↓</span></span></a>
+				<a class="dl-tile" href="/templates/hat_63cm_and_315mm_laser_cnc.svg" download><strong>Laser / CNC</strong><small>Vector</small><span class="dl-foot"><span>SVG</span><span>↓</span></span></a>
+			</div>
+		</div>
+	</section>
+
+	<!-- D: BRICKS -->
+	<section id="bricks" class="band band-dark">
+		<div class="container grid-2" style="align-items:center;">
+			<div>
+				<p class="eyebrow">METHOD D · TOY BRICKS</p>
+				<h2 class="section-title">Snap a mold from bricks you already own.</h2>
+				<p class="lead">13 standard 8 mm bricks + 13 small 3D-printed corners that clip on from above. 1×1 bricks work as spacers, then pop out to build on top.</p>
+				<p class="lead" style="margin:0;">Print tiles in solid colors and you get a mosaic with zero paint.</p>
+			</div>
+			<div style="display:flex;flex-direction:column;gap:16px;">
+				<YouTubeEmbed videoId="MSTWPAa8XBE" title="BRICK MOLD & 61-TILE MOSAIC" badge="02:15" />
+				<div class="figure-frame"><Image src={imgBrick} alt="Toy brick mold with clip-on corners" /></div>
+			</div>
+		</div>
+	</section>
+
+	<!-- WHAT IT BECOMES + DONATE -->
+	<section class="band band-light">
+		<div class="container grid-2" style="align-items:center;">
+			<div class="figure-frame"><Image src={imgSun} alt="809-tile 12 m floor with a sun motif" /></div>
+			<div>
+				<p class="eyebrow">WHERE THIS GOES</p>
+				<h2 class="section-title">Same tile. Any picture.</h2>
+				<p class="lead">Give us a drawing and every tile gets its own slice of it. 809 tiles fill a 12 m dome floor.</p>
+				<a class="btn btn-primary" href={DONATE} rel="noopener">Donate ♥</a>
+				<p class="hint" style="margin-top:16px;">Donations fund tests and tooling. No products are promised or shipped yet. Templates stay free (BSD-3-Clause).</p>
+			</div>
+		</div>
+	</section>
+</ColibriLayout>
+
+<style>
+	.method-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 8px; }
+	.method-card { display: flex; flex-direction: column; gap: 6px; padding: 22px; background: #fff; border: 1.5px solid var(--card-border); border-radius: 16px; color: var(--ink-strong); text-decoration: none !important; transition: transform .14s, border-color .15s; }
+	.method-card:hover { transform: translateY(-2px); border-color: var(--blue-500); }
+	.method-card.featured { background: var(--card-blue-bg); border: 2px solid var(--blue-500); }
+	.method-card strong { font-size: 1.15rem; }
+	.method-card small { color: var(--ink-body); }
+	.m-num { font-family: var(--font-mono); font-weight: 700; color: var(--blue-500); font-size: 1.4rem; }
+	.hint { color: var(--ink-muted); font-size: .92rem; margin-top: 16px; }
+	.band-dark .hint { color: var(--ink-on-dark-dim); }
+	.alt { background: #e9eff8; }
+	.spec-light { overflow-x: auto; background: #fff; border: 1.5px solid var(--card-border); border-radius: 14px; padding: 6px 12px; }
+	.spec-light table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 12.5px; }
+	.spec-light th, .spec-light td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #e3eaf4; }
+	.spec-light th { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--blue-500); }
+	.card p { margin: 6px 0 0; color: var(--ink-body); }
+	@media (max-width: 1040px) { .method-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
