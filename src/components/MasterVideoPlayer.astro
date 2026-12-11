@@ -6,8 +6,18 @@ interface Props {
 	meta?: string;
 	chapters?: Chapter[];
 	poster?: string;
+	downloadText?: string;
+	chaptersAria?: string;
 }
-const { src, label, meta = '', chapters = [], poster } = Astro.props;
+const {
+	src,
+	label,
+	meta = '',
+	chapters = [],
+	poster,
+	downloadText = 'Download the video',
+	chaptersAria = 'Jump to step',
+} = Astro.props;
 ---
 
 <div class="video-shell" data-video-shell>
@@ -17,12 +27,12 @@ const { src, label, meta = '', chapters = [], poster } = Astro.props;
 		<span style="color:#5b9cff;">{meta}</span>
 	</div>
 	<div class="video-aspect">
-		<video src={src} poster={poster} controls muted playsinline preload="metadata" width="1280" height="720">
-			<a href={src}>Download the video</a>
+		<video src={src} poster={poster} controls muted playsinline preload="none" width="1280" height="720">
+			<a href={src}>{downloadText}</a>
 		</video>
 	</div>
 	{chapters.length > 0 && (
-		<div class="chapter-bar" role="toolbar" aria-label="Jump to step">
+		<div class="chapter-bar" role="toolbar" aria-label={chaptersAria}>
 			{chapters.map((c, i) => (
 				<button type="button" class={`chapter-btn${i === 0 ? ' is-active' : ''}`} data-seek={c.t}>{c.label}</button>
 			))}

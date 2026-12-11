@@ -1,24 +1,36 @@
 ---
 import '../styles/colibri.css';
+import { PORTAL_COPY, type Locale } from '../i18n/content';
 
 interface Props {
+	lang?: Locale;
 	title?: string;
 	description?: string;
+	canonicalUrl?: string;
+	ogImageUrl?: string;
 }
 
-const {
-	title = 'ein·stein · Only 1 Tile — Open DIY Molds, 8mm Brick Kits & 123kupola Domes',
-	description = 'One 13-sided einstein Hat monotile (German ein Stein = "one stone" · Samo ena ploščica). Zero repeating floor patterns. 100% free BSD-3-Clause DIY templates, 8.00 mm classroom brick kits, 123kupola dome floors, and Founding Front-Seat backing.',
-} = Astro.props;
+const { lang = 'sl', title, description, canonicalUrl, ogImageUrl } = Astro.props;
+const copy = PORTAL_COPY[lang];
+
+const pageTitle = title ?? copy.metaTitle;
+const pageDescription = description ?? copy.metaDescription;
+const pageCanonical = canonicalUrl ?? copy.canonicalUrl;
+const pageOgImage = ogImageUrl ?? copy.ogImageUrl;
+const basePath = lang === 'sl' ? '/' : '/en/';
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>{title}</title>
-		<meta name="description" content={description} />
+		<title>{pageTitle}</title>
+		<meta name="description" content={pageDescription} />
+		<link rel="canonical" href={pageCanonical} />
+		<link rel="alternate" hreflang="sl" href="https://einstein.smilepowered.org/" />
+		<link rel="alternate" hreflang="en" href="https://einstein.smilepowered.org/en/" />
+		<link rel="alternate" hreflang="x-default" href="https://einstein.smilepowered.org/" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link
 			rel="preload"
@@ -34,11 +46,13 @@ const {
 			type="font/woff2"
 			crossorigin
 		/>
-		<meta property="og:title" content={title} />
-		<meta property="og:description" content={description} />
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:description" content={pageDescription} />
 		<meta property="og:type" content="website" />
-		<meta property="og:url" content="https://einstein.smilepowered.org/" />
-		<meta property="og:image" content="https://einstein.smilepowered.org/og-image.png" />
+		<meta property="og:locale" content={lang === 'sl' ? 'sl_SI' : 'en_US'} />
+		<meta property="og:locale:alternate" content={lang === 'sl' ? 'en_US' : 'sl_SI'} />
+		<meta property="og:url" content={pageCanonical} />
+		<meta property="og:image" content={pageOgImage} />
 		<meta name="twitter:card" content="summary_large_image" />
 	</head>
 	<body>
@@ -57,19 +71,38 @@ const {
 						<circle cx="55" cy="33" r="2.6" fill="#5b9cff" />
 						<circle cx="18" cy="54" r="2.6" fill="#5b9cff" />
 					</svg>
-					<span class="brand-text">EIN·STEIN <span>·</span> ONLY 1 TILE</span>
+					<span class="brand-text">EIN·STEIN <span>·</span> {copy.brandSuffix}</span>
 				</a>
 
-				<nav class="topnav" aria-label="Sections">
-					<a href="#string">String</a>
-					<a href="#protractor">Protractor</a>
-					<a href="#jig">Mold box</a>
-					<a href="#bricks">Toy bricks</a>
+				<nav class="topnav" aria-label={copy.navAriaLabel}>
+					<a href="#string">{copy.nav.string}</a>
+					<a href="#protractor">{copy.nav.protractor}</a>
+					<a href="#jig">{copy.nav.jig}</a>
+					<a href="#laying">{copy.nav.laying}</a>
+					<a href="#bricks">{copy.nav.bricks}</a>
 				</nav>
 
 				<div class="topbar-actions">
+					<div class="lang-switch" role="navigation" aria-label={copy.langSwitchAria}>
+						<a
+							href="/"
+							hreflang="sl"
+							class={`lang-pill${lang === 'sl' ? ' is-active' : ''}`}
+							aria-current={lang === 'sl' ? 'page' : undefined}
+						>
+							SL
+						</a>
+						<a
+							href="/en/"
+							hreflang="en"
+							class={`lang-pill${lang === 'en' ? ' is-active' : ''}`}
+							aria-current={lang === 'en' ? 'page' : undefined}
+						>
+							EN
+						</a>
+					</div>
 					<a class="btn btn-sm btn-ghost-dark" href="https://github.com/123kupola/einstein" rel="noopener">GitHub</a>
-					<a class="btn btn-sm btn-primary" href="https://revolut.me/clawdie" rel="noopener">Donate ♥</a>
+					<a class="btn btn-sm btn-primary" href="https://revolut.me/clawdie" rel="noopener">{copy.donateLabel}</a>
 				</div>
 			</div>
 		</header>
@@ -82,27 +115,56 @@ const {
 			<div class="container">
 				<dl class="footer-meta">
 					<div>
-						<dt>Portal</dt>
-						<dd><a href="https://einstein.smilepowered.org">einstein.smilepowered.org</a></dd>
+						<dt>{copy.footer.col1Dt}</dt>
+						<dd><a href={pageCanonical}>einstein.smilepowered.org</a></dd>
 					</div>
 					<div>
-						<dt>Free DIY Templates</dt>
-						<dd><a href="/#methods">1:1 PDFs &amp; Laser/CNC SVG</a></dd>
+						<dt>{copy.footer.col2Dt}</dt>
+						<dd><a href={`${basePath}#templates`}>{copy.footer.col2Dd}</a></dd>
 					</div>
 					<div>
-						<dt>Open Source Repo</dt>
+						<dt>{copy.footer.col3Dt}</dt>
 						<dd><a href="https://github.com/123kupola/einstein" rel="noopener">github.com/123kupola/einstein</a></dd>
 					</div>
 					<div>
-						<dt>License &amp; Ethos</dt>
+						<dt>{copy.footer.col4Dt}</dt>
 						<dd>BSD-3-Clause · <a href="https://osa.smilepowered.org" rel="noopener">smilepowered.org</a></dd>
 					</div>
 				</dl>
 				<div class="footer-bottom">
-					<span>EIN·STEIN · ONE STONE · SAMO ENA PLOŠČICA</span>
-					<span>FREE · DIY FRIENDLY</span>
+					<span>{copy.footer.bottomLeft}</span>
+					<span>{copy.footer.bottomRight}</span>
 				</div>
 			</div>
 		</footer>
 	</body>
 </html>
+
+<style>
+	.lang-switch {
+		display: inline-flex;
+		align-items: center;
+		padding: 2px;
+		border-radius: 8px;
+		background: rgba(255, 255, 255, 0.04);
+		border: 1.5px solid var(--navy-border-hi);
+	}
+	.lang-pill {
+		font-family: var(--font-mono);
+		font-size: 11.5px;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		padding: 4px 9px;
+		border-radius: 6px;
+		color: #9db2ce;
+		text-decoration: none !important;
+		transition: background 0.14s ease, color 0.14s ease;
+	}
+	.lang-pill:hover {
+		color: #ffffff;
+	}
+	.lang-pill.is-active {
+		background: var(--blue-500);
+		color: #ffffff;
+	}
+</style>

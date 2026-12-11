@@ -9,20 +9,44 @@ export interface CarouselSlide {
 	alt: string;
 }
 
+export interface CarouselUiStrings {
+	zoomBtn: string;
+	zoomTitle: string;
+	slideWord: string;
+	prevAria: string;
+	nextAria: string;
+	lbPrev: string;
+	lbNext: string;
+	lbClose: string;
+}
+
 interface Props {
 	label: string;
 	slides: CarouselSlide[];
+	ui?: CarouselUiStrings;
 }
 
-const { label, slides } = Astro.props;
+const DEFAULT_UI: CarouselUiStrings = {
+	zoomBtn: '⤢ Full size',
+	zoomTitle: 'Open full-resolution diagram',
+	slideWord: 'SLIDE',
+	prevAria: 'Previous slide',
+	nextAria: 'Next slide',
+	lbPrev: '← Prev',
+	lbNext: 'Next →',
+	lbClose: '✕ Close',
+};
+
+const { label, slides, ui = DEFAULT_UI } = Astro.props;
+const isMulti = slides.length > 1;
 ---
 
 <div class="carousel-shell" data-carousel tabindex="0">
 	<div class="video-topbar">
 		<span class="video-dots" aria-hidden="true"><i></i><i></i><i></i></span>
 		<span class="car-title">{label}</span>
-		<button type="button" class="zoom-btn" data-zoom-open title="Open full-resolution diagram">
-			⤢ Full size
+		<button type="button" class="zoom-btn" data-zoom-open title={ui.zoomTitle}>
+			{ui.zoomBtn}
 		</button>
 	</div>
 
@@ -39,39 +63,57 @@ const { label, slides } = Astro.props;
 					/>
 					<figcaption class="figure-cap">
 						<span>
-							SLIDE {String(idx + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')} · {s.caption}
+							{isMulti
+								? `${ui.slideWord} ${String(idx + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')} · ${s.caption}`
+								: s.caption}
 						</span>
 					</figcaption>
 				</figure>
 			))
 		}
-		<button type="button" class="car-arrow prev" data-prev aria-label="Previous slide">‹</button>
-		<button type="button" class="car-arrow next" data-next aria-label="Next slide">›</button>
-	</div>
-
-	<div class="chapter-bar" role="tablist" aria-label={label}>
 		{
-			slides.map((s, idx) => (
-				<button
-					type="button"
-					role="tab"
-					aria-selected={idx === 0 ? 'true' : 'false'}
-					class={`chapter-btn${idx === 0 ? ' is-active' : ''}`}
-					data-goto={idx}
-				>
-					{String(idx + 1).padStart(2, '0')} · {s.pill}
-				</button>
-			))
+			isMulti && (
+				<>
+					<button type="button" class="car-arrow prev" data-prev aria-label={ui.prevAria}>‹</button>
+					<button type="button" class="car-arrow next" data-next aria-label={ui.nextAria}>›</button>
+				</>
+			)
 		}
 	</div>
+
+	{
+		isMulti && (
+			<div class="chapter-bar" role="tablist" aria-label={label}>
+				{
+					slides.map((s, idx) => (
+						<button
+							type="button"
+							role="tab"
+							aria-selected={idx === 0 ? 'true' : 'false'}
+							class={`chapter-btn${idx === 0 ? ' is-active' : ''}`}
+							data-goto={idx}
+						>
+							{String(idx + 1).padStart(2, '0')} · {s.pill}
+						</button>
+					))
+				}
+			</div>
+		)
+	}
 
 	<dialog class="car-lightbox" data-lightbox>
 		<div class="lb-bar">
 			<span class="lb-caption" data-lb-cap></span>
 			<div class="lb-actions">
-				<button type="button" class="chapter-btn" data-lb-prev>← Prev</button>
-				<button type="button" class="chapter-btn" data-lb-next>Next →</button>
-				<button type="button" class="chapter-btn is-active" data-lb-close>✕ Close</button>
+				{
+					isMulti && (
+						<>
+							<button type="button" class="chapter-btn" data-lb-prev>{ui.lbPrev}</button>
+							<button type="button" class="chapter-btn" data-lb-next>{ui.lbNext}</button>
+						</>
+					)
+				}
+				<button type="button" class="chapter-btn is-active" data-lb-close>{ui.lbClose}</button>
 			</div>
 		</div>
 		<div class="lb-body" data-lb-backdrop>

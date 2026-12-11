@@ -1,8 +1,12 @@
 ---
 interface Props {
 	scale?: number; // 1 = 63 cm tile, 0.5 = 31.5 cm
+	ariaLabel?: string;
 }
-const { scale = 0.5 } = Astro.props;
+const {
+	scale = 0.5,
+	ariaLabel = 'Protractor walk: 13 edges and turns of the tile outline',
+} = Astro.props;
 
 // Real outline walk of the 13-sided tile (computed from hat_tiling_63cm.json).
 // [edge length mm at full 63 cm size, turn after edge: + left / - right]
@@ -28,12 +32,11 @@ const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
 const pad = 34;
 const minX = Math.min(...xs) - pad, maxX = Math.max(...xs) + pad;
 const minY = Math.min(...ys) - pad, maxY = Math.max(...ys) + pad;
-// flip Y for screen
 const T = (px: number, py: number) => `${(px - minX).toFixed(1)},${(maxY - py).toFixed(1)}`;
 const vbW = maxX - minX, vbH = maxY - minY;
 ---
 
-<svg viewBox={`0 0 ${vbW.toFixed(0)} ${vbH.toFixed(0)}`} class="walk-svg" role="img" aria-label="Protractor walk: 13 edges and turns of the tile outline">
+<svg viewBox={`0 0 ${vbW.toFixed(0)} ${vbH.toFixed(0)}`} class="walk-svg" role="img" aria-label={ariaLabel}>
 	<polygon points={pts.map((p) => T(p[0], p[1])).join(' ')} fill="rgba(58,122,254,0.10)" stroke="#0a1929" stroke-width="2.4" stroke-linejoin="round" />
 	{turns.map((t) => (
 		<g>

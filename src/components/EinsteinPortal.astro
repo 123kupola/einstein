@@ -1,0 +1,587 @@
+---
+import ColibriLayout from '../layouts/ColibriLayout.astro';
+import VideoPlayer from './MasterVideoPlayer.astro';
+import YouTubeEmbed from './YouTubeEmbed.astro';
+import ProtractorWalk from './ProtractorWalk.astro';
+import ImageCarousel from './ImageCarousel.astro';
+import { PORTAL_COPY, type Locale } from '../i18n/content';
+
+import moldPosterSl from '../assets/mold_howto_poster_sl.jpg';
+import moldPosterEn from '../assets/mold_howto_poster_en.jpg';
+import goalPosterSl from '../assets/custom_floor_goal_poster_sl.png';
+import goalPosterEn from '../assets/custom_floor_goal_poster_en.png';
+
+// SL slides
+import slStr01 from '../assets/slides/sl/string_01_circle_hexagon.png';
+import slStr02 from '../assets/slides/sl/string_02_star_knot.png';
+import slStr03 from '../assets/slides/sl/string_03_all_13_corners.png';
+import slStr04 from '../assets/slides/sl/string_04_flip_mirror.png';
+import slJig01 from '../assets/slides/sl/jig_01_two_hole_ruler.png';
+import slJig02 from '../assets/slides/sl/jig_02_miter_fence_rule.png';
+import slJig03 from '../assets/slides/sl/jig_03_seven_strip_profiles.png';
+import slJig04 from '../assets/slides/sl/jig_04_mold_a_assembly.png';
+import slJig05 from '../assets/slides/sl/jig_05_mold_b_mirror.png';
+import slLay01 from '../assets/slides/sl/lay_01_58tile_map.png';
+import slBrk01 from '../assets/slides/sl/brick_01_top_clutch_mold.png';
+import slBrk02 from '../assets/slides/sl/brick_02_vgroove_hinge.png';
+import slBrk03 from '../assets/slides/sl/brick_03_scale_ladder.png';
+import slBrk04 from '../assets/slides/sl/brick_04_sun_mosaic.png';
+
+// EN slides
+import enStr01 from '../assets/slides/en/string_01_circle_hexagon.png';
+import enStr02 from '../assets/slides/en/string_02_star_knot.png';
+import enStr03 from '../assets/slides/en/string_03_all_13_corners.png';
+import enStr04 from '../assets/slides/en/string_04_flip_mirror.png';
+import enJig01 from '../assets/slides/en/jig_01_two_hole_ruler.png';
+import enJig02 from '../assets/slides/en/jig_02_miter_fence_rule.png';
+import enJig03 from '../assets/slides/en/jig_03_seven_strip_profiles.png';
+import enJig04 from '../assets/slides/en/jig_04_mold_a_assembly.png';
+import enJig05 from '../assets/slides/en/jig_05_mold_b_mirror.png';
+import enLay01 from '../assets/slides/en/lay_01_58tile_map.png';
+import enBrk01 from '../assets/slides/en/brick_01_top_clutch_mold.png';
+import enBrk02 from '../assets/slides/en/brick_02_vgroove_hinge.png';
+import enBrk03 from '../assets/slides/en/brick_03_scale_ladder.png';
+import enBrk04 from '../assets/slides/en/brick_04_sun_mosaic.png';
+
+interface Props {
+	lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = PORTAL_COPY[lang];
+
+const DONATE = 'https://revolut.me/clawdie';
+const NOTIFY = 'https://github.com/123kupola/einstein/issues';
+
+const ASSETS = {
+	sl: {
+		moldPoster: moldPosterSl,
+		goalPoster: goalPosterSl,
+		str: [slStr01, slStr02, slStr03, slStr04],
+		jig: [slJig01, slJig02, slJig03, slJig04, slJig05],
+		lay: slLay01,
+		brk: [slBrk01, slBrk02, slBrk03, slBrk04],
+	},
+	en: {
+		moldPoster: moldPosterEn,
+		goalPoster: goalPosterEn,
+		str: [enStr01, enStr02, enStr03, enStr04],
+		jig: [enJig01, enJig02, enJig03, enJig04, enJig05],
+		lay: enLay01,
+		brk: [enBrk01, enBrk02, enBrk03, enBrk04],
+	},
+}[lang];
+
+const stringSlides = t.stringSec.slides.map((s, idx) => ({ img: ASSETS.str[idx], ...s }));
+const jigSlides = t.jigSec.slides.map((s, idx) => ({ img: ASSETS.jig[idx], ...s }));
+const layingSlides = [{ img: ASSETS.lay, ...t.pourSec.layingSlide }];
+const brickSlides = t.bricksSec.slides.map((s, idx) => ({ img: ASSETS.brk[idx], ...s }));
+---
+
+<ColibriLayout lang={lang}>
+	<!-- HERO -->
+	<section class="band band-dark band-hero">
+		<div class="container">
+			<div class="hero-grid">
+				<div>
+					<p class="eyebrow">{t.hero.eyebrow}</p>
+					<h1 class="hero-title">{t.hero.titleLine1}<br /><em>{t.hero.titleEm}</em></h1>
+					<p class="lead">
+						{t.hero.leadBeforeStrong}<strong>{t.hero.leadStrong}</strong>{t.hero.leadAfterStrong}
+					</p>
+					<div class="hero-cta-row">
+						<a class="btn btn-primary" href="#methods">{t.hero.ctaPrimary}</a>
+						<a class="btn btn-ghost-dark" href={DONATE} rel="noopener">{t.donateLabel}</a>
+					</div>
+				</div>
+				<div>
+					<VideoPlayer
+						src={t.hero.videoSrc}
+						poster={ASSETS.moldPoster.src}
+						label={t.hero.videoLabel}
+						meta="02:12"
+						downloadText={t.hero.videoDownloadFallback}
+						chaptersAria={t.hero.videoChaptersAria}
+						chapters={t.hero.videoChapters}
+					/>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- PICK A METHOD + HOW FAR THIS IS PROVEN -->
+	<section id="methods" class="band band-light">
+		<div class="container">
+			<p class="eyebrow">{t.methods.eyebrow}</p>
+			<h2 class="section-title">{t.methods.title}<span class="muted-line">{t.methods.mutedLine}</span></h2>
+			<div class="method-grid">
+				{
+					t.methods.cards.map((c) => (
+						<a class={`method-card${c.featured ? ' featured' : ''}`} href={c.href}>
+							<span class="m-num">{c.id}</span>
+							<strong>{c.title}</strong>
+							<small>{c.sub}</small>
+						</a>
+					))
+				}
+			</div>
+			<p class="hint">
+				{t.methods.hintPrefix}
+				<a href="/templates/hat_63cm_tile_A_1to1_A4_tiled.pdf" download>{t.methods.hintTemplateLink}</a>
+				{t.methods.hintMiddle}
+				<a href="#jig">{t.methods.hintStepC}</a>.
+			</p>
+
+			<div id="proven" class="proof-box">
+				<div class="proof-head">
+					<span class="mono-kicker" style="margin:0;">{t.methods.proofTitle}</span>
+					<span class="proof-sub">{t.methods.proofSub}</span>
+				</div>
+				<div class="proof-grid">
+					{
+						t.methods.proofRows.map((p) => (
+							<div class="proof-item">
+								<span class={`badge ${p.level}`}>{p.badge}</span>
+								<span>
+									<strong>{p.bold}</strong> — {p.rest}
+								</span>
+							</div>
+						))
+					}
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- A: STRING -->
+	<section id="string" class="band band-light alt">
+		<div class="container grid-2">
+			<div>
+				<p class="eyebrow">{t.stringSec.eyebrow}</p>
+				<h2 class="section-title">{t.stringSec.title}</h2>
+				<ol class="rule-steps">
+					{
+						t.stringSec.steps.map((s) => (
+							<li>
+								<span class="rule-num">{s.num}</span>
+								<div>
+									<strong>{s.title}</strong>
+									<p>{s.body}</p>
+								</div>
+							</li>
+						))
+					}
+				</ol>
+			</div>
+			<div>
+				<ImageCarousel label={t.stringSec.carouselLabel} slides={stringSlides} ui={t.carouselUi} />
+			</div>
+		</div>
+	</section>
+
+	<!-- B: PROTRACTOR -->
+	<section id="protractor" class="band band-light">
+		<div class="container grid-2">
+			<div>
+				<p class="eyebrow">{t.protractorSec.eyebrow}</p>
+				<h2 class="section-title">{t.protractorSec.title}</h2>
+				<p class="lead">{t.protractorSec.lead}</p>
+				<div class="spec-light">
+					<table>
+						<thead>
+							<tr>
+								{t.protractorSec.tableHeaders.map((h) => <th>{h}</th>)}
+							</tr>
+						</thead>
+						<tbody>
+							{
+								t.protractorSec.walkRows.map((r) => (
+									<tr>
+										<td>{r[0]}</td>
+										<td>{r[1]}</td>
+										<td>{r[2]}</td>
+										<td>{r[3]}</td>
+									</tr>
+								))
+							}
+						</tbody>
+					</table>
+				</div>
+				<p class="hint">{t.protractorSec.hint}</p>
+			</div>
+			<div class="card"><ProtractorWalk scale={0.5} ariaLabel={t.protractorSec.svgAria} /></div>
+		</div>
+	</section>
+
+	<!-- C: WOODEN JIG -->
+	<section id="jig" class="band band-dark">
+		<div class="container">
+			<p class="eyebrow">{t.jigSec.eyebrow}</p>
+			<h2 class="section-title">{t.jigSec.title}<span class="muted-line">{t.jigSec.mutedLine}</span></h2>
+			<div class="grid-2">
+				<div>
+					<ol class="rule-steps">
+						{
+							t.jigSec.steps.map((s) => (
+								<li>
+									<span class="rule-num">{s.num}</span>
+									<div>
+										<strong>{s.title}</strong>
+										<p>{s.body}</p>
+									</div>
+								</li>
+							))
+						}
+					</ol>
+					<div class="spec-table-wrap" style="margin-top:20px;">
+						<table class="spec-table">
+							<thead>
+								<tr>
+									{t.jigSec.tableHeaders.map((h) => <th>{h}</th>)}
+								</tr>
+							</thead>
+							<tbody>
+								{
+									t.jigSec.cutRows.map((r) => (
+										<tr>
+											<td>{r[0]}</td>
+											<td>{r[1]}</td>
+											<td>{r[2]}</td>
+											<td>{r[3]}</td>
+											<td>{r[4]}</td>
+										</tr>
+									))
+								}
+							</tbody>
+						</table>
+					</div>
+				</div>
+				<div>
+					<ImageCarousel label={t.jigSec.carouselLabel} slides={jigSlides} ui={t.carouselUi} />
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- CAST, 4-RING HAND-LAYING GUIDE, SAFETY & TEMPLATES -->
+	<section id="pour" class="band band-light">
+		<div class="container">
+			<p class="eyebrow">{t.pourSec.eyebrow}</p>
+			<h2 class="section-title">{t.pourSec.title}</h2>
+			<div class="grid-3">
+				{
+					t.pourSec.cards.map((c) => (
+						<div class="card">
+							<span class="mono-kicker">{c.kicker}</span>
+							<p>{c.body}</p>
+						</div>
+					))
+				}
+			</div>
+
+			<!-- 4-RING (58-TILE) CLOCK-FACE HAND-LAYING ORIENTATION GUIDE -->
+			<div id="laying" class="laying-box">
+				<div class="grid-2" style="align-items:center;">
+					<div>
+						<p class="eyebrow" style="margin-top:0;">{t.pourSec.layingEyebrow}</p>
+						<h3 class="laying-title">{t.pourSec.layingTitle}</h3>
+						<p class="lead" style="font-size:1rem;">{t.pourSec.layingLead}</p>
+						<ol class="rule-steps" style="margin-top:14px;">
+							{
+								t.pourSec.layingSteps.map((s) => (
+									<li>
+										<span class="rule-num">{s.num}</span>
+										<div>
+											<strong>{s.title}</strong>
+											<p>{s.body}</p>
+										</div>
+									</li>
+								))
+							}
+						</ol>
+						<div class="hero-cta-row" style="margin:16px 0 0 0;">
+							<a class="btn btn-primary" href={t.pourSec.layingPdfHref} download>
+								{t.pourSec.layingPdfBtn}
+							</a>
+						</div>
+					</div>
+					<div>
+						<ImageCarousel label={t.pourSec.layingCarouselLabel} slides={layingSlides} ui={t.carouselUi} />
+					</div>
+				</div>
+			</div>
+
+			<div class="safety-box">
+				<span class="mono-kicker" style="color:#b45309;margin-bottom:6px;">{t.pourSec.safetyTitle}</span>
+				<ul>
+					{
+						t.pourSec.safetyRules.map((r) => (
+							<li>
+								<strong>{r.bold}</strong> {r.rest}
+							</li>
+						))
+					}
+				</ul>
+			</div>
+
+			<div id="templates" class="dl-strip dl-strip-6" style="margin-top:26px;">
+				{
+					t.pourSec.templates.map((tpl) => (
+						<a class={`dl-tile${tpl.featured ? ' featured' : ''}`} href={tpl.href} download>
+							<strong>{tpl.title}</strong>
+							<small>{tpl.sub}</small>
+							<span class="dl-foot">
+								<span>{tpl.format}</span>
+								<span>↓</span>
+							</span>
+						</a>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<!-- D: BRICKS -->
+	<section id="bricks" class="band band-dark">
+		<div class="container">
+			<div class="grid-2" style="align-items:start;">
+				<div>
+					<p class="eyebrow">{t.bricksSec.eyebrow}</p>
+					<h2 class="section-title">{t.bricksSec.title}</h2>
+					<p class="lead">{t.bricksSec.lead1}</p>
+					<p class="lead" style="margin-bottom:22px;">{t.bricksSec.lead2}</p>
+					<YouTubeEmbed videoId="MSTWPAa8XBE" title={t.bricksSec.ytTitle} badge="02:15" />
+					<p class="hint" style="margin-top:10px;">{t.bricksSec.ytNote}</p>
+				</div>
+				<div>
+					<ImageCarousel label={t.bricksSec.carouselLabel} slides={brickSlides} ui={t.carouselUi} />
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- OUR GOAL + ATTRIBUTION + DONATE -->
+	<section id="goal" class="band band-light">
+		<div class="container grid-2" style="align-items:center;">
+			<div>
+				<VideoPlayer
+					src={t.goalSec.videoSrc}
+					poster={ASSETS.goalPoster.src}
+					label={t.goalSec.videoLabel}
+					meta="00:42"
+					downloadText={t.hero.videoDownloadFallback}
+					chaptersAria={t.hero.videoChaptersAria}
+					chapters={t.goalSec.videoChapters}
+				/>
+			</div>
+			<div>
+				<p class="eyebrow">{t.goalSec.eyebrow}</p>
+				<h2 class="section-title">
+					{t.goalSec.title}<span class="muted-line">{t.goalSec.mutedLine}</span>
+				</h2>
+				<p class="lead">
+					<strong>{t.goalSec.attrLabel}</strong>{t.goalSec.attrBeforeNames}<strong>{t.goalSec.attrNames}</strong>{t.goalSec.attrAfterNames}
+				</p>
+				<p class="lead">
+					{t.goalSec.honestLeadBefore}<strong>{t.goalSec.honestLeadStrong}</strong>{t.goalSec.honestLeadAfter}
+				</p>
+				<div class="hero-cta-row" style="margin:18px 0 0 0;">
+					<a class="btn btn-primary" href={DONATE} rel="noopener">{t.donateLabel}</a>
+					<a class="btn btn-ghost-light" href={NOTIFY} rel="noopener">{t.goalSec.githubBtn}</a>
+				</div>
+				<p class="hint" style="margin-top:14px;">{t.goalSec.disclaimer}</p>
+			</div>
+		</div>
+	</section>
+</ColibriLayout>
+
+<style>
+	.method-grid {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 14px;
+		margin-top: 8px;
+	}
+	.method-card {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		padding: 22px;
+		background: #fff;
+		border: 1.5px solid var(--card-border);
+		border-radius: 16px;
+		color: var(--ink-strong);
+		text-decoration: none !important;
+		transition: transform 0.14s, border-color 0.15s;
+	}
+	.method-card:hover {
+		transform: translateY(-2px);
+		border-color: var(--blue-500);
+	}
+	.method-card.featured {
+		background: var(--card-blue-bg);
+		border: 2px solid var(--blue-500);
+	}
+	.method-card strong {
+		font-size: 1.15rem;
+	}
+	.method-card small {
+		color: var(--ink-body);
+	}
+	.m-num {
+		font-family: var(--font-mono);
+		font-weight: 700;
+		color: var(--blue-500);
+		font-size: 1.4rem;
+	}
+	.hint {
+		color: var(--ink-muted);
+		font-size: 0.92rem;
+		margin-top: 16px;
+	}
+	.band-dark .hint {
+		color: var(--ink-on-dark-dim);
+	}
+	.alt {
+		background: #e9eff8;
+	}
+	.spec-light {
+		overflow-x: auto;
+		background: #fff;
+		border: 1.5px solid var(--card-border);
+		border-radius: 14px;
+		padding: 6px 12px;
+	}
+	.spec-light table {
+		width: 100%;
+		border-collapse: collapse;
+		font-family: var(--font-mono);
+		font-size: 12.5px;
+	}
+	.spec-light th,
+	.spec-light td {
+		text-align: left;
+		padding: 7px 8px;
+		border-bottom: 1px solid #e3eaf4;
+	}
+	.spec-light th {
+		font-size: 11px;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--blue-500);
+	}
+	.card p {
+		margin: 6px 0 0;
+		color: var(--ink-body);
+	}
+
+	.proof-box {
+		margin-top: 26px;
+		background: #fff;
+		border: 1.5px solid var(--card-border);
+		border-radius: 16px;
+		padding: 20px 22px;
+	}
+	.proof-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 8px;
+		margin-bottom: 14px;
+	}
+	.proof-sub {
+		font-size: 0.88rem;
+		color: var(--ink-muted);
+	}
+	.proof-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 10px 20px;
+		font-size: 0.92rem;
+		color: var(--ink-body);
+	}
+	.proof-item {
+		display: flex;
+		align-items: baseline;
+		gap: 10px;
+	}
+	.badge {
+		font-family: var(--font-mono);
+		font-size: 10.5px;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		padding: 3px 8px;
+		border-radius: 6px;
+		white-space: nowrap;
+		flex-shrink: 0;
+	}
+	.badge.ok {
+		background: rgba(16, 185, 129, 0.14);
+		color: #047857;
+	}
+	.badge.mid {
+		background: rgba(58, 122, 254, 0.13);
+		color: #1d4ed8;
+	}
+	.badge.wait {
+		background: rgba(245, 158, 11, 0.16);
+		color: #b45309;
+	}
+
+	.laying-box {
+		margin-top: 28px;
+		padding: 26px 26px;
+		background: #ffffff;
+		border: 1.5px solid var(--card-border);
+		border-radius: 20px;
+		box-shadow: 0 10px 28px rgba(10, 25, 41, 0.05);
+	}
+	.laying-title {
+		margin: 6px 0 12px 0;
+		font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+		line-height: 1.2;
+		letter-spacing: -0.02em;
+		color: var(--ink-strong);
+	}
+
+	.dl-strip-6 {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.safety-box {
+		margin-top: 24px;
+		background: #fffbf2;
+		border: 1.5px solid #f3d28c;
+		border-left: 5px solid var(--amber-500);
+		border-radius: 14px;
+		padding: 18px 22px;
+	}
+	.safety-box ul {
+		margin: 6px 0 0;
+		padding-left: 18px;
+		color: var(--ink-body);
+		font-size: 0.92rem;
+	}
+	.safety-box li + li {
+		margin-top: 6px;
+	}
+
+	@media (max-width: 1040px) {
+		.method-grid,
+		.proof-grid {
+			grid-template-columns: 1fr;
+		}
+		.dl-strip-6 {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (max-width: 680px) {
+		.dl-strip-6 {
+			grid-template-columns: 1fr;
+		}
+		.laying-box {
+			padding: 18px;
+		}
+	}
+</style>
