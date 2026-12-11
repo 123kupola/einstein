@@ -9,7 +9,7 @@ import imgString from '../assets/mold_01_string_method_steps.png';
 import imgRuler from '../assets/annotated_18_wooden_trammel_mold_preview.png';
 import imgCutlist from '../assets/mold_04_wall_strips_cutlist_blueprint.png';
 import imgBrick from '../assets/mold_09_8mm_brick_multimaterial_school_kit.png';
-import imgSun from '../assets/sun_output_809_floor.png';
+import imgGoalPoster from '../assets/custom_floor_goal_poster.png';
 
 const DONATE = 'https://revolut.me/clawdie';
 
@@ -190,16 +190,35 @@ const walkRows = [
 		</div>
 	</section>
 
-	<!-- WHAT IT BECOMES + DONATE -->
+	<!-- OUR GOAL + DONATE -->
 	<section class="band band-light">
 		<div class="container grid-2" style="align-items:center;">
-			<div class="figure-frame"><Image src={imgSun} alt="809-tile 12 m floor with a sun motif" /></div>
 			<div>
-				<p class="eyebrow">WHERE THIS GOES</p>
-				<h2 class="section-title">Same tile. Any picture.</h2>
-				<p class="lead">Give us a drawing and every tile gets its own slice of it. 809 tiles fill a 12 m dome floor.</p>
+				<VideoPlayer
+					src="/videos/custom_floor_goal.mp4"
+					poster={imgGoalPoster.src}
+					label="SIMULATION · MANDALA & SUN CRATE CONCEPT"
+					meta="00:42"
+					chapters={[
+						{ t: 0, label: 'Pass 1 · B/W shapes' },
+						{ t: 11, label: 'Pass 2 · Colour & crates' },
+						{ t: 30, label: 'Mandala + Sun goal' },
+					]}
+				/>
+			</div>
+			<div>
+				<p class="eyebrow">OUR LONG-TERM GOAL · SIMULATION TODAY</p>
+				<h2 class="section-title">
+					Where we want to take this:<span class="muted-line">pre-sorted motif crates &amp; real floors.</span>
+				</h2>
+				<p class="lead">
+					We didn&rsquo;t invent this 13-sided shape — mathematicians discovered it in 2023. Because it&rsquo;s so new, practical real-world tooling around it barely exists yet.
+				</p>
+				<p class="lead">
+					Right now, these 809-tile 12 m floors exist <strong>only in our computer simulations</strong>. We&rsquo;re figuring out how to keep DIY molds 100% free and open-source while gathering enough resources for the next dev cycle: physical tile tests, pre-sorted motif crates, and real custom floors.
+				</p>
 				<a class="btn btn-primary" href={DONATE} rel="noopener">Donate ♥</a>
-				<p class="hint" style="margin-top:16px;">Donations fund tests and tooling. No products are promised or shipped yet. Templates stay free (BSD-3-Clause).</p>
+				<p class="hint" style="margin-top:16px;">Donations fund physical workshop tests and next-cycle R&amp;D. No products are sold or shipped yet, and all DIY templates stay free (BSD-3-Clause).</p>
 			</div>
 		</div>
 	</section>
