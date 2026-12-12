@@ -1,17 +1,21 @@
 ---
 import ColibriLayout from '../layouts/ColibriLayout.astro';
 import VideoPlayer from './MasterVideoPlayer.astro';
-import YouTubeEmbed from './YouTubeEmbed.astro';
 import ProtractorWalk from './ProtractorWalk.astro';
 import ImageCarousel from './ImageCarousel.astro';
 import { PORTAL_COPY, type Locale } from '../i18n/content';
 
 import moldPosterSl from '../assets/mold_howto_poster_sl.jpg';
 import moldPosterEn from '../assets/mold_howto_poster_en.jpg';
+import patternPosterSl from '../assets/pattern_0to5_poster_sl.png';
+import patternPosterEn from '../assets/pattern_0to5_poster_en.png';
+import brickShortPosterSl from '../assets/brick_mold_short_poster_sl.jpg';
+import brickShortPosterEn from '../assets/brick_mold_short_poster_en.jpg';
 import goalPosterSl from '../assets/custom_floor_goal_poster_sl.png';
 import goalPosterEn from '../assets/custom_floor_goal_poster_en.png';
 
 // SL slides
+import slIntro01 from '../assets/slides/sl/intro_01_understand_tile.png';
 import slStr01 from '../assets/slides/sl/string_01_circle_hexagon.png';
 import slStr02 from '../assets/slides/sl/string_02_star_knot.png';
 import slStr03 from '../assets/slides/sl/string_03_all_13_corners.png';
@@ -22,12 +26,14 @@ import slJig03 from '../assets/slides/sl/jig_03_seven_strip_profiles.png';
 import slJig04 from '../assets/slides/sl/jig_04_mold_a_assembly.png';
 import slJig05 from '../assets/slides/sl/jig_05_mold_b_mirror.png';
 import slLay01 from '../assets/slides/sl/lay_01_58tile_map.png';
+import slLay02 from '../assets/slides/sl/lay_02_1202tile_rings.png';
 import slBrk01 from '../assets/slides/sl/brick_01_top_clutch_mold.png';
 import slBrk02 from '../assets/slides/sl/brick_02_vgroove_hinge.png';
 import slBrk03 from '../assets/slides/sl/brick_03_scale_ladder.png';
 import slBrk04 from '../assets/slides/sl/brick_04_sun_mosaic.png';
 
 // EN slides
+import enIntro01 from '../assets/slides/en/intro_01_understand_tile.png';
 import enStr01 from '../assets/slides/en/string_01_circle_hexagon.png';
 import enStr02 from '../assets/slides/en/string_02_star_knot.png';
 import enStr03 from '../assets/slides/en/string_03_all_13_corners.png';
@@ -38,6 +44,7 @@ import enJig03 from '../assets/slides/en/jig_03_seven_strip_profiles.png';
 import enJig04 from '../assets/slides/en/jig_04_mold_a_assembly.png';
 import enJig05 from '../assets/slides/en/jig_05_mold_b_mirror.png';
 import enLay01 from '../assets/slides/en/lay_01_58tile_map.png';
+import enLay02 from '../assets/slides/en/lay_02_1202tile_rings.png';
 import enBrk01 from '../assets/slides/en/brick_01_top_clutch_mold.png';
 import enBrk02 from '../assets/slides/en/brick_02_vgroove_hinge.png';
 import enBrk03 from '../assets/slides/en/brick_03_scale_ladder.png';
@@ -52,29 +59,37 @@ const t = PORTAL_COPY[lang];
 
 const DONATE = 'https://revolut.me/clawdie';
 const NOTIFY = 'https://github.com/123kupola/einstein/issues';
+const YT_BRICK_FULL = 'https://youtu.be/MSTWPAa8XBE';
 
 const ASSETS = {
 	sl: {
 		moldPoster: moldPosterSl,
+		patternPoster: patternPosterSl,
+		brickShortPoster: brickShortPosterSl,
 		goalPoster: goalPosterSl,
+		intro: slIntro01,
 		str: [slStr01, slStr02, slStr03, slStr04],
 		jig: [slJig01, slJig02, slJig03, slJig04, slJig05],
-		lay: slLay01,
+		lay: [slLay01, slLay02],
 		brk: [slBrk01, slBrk02, slBrk03, slBrk04],
 	},
 	en: {
 		moldPoster: moldPosterEn,
+		patternPoster: patternPosterEn,
+		brickShortPoster: brickShortPosterEn,
 		goalPoster: goalPosterEn,
+		intro: enIntro01,
 		str: [enStr01, enStr02, enStr03, enStr04],
 		jig: [enJig01, enJig02, enJig03, enJig04, enJig05],
-		lay: enLay01,
+		lay: [enLay01, enLay02],
 		brk: [enBrk01, enBrk02, enBrk03, enBrk04],
 	},
 }[lang];
 
+const primerSlides = [{ img: ASSETS.intro, ...t.methods.primerSlide }];
 const stringSlides = t.stringSec.slides.map((s, idx) => ({ img: ASSETS.str[idx], ...s }));
 const jigSlides = t.jigSec.slides.map((s, idx) => ({ img: ASSETS.jig[idx], ...s }));
-const layingSlides = [{ img: ASSETS.lay, ...t.pourSec.layingSlide }];
+const layingSlides = t.pourSec.layingSlides.map((s, idx) => ({ img: ASSETS.lay[idx], ...s }));
 const brickSlides = t.bricksSec.slides.map((s, idx) => ({ img: ASSETS.brk[idx], ...s }));
 ---
 
@@ -109,29 +124,64 @@ const brickSlides = t.bricksSec.slides.map((s, idx) => ({ img: ASSETS.brk[idx], 
 		</div>
 	</section>
 
-	<!-- PICK A METHOD + HOW FAR THIS IS PROVEN -->
+	<!-- UNDERSTAND THE TILE + UNMISTAKABLE 2-CHOICE FIRST ACTION + ALL 4 METHODS + SCALE-TAGGED PROOF BOX -->
 	<section id="methods" class="band band-light">
 		<div class="container">
-			<p class="eyebrow">{t.methods.eyebrow}</p>
+			<!-- 1. One-card "Understand the Tile in 10 Seconds" Red/Blue + 3 Edge Lengths Primer -->
+			<div style="margin-bottom:32px;">
+				<ImageCarousel label={t.methods.primerLabel} slides={primerSlides} ui={t.carouselUi} />
+			</div>
+
+			<!-- 2. Unmistakable 2-Path First Action Box (Print 31.5 cm A+B PDF vs. Draw with String & Nail) -->
+			<div class="start-box">
+				<p class="eyebrow" style="margin:0 0 6px 0;">{t.methods.startEyebrow}</p>
+				<h2 class="section-title" style="margin-bottom:6px;">{t.methods.startTitle}</h2>
+				<p class="proof-sub" style="margin:0 0 18px 0;">{t.methods.startSub}</p>
+				<div class="grid-2" style="gap:16px;">
+					<div class="start-choice primary">
+						<div>
+							<span class="mono-kicker">{t.methods.startOption1Tag}</span>
+							<h3>{t.methods.startOption1Title}</h3>
+							<p>{t.methods.startOption1Body}</p>
+						</div>
+						<div>
+							<a class="btn btn-primary" href="/templates/hat_315mm_halfscale_AB_1to1_A4.pdf" download>
+								{t.methods.startOption1Btn}
+							</a>
+						</div>
+					</div>
+					<div class="start-choice">
+						<div>
+							<span class="mono-kicker">{t.methods.startOption2Tag}</span>
+							<h3>{t.methods.startOption2Title}</h3>
+							<p>{t.methods.startOption2Body}</p>
+						</div>
+						<div>
+							<a class="btn btn-ghost-light" href="#string">{t.methods.startOption2Btn}</a>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- 3. All 4 Workshop Methods (Stage 1 Template vs. Stage 2 Casting/3D-Print) -->
+			<p class="eyebrow" style="margin-top:34px;">{t.methods.eyebrow}</p>
 			<h2 class="section-title">{t.methods.title}<span class="muted-line">{t.methods.mutedLine}</span></h2>
 			<div class="method-grid">
 				{
 					t.methods.cards.map((c) => (
 						<a class={`method-card${c.featured ? ' featured' : ''}`} href={c.href}>
-							<span class="m-num">{c.id}</span>
+							<div class="m-top">
+								<span class="m-num">{c.id}</span>
+								<span class="m-stage">{c.stage}</span>
+							</div>
 							<strong>{c.title}</strong>
 							<small>{c.sub}</small>
 						</a>
 					))
 				}
 			</div>
-			<p class="hint">
-				{t.methods.hintPrefix}
-				<a href="/templates/hat_63cm_tile_A_1to1_A4_tiled.pdf" download>{t.methods.hintTemplateLink}</a>
-				{t.methods.hintMiddle}
-				<a href="#jig">{t.methods.hintStepC}</a>.
-			</p>
 
+			<!-- 4. Scale-Tagged Proof Box (19.2 cm -> 31.5 cm -> 63.0 cm -> 12-15.3 m) -->
 			<div id="proven" class="proof-box">
 				<div class="proof-head">
 					<span class="mono-kicker" style="margin:0;">{t.methods.proofTitle}</span>
@@ -142,9 +192,10 @@ const brickSlides = t.bricksSec.slides.map((s, idx) => ({ img: ASSETS.brk[idx], 
 						t.methods.proofRows.map((p) => (
 							<div class="proof-item">
 								<span class={`badge ${p.level}`}>{p.badge}</span>
-								<span>
+								<div>
+									<span class="scale-chip">{p.scaleTag}</span>
 									<strong>{p.bold}</strong> — {p.rest}
-								</span>
+								</div>
 							</div>
 						))
 					}
@@ -263,7 +314,7 @@ const brickSlides = t.bricksSec.slides.map((s, idx) => ({ img: ASSETS.brk[idx], 
 		</div>
 	</section>
 
-	<!-- CAST, 4-RING HAND-LAYING GUIDE, SAFETY & TEMPLATES -->
+	<!-- CAST, 0..5 MULTI-RING STRUCTURAL ROTATION SYSTEM (UP TO 1,202 TILES), SAFETY & TEMPLATES -->
 	<section id="pour" class="band band-light">
 		<div class="container">
 			<p class="eyebrow">{t.pourSec.eyebrow}</p>
@@ -279,14 +330,24 @@ const brickSlides = t.bricksSec.slides.map((s, idx) => ({ img: ASSETS.brk[idx], 
 				}
 			</div>
 
-			<!-- 4-RING (58-TILE) CLOCK-FACE HAND-LAYING ORIENTATION GUIDE -->
+			<!-- 0..5 STRUCTURAL ROTATION SYSTEM (3:00 RED/BLUE VIDEO + 2-SLIDE CAROUSEL + 3-PAGE 1,202-TILE PDF) -->
 			<div id="laying" class="laying-box">
-				<div class="grid-2" style="align-items:center;">
+				<p class="eyebrow" style="margin-top:0;">{t.pourSec.layingEyebrow}</p>
+				<h3 class="laying-title">{t.pourSec.layingTitle}</h3>
+				<p class="lead" style="font-size:1.02rem;max-width:960px;">{t.pourSec.layingLead}</p>
+
+				<div class="grid-2" style="align-items:start;margin-top:18px;">
 					<div>
-						<p class="eyebrow" style="margin-top:0;">{t.pourSec.layingEyebrow}</p>
-						<h3 class="laying-title">{t.pourSec.layingTitle}</h3>
-						<p class="lead" style="font-size:1rem;">{t.pourSec.layingLead}</p>
-						<ol class="rule-steps" style="margin-top:14px;">
+						<VideoPlayer
+							src={t.pourSec.layingVideoSrc}
+							poster={ASSETS.patternPoster.src}
+							label={t.pourSec.layingVideoLabel}
+							meta="03:00"
+							downloadText={t.hero.videoDownloadFallback}
+							chaptersAria={t.hero.videoChaptersAria}
+							chapters={t.pourSec.layingVideoChapters}
+						/>
+						<ol class="rule-steps" style="margin-top:16px;">
 							{
 								t.pourSec.layingSteps.map((s) => (
 									<li>
@@ -299,7 +360,7 @@ const brickSlides = t.bricksSec.slides.map((s, idx) => ({ img: ASSETS.brk[idx], 
 								))
 							}
 						</ol>
-						<div class="hero-cta-row" style="margin:16px 0 0 0;">
+						<div class="hero-cta-row" style="margin:18px 0 0 0;">
 							<a class="btn btn-primary" href={t.pourSec.layingPdfHref} download>
 								{t.pourSec.layingPdfBtn}
 							</a>
@@ -341,7 +402,7 @@ const brickSlides = t.bricksSec.slides.map((s, idx) => ({ img: ASSETS.brk[idx], 
 		</div>
 	</section>
 
-	<!-- D: BRICKS -->
+	<!-- D: BRICKS (FAST 32s SELF-HOSTED MP4 + LINK TO FULL 02:15 YOUTUBE WALKTHROUGH) -->
 	<section id="bricks" class="band band-dark">
 		<div class="container">
 			<div class="grid-2" style="align-items:start;">
@@ -349,9 +410,22 @@ const brickSlides = t.bricksSec.slides.map((s, idx) => ({ img: ASSETS.brk[idx], 
 					<p class="eyebrow">{t.bricksSec.eyebrow}</p>
 					<h2 class="section-title">{t.bricksSec.title}</h2>
 					<p class="lead">{t.bricksSec.lead1}</p>
-					<p class="lead" style="margin-bottom:22px;">{t.bricksSec.lead2}</p>
-					<YouTubeEmbed videoId="MSTWPAa8XBE" title={t.bricksSec.ytTitle} badge="02:15" />
-					<p class="hint" style="margin-top:10px;">{t.bricksSec.ytNote}</p>
+					<p class="lead" style="margin-bottom:20px;">{t.bricksSec.lead2}</p>
+					<VideoPlayer
+						src={t.bricksSec.shortVideoSrc}
+						poster={ASSETS.brickShortPoster.src}
+						label={t.bricksSec.shortVideoLabel}
+						meta="00:32"
+						downloadText={t.hero.videoDownloadFallback}
+						chaptersAria={t.hero.videoChaptersAria}
+						chapters={t.bricksSec.shortVideoChapters}
+					/>
+					<div class="hero-cta-row" style="margin:14px 0 0 0;">
+						<a class="btn btn-ghost-dark" href={YT_BRICK_FULL} rel="noopener">
+							▶ {t.bricksSec.ytFullBtn}
+						</a>
+					</div>
+					<p class="hint" style="margin-top:10px;">{t.bricksSec.ytFullNote}</p>
 				</div>
 				<div>
 					<ImageCarousel label={t.bricksSec.carouselLabel} slides={brickSlides} ui={t.carouselUi} />
@@ -360,7 +434,7 @@ const brickSlides = t.bricksSec.slides.map((s, idx) => ({ img: ASSETS.brk[idx], 
 		</div>
 	</section>
 
-	<!-- OUR GOAL + ATTRIBUTION + DONATE -->
+	<!-- OUR GOAL + ATTRIBUTION + 1€–3€–5€ TIP SCALE + DONATE -->
 	<section id="goal" class="band band-light">
 		<div class="container grid-2" style="align-items:center;">
 			<div>
@@ -385,6 +459,22 @@ const brickSlides = t.bricksSec.slides.map((s, idx) => ({ img: ASSETS.brk[idx], 
 				<p class="lead">
 					{t.goalSec.honestLeadBefore}<strong>{t.goalSec.honestLeadStrong}</strong>{t.goalSec.honestLeadAfter}
 				</p>
+
+				<!-- 1€ / 3€ / 5€+ voluntary Revolut tip scale -->
+				<div class="tip-scale-box">
+					<span class="mono-kicker" style="margin:0 0 8px 0;">{t.goalSec.tipScaleLabel}</span>
+					<div class="tip-pills">
+						{
+							t.goalSec.tipTiers.map((tier) => (
+								<a class="tip-pill" href={DONATE} rel="noopener">
+									<strong>{tier.amount}</strong>
+									<span>{tier.desc}</span>
+								</a>
+							))
+						}
+					</div>
+				</div>
+
 				<div class="hero-cta-row" style="margin:18px 0 0 0;">
 					<a class="btn btn-primary" href={DONATE} rel="noopener">{t.donateLabel}</a>
 					<a class="btn btn-ghost-light" href={NOTIFY} rel="noopener">{t.goalSec.githubBtn}</a>
@@ -396,6 +486,39 @@ const brickSlides = t.bricksSec.slides.map((s, idx) => ({ img: ASSETS.brk[idx], 
 </ColibriLayout>
 
 <style>
+	.start-box {
+		background: #ffffff;
+		border: 1.5px solid var(--card-border);
+		border-radius: 20px;
+		padding: 24px 26px;
+		box-shadow: 0 10px 26px rgba(10, 25, 41, 0.04);
+	}
+	.start-choice {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 14px;
+		padding: 20px 22px;
+		border-radius: 16px;
+		background: var(--ice-bg);
+		border: 1.5px solid var(--card-border);
+	}
+	.start-choice.primary {
+		background: var(--card-blue-bg);
+		border: 2px solid var(--blue-500);
+	}
+	.start-choice h3 {
+		margin: 6px 0 8px 0;
+		font-size: 1.18rem;
+		line-height: 1.25;
+		color: var(--ink-strong);
+	}
+	.start-choice p {
+		margin: 0;
+		font-size: 0.94rem;
+		color: var(--ink-body);
+	}
+
 	.method-grid {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -406,7 +529,7 @@ const brickSlides = t.bricksSec.slides.map((s, idx) => ({ img: ASSETS.brk[idx], 
 		display: flex;
 		flex-direction: column;
 		gap: 6px;
-		padding: 22px;
+		padding: 20px 22px;
 		background: #fff;
 		border: 1.5px solid var(--card-border);
 		border-radius: 16px;
@@ -422,8 +545,21 @@ const brickSlides = t.bricksSec.slides.map((s, idx) => ({ img: ASSETS.brk[idx], 
 		background: var(--card-blue-bg);
 		border: 2px solid var(--blue-500);
 	}
+	.m-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+	}
+	.m-stage {
+		font-family: var(--font-mono);
+		font-size: 10.5px;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		color: var(--ink-muted);
+	}
 	.method-card strong {
-		font-size: 1.15rem;
+		font-size: 1.14rem;
 	}
 	.method-card small {
 		color: var(--ink-body);
@@ -491,30 +627,42 @@ const brickSlides = t.bricksSec.slides.map((s, idx) => ({ img: ASSETS.brk[idx], 
 		margin-bottom: 14px;
 	}
 	.proof-sub {
-		font-size: 0.88rem;
+		font-size: 0.9rem;
 		color: var(--ink-muted);
 	}
 	.proof-grid {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 10px 20px;
+		gap: 12px 20px;
 		font-size: 0.92rem;
 		color: var(--ink-body);
 	}
 	.proof-item {
 		display: flex;
-		align-items: baseline;
+		align-items: flex-start;
 		gap: 10px;
+	}
+	.scale-chip {
+		display: inline-block;
+		font-family: var(--font-mono);
+		font-size: 11px;
+		font-weight: 700;
+		color: var(--blue-600);
+		background: rgba(58, 122, 254, 0.09);
+		padding: 1px 7px;
+		border-radius: 5px;
+		margin-right: 6px;
 	}
 	.badge {
 		font-family: var(--font-mono);
 		font-size: 10.5px;
 		font-weight: 700;
 		letter-spacing: 0.08em;
-		padding: 3px 8px;
+		padding: 4px 8px;
 		border-radius: 6px;
 		white-space: nowrap;
 		flex-shrink: 0;
+		margin-top: 2px;
 	}
 	.badge.ok {
 		background: rgba(16, 185, 129, 0.14);
@@ -538,8 +686,8 @@ const brickSlides = t.bricksSec.slides.map((s, idx) => ({ img: ASSETS.brk[idx], 
 		box-shadow: 0 10px 28px rgba(10, 25, 41, 0.05);
 	}
 	.laying-title {
-		margin: 6px 0 12px 0;
-		font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+		margin: 6px 0 10px 0;
+		font-size: clamp(1.35rem, 2.3vw, 1.78rem);
 		line-height: 1.2;
 		letter-spacing: -0.02em;
 		color: var(--ink-strong);
@@ -567,6 +715,45 @@ const brickSlides = t.bricksSec.slides.map((s, idx) => ({ img: ASSETS.brk[idx], 
 		margin-top: 6px;
 	}
 
+	.tip-scale-box {
+		margin-top: 16px;
+		padding: 14px 16px;
+		background: #ffffff;
+		border: 1.5px solid var(--card-border);
+		border-radius: 14px;
+	}
+	.tip-pills {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 10px;
+	}
+	.tip-pill {
+		display: flex;
+		flex-direction: column;
+		gap: 3px;
+		padding: 10px 12px;
+		border-radius: 10px;
+		background: var(--ice-bg);
+		border: 1.5px solid var(--card-border);
+		color: var(--ink-strong);
+		text-decoration: none !important;
+		transition: border-color 0.14s, transform 0.14s;
+	}
+	.tip-pill:hover {
+		border-color: var(--blue-500);
+		transform: translateY(-1px);
+	}
+	.tip-pill strong {
+		font-family: var(--font-mono);
+		font-size: 1.05rem;
+		color: var(--blue-600);
+	}
+	.tip-pill span {
+		font-size: 0.82rem;
+		color: var(--ink-body);
+		line-height: 1.3;
+	}
+
 	@media (max-width: 1040px) {
 		.method-grid,
 		.proof-grid {
@@ -577,10 +764,12 @@ const brickSlides = t.bricksSec.slides.map((s, idx) => ({ img: ASSETS.brk[idx], 
 		}
 	}
 	@media (max-width: 680px) {
-		.dl-strip-6 {
+		.dl-strip-6,
+		.tip-pills {
 			grid-template-columns: 1fr;
 		}
-		.laying-box {
+		.laying-box,
+		.start-box {
 			padding: 18px;
 		}
 	}

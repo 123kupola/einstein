@@ -2,27 +2,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1420mm" height="860mm" viewBox="0 0 1420 860">
   <!--
     SAMO ENA PLOŠČICA / ONLY 1 TILE — 1:1 MILLIMETER CUT FILE (1 SVG unit = 1.000 mm)
-    Red (#ff0000)  = 1:1 outer cut lines
-    Blue (#0055ff) = 100.00 mm calibration square & 12h laying-orientation arrow
+    Red (#dc2626)  = Tile A 1:1 cut lines & A0 (12h) reference arrow
+    Blue (#0055ff) = 100.00 mm calibration square & Mirror Tile B cut lines / B0 (12h) reference arrow
   -->
   <g id="Calibration_100mm_Square" stroke="#0055ff" stroke-width="0.35" fill="none">
     <rect x="30" y="30" width="100.000" height="100.000"/>
     <text x="80" y="83" text-anchor="middle" fill="#0055ff" stroke="none" font-family="monospace" font-size="7">100.00 x 100.00 mm</text>
   </g>
-  <g id="Tile_A_630mm" stroke="#ff0000" stroke-width="0.25" fill="none">
+  <g id="Tile_A_630mm_Red" stroke="#dc2626" stroke-width="0.25" fill="none">
     <polygon points="207.500,425.466 50.000,516.399 102.500,607.332 312.500,607.332 365.000,516.399 522.500,607.332 680.000,516.399 627.500,425.466 522.500,425.466 522.500,243.601 365.000,152.668 312.500,243.601 207.500,243.601"/>
-    <line x1="365.0" y1="392.0" x2="365.0" y2="358.0" stroke="#0055ff" stroke-width="1.2"/><polygon points="365.0,352.0 360.5,361.0 369.5,361.0" fill="#0055ff" stroke="none"/><text x="365.0" y="348.0" text-anchor="middle" fill="#0055ff" stroke="none" font-family="monospace" font-size="8">12h (UP)</text><text x="365.0" y="404.0" text-anchor="middle" fill="#0055ff" stroke="none" font-family="monospace" font-size="10">TILE A / PLOSCICA A (630.0 x 454.7 mm)</text>
+    <line x1="365.0" y1="392.0" x2="365.0" y2="358.0" stroke="#dc2626" stroke-width="1.2"/><polygon points="365.0,352.0 360.5,361.0 369.5,361.0" fill="#dc2626" stroke="none"/><text x="365.0" y="348.0" text-anchor="middle" fill="#dc2626" stroke="none" font-family="monospace" font-size="8">STEP 0 / 12h (0 deg)</text><text x="365.0" y="404.0" text-anchor="middle" fill="#dc2626" stroke="none" font-family="monospace" font-size="10">RED TILE A / RDECA A (630.0 x 454.7 mm)</text>
   </g>
-  <g id="Tile_B_630mm_Mirror" stroke="#ff0000" stroke-width="0.25" fill="none">
+  <g id="Tile_B_630mm_Blue_Mirror" stroke="#0055ff" stroke-width="0.25" fill="none">
     <polygon points="1212.500,425.466 1370.000,516.399 1317.500,607.332 1107.500,607.332 1055.000,516.399 897.500,607.332 740.000,516.399 792.500,425.466 897.500,425.466 897.500,243.601 1055.000,152.668 1107.500,243.601 1212.500,243.601"/>
-    <line x1="1055.0" y1="392.0" x2="1055.0" y2="358.0" stroke="#0055ff" stroke-width="1.2"/><polygon points="1055.0,352.0 1050.5,361.0 1059.5,361.0" fill="#0055ff" stroke="none"/><text x="1055.0" y="348.0" text-anchor="middle" fill="#0055ff" stroke="none" font-family="monospace" font-size="8">12h (UP)</text><text x="1055.0" y="404.0" text-anchor="middle" fill="#0055ff" stroke="none" font-family="monospace" font-size="10">MIRROR B / ZRCALNA B (630.0 x 454.7 mm)</text>
+    <line x1="1055.0" y1="392.0" x2="1055.0" y2="358.0" stroke="#0055ff" stroke-width="1.2"/><polygon points="1055.0,352.0 1050.5,361.0 1059.5,361.0" fill="#0055ff" stroke="none"/><text x="1055.0" y="348.0" text-anchor="middle" fill="#0055ff" stroke="none" font-family="monospace" font-size="8">STEP 0 / 12h (0 deg)</text><text x="1055.0" y="404.0" text-anchor="middle" fill="#0055ff" stroke="none" font-family="monospace" font-size="10">BLUE MIRROR B / MODRA B (630.0 x 454.7 mm)</text>
   </g>
-  <g id="Tile_A_315mm" stroke="#ff0000" stroke-width="0.25" fill="none">
+  <g id="Tile_A_315mm_Red" stroke="#dc2626" stroke-width="0.25" fill="none">
     <polygon points="286.250,742.733 207.500,788.200 233.750,833.666 338.750,833.666 365.000,788.200 443.750,833.666 522.500,788.200 496.250,742.733 443.750,742.733 443.750,651.801 365.000,606.334 338.750,651.801 286.250,651.801"/>
-    <line x1="365.0" y1="732.0" x2="365.0" y2="698.0" stroke="#0055ff" stroke-width="1.2"/><polygon points="365.0,692.0 360.5,701.0 369.5,701.0" fill="#0055ff" stroke="none"/><text x="365.0" y="688.0" text-anchor="middle" fill="#0055ff" stroke="none" font-family="monospace" font-size="8">12h (UP)</text><text x="365.0" y="744.0" text-anchor="middle" fill="#0055ff" stroke="none" font-family="monospace" font-size="10">315.0 mm TILE A</text>
+    <line x1="365.0" y1="732.0" x2="365.0" y2="698.0" stroke="#dc2626" stroke-width="1.2"/><polygon points="365.0,692.0 360.5,701.0 369.5,701.0" fill="#dc2626" stroke="none"/><text x="365.0" y="688.0" text-anchor="middle" fill="#dc2626" stroke="none" font-family="monospace" font-size="8">STEP 0 / 12h (0 deg)</text><text x="365.0" y="744.0" text-anchor="middle" fill="#dc2626" stroke="none" font-family="monospace" font-size="10">315.0 mm RED TILE A</text>
   </g>
-  <g id="Tile_B_315mm_Mirror" stroke="#ff0000" stroke-width="0.25" fill="none">
+  <g id="Tile_B_315mm_Blue_Mirror" stroke="#0055ff" stroke-width="0.25" fill="none">
     <polygon points="898.750,742.733 977.500,788.200 951.250,833.666 846.250,833.666 820.000,788.200 741.250,833.666 662.500,788.200 688.750,742.733 741.250,742.733 741.250,651.801 820.000,606.334 846.250,651.801 898.750,651.801"/>
-    <line x1="820.0" y1="732.0" x2="820.0" y2="698.0" stroke="#0055ff" stroke-width="1.2"/><polygon points="820.0,692.0 815.5,701.0 824.5,701.0" fill="#0055ff" stroke="none"/><text x="820.0" y="688.0" text-anchor="middle" fill="#0055ff" stroke="none" font-family="monospace" font-size="8">12h (UP)</text><text x="820.0" y="744.0" text-anchor="middle" fill="#0055ff" stroke="none" font-family="monospace" font-size="10">315.0 mm MIRROR B</text>
+    <line x1="820.0" y1="732.0" x2="820.0" y2="698.0" stroke="#0055ff" stroke-width="1.2"/><polygon points="820.0,692.0 815.5,701.0 824.5,701.0" fill="#0055ff" stroke="none"/><text x="820.0" y="688.0" text-anchor="middle" fill="#0055ff" stroke="none" font-family="monospace" font-size="8">STEP 0 / 12h (0 deg)</text><text x="820.0" y="744.0" text-anchor="middle" fill="#0055ff" stroke="none" font-family="monospace" font-size="10">315.0 mm BLUE MIRROR B</text>
   </g>
 </svg>
