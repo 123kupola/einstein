@@ -8,6 +8,7 @@ export interface ChapterItem {
 export interface ProofRow {
 	level: 'ok' | 'mid' | 'wait';
 	badge: string;
+	scaleTag: string;
 	bold: string;
 	rest: string;
 }
@@ -59,7 +60,6 @@ export interface PortalCopy {
 		leadAfterStrong: string;
 		ctaPrimary: string;
 		videoSrc: string;
-		videoPosterKey: Locale;
 		videoLabel: string;
 		videoDownloadFallback: string;
 		videoChaptersAria: string;
@@ -67,20 +67,30 @@ export interface PortalCopy {
 	};
 
 	methods: {
+		primerLabel: string;
+		primerSlide: SlideMeta;
+		startEyebrow: string;
+		startTitle: string;
+		startSub: string;
+		startOption1Tag: string;
+		startOption1Title: string;
+		startOption1Body: string;
+		startOption1Btn: string;
+		startOption2Tag: string;
+		startOption2Title: string;
+		startOption2Body: string;
+		startOption2Btn: string;
 		eyebrow: string;
 		title: string;
 		mutedLine: string;
 		cards: {
 			id: string;
+			stage: string;
 			href: string;
 			title: string;
 			sub: string;
 			featured?: boolean;
 		}[];
-		hintPrefix: string;
-		hintTemplateLink: string;
-		hintMiddle: string;
-		hintStepC: string;
 		proofTitle: string;
 		proofSub: string;
 		proofRows: ProofRow[];
@@ -134,10 +144,13 @@ export interface PortalCopy {
 		layingTitle: string;
 		layingLead: string;
 		layingSteps: RuleStep[];
+		layingVideoSrc: string;
+		layingVideoLabel: string;
+		layingVideoChapters: ChapterItem[];
 		layingPdfHref: string;
 		layingPdfBtn: string;
 		layingCarouselLabel: string;
-		layingSlide: SlideMeta;
+		layingSlides: [SlideMeta, SlideMeta];
 		safetyTitle: string;
 		safetyRules: { bold: string; rest: string }[];
 		templates: TemplateLink[];
@@ -148,8 +161,11 @@ export interface PortalCopy {
 		title: string;
 		lead1: string;
 		lead2: string;
-		ytTitle: string;
-		ytNote: string;
+		shortVideoSrc: string;
+		shortVideoLabel: string;
+		shortVideoChapters: ChapterItem[];
+		ytFullBtn: string;
+		ytFullNote: string;
 		carouselLabel: string;
 		slides: [SlideMeta, SlideMeta, SlideMeta, SlideMeta];
 	};
@@ -168,6 +184,8 @@ export interface PortalCopy {
 		honestLeadBefore: string;
 		honestLeadStrong: string;
 		honestLeadAfter: string;
+		tipScaleLabel: string;
+		tipTiers: { amount: string; desc: string }[];
 		githubBtn: string;
 		disclaimer: string;
 	};
@@ -186,9 +204,9 @@ export interface PortalCopy {
 export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 	sl: {
 		lang: 'sl',
-		metaTitle: 'ein·stein · Samo ena ploščica — Brezplačni DIY kalupi, šablone 1:1 in ročni polagalni načrt',
+		metaTitle: 'ein·stein · Samo ena ploščica — Brezplačni DIY kalupi, šablone 1:1 in priročnik 0..5 (do 1.202 ploščic)',
 		metaDescription:
-			'Ena 13-strana ploščica einstein (nem. ein Stein = en kamen) pokrije tla v vzorcu, ki se nikoli ne ponovi. Brezplačne 1:1 šablone, 4 načini izdelave kalupa, 8 mm kocke in 4-obročni ročni polagalni načrt.',
+			'Ena 13-strana ploščica einstein (nem. ein Stein = en kamen) pokrije tla brez ponavljanja. Brezplačne 1:1 šablone, 4 načini izdelave kalupa, 8 mm kocke in večobročni polagalni priročnik 0..5 za 58 do 1.202 ploščic (R = 7,65 m).',
 		canonicalUrl: 'https://einstein.smilepowered.org/',
 		ogImageUrl: 'https://einstein.smilepowered.org/og-image-sl.png',
 		brandSuffix: 'SAMO ENA PLOŠČICA',
@@ -197,7 +215,7 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 			string: 'Vrvica',
 			protractor: 'Kotomer',
 			jig: 'Leseni kalup',
-			laying: 'Polaganje',
+			laying: 'Vzorec 0..5',
 			bricks: '8 mm kocke',
 		},
 		donateLabel: 'Doniraj ♥',
@@ -207,15 +225,13 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 			eyebrow: 'NEMŠKO »EIN STEIN« = EN KAMEN (NE PO FIZIKU) · BREZPLAČNO IN PRIJAZNO ZA SAMOGRADITELJE',
 			titleLine1: 'Ena ploščica.',
 			titleEm: 'Tla, ki se nikoli ne ponovijo.',
-			leadBeforeStrong:
-				'Ena sama 13-strana oblika pokrije tla, ne da bi se vzorec kdaj koli ponovil: ',
+			leadBeforeStrong: 'Ena sama 13-strana oblika pokrije poljubno velika tla brez ponavljanja vzorca: ',
 			leadStrong:
-				'približno 6 ploščic obrneš z osnovnim licem navzgor, približno 1 od 7 pa je ista oblika, obrnjena zrcalno',
+				'približno 6 rdečih osnovnih ploščic A obrneš z licem navzgor, približno 1 od 7 pa je ista šablona, obrnjena zrcalno (modra B)',
 			leadAfterStrong:
-				'. Preizkusni kalup lahko sestaviš sam; vsi načrti, 1:1 šablone in polagalna karta so brezplačni.',
-			ctaPrimary: 'Izdelaj kalup ↓',
+				'. Vsi načrti, 1:1 šablone in večobročni priročnik (vse do 1.202 ploščic / R = 7,65 m) so brezplačni.',
+			ctaPrimary: 'Začni v 10 minutah ↓',
 			videoSrc: '/videos/mold_howto_sl.mp4',
-			videoPosterKey: 'sl',
 			videoLabel: 'IZDELAVA KALUPA · OD ZAČETKA DO KONCA',
 			videoDownloadFallback: 'Prenesi video',
 			videoChaptersAria: 'Skok na korak videa',
@@ -229,86 +245,110 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 		},
 
 		methods: {
-			eyebrow: 'KORAK 0 · IZBERI SVOJ NAČIN',
-			title: 'Štiri poti do iste oblike.',
-			mutedLine: 'Izberi tisto, kar imaš pri roki v delavnici.',
+			primerLabel: 'OSNOVNA GEOMETRIJA · RDEČA A + MODRA ZRCALNA B + PRVI PROPELER',
+			primerSlide: {
+				pill: 'Razumi obliko',
+				caption: 'SAMO 3 DOLŽINE STRANIC (105,0 · 181,9 · 210,0 MM) · ISTA ŠABLONA OBRNJENA OKROG DA MODRO B',
+				alt: 'Pregledna skica 13-strane rdeče ploščice A, obrnjene modre zrcalne B in prvega 5-delnega sklopa propelerja',
+			},
+			startEyebrow: 'PRVI KORAK · PREIZKUSI OBLIKO V 10 MINUTAH (IZBERI ENO OD DVEH POTI)',
+			startTitle: 'Najprej pridobi 13-strano šablono:',
+			startSub: 'Ko imaš šablono iz papirja ali 4 mm vezane plošče v roki, z njo sestaviš leseni kalup za beton (C) ali okvir iz 8 mm kock (D).',
+			startOption1Tag: 'POT 1 · NAJHITREJŠI ZAČETEK NA MIZI',
+			startOption1Title: 'Natisni polovično 31,5 cm šablono A + B (PDF)',
+			startOption1Body: 'Natisni pri 100 % (preveri 100,0 mm merilo), izreži 6 rdečih A in 1 modro B iz kartona ter sestavi prvi propeler na mizi.',
+			startOption1Btn: 'Prenesi 31,5 cm A+B PDF ↓',
+			startOption2Tag: 'POT 2 · BREZ TISKALNIKA IN ELEKTRIČNEGA ORODJA',
+			startOption2Title: 'Nariši polno 63 cm šablono z vrvico in žebljem',
+			startOption2Body: 'En žebelj, 31,5 cm vrvice in svinčnik na vezani plošči določijo vseh 13 oglišč brez ravnila in brez kotomera.',
+			startOption2Btn: 'Odpri postopek z vrvico (A) ↓',
+
+			eyebrow: 'VSI 4 DELAVNIŠKI POSTOPKI · OD ŠABLONE DO ODLITKA',
+			title: 'Štiri poti do iste ploščice.',
+			mutedLine: '1. in 2. narišeta šablono · 3. in 4. izdelata prave ploščice.',
 			cards: [
 				{
 					id: 'A',
+					stage: '1. FAZA · ŠABLONA',
 					href: '#string',
 					title: 'Vrvica in žebelj',
 					sub: 'Brez ravnila in električnega orodja. Polna velikost 63 cm.',
 				},
 				{
 					id: 'B',
+					stage: '1. FAZA · ŠABLONA',
 					href: '#protractor',
 					title: 'Kotomer in ravnilo',
 					sub: 'Najhitreje na papirju. Preizkusna velikost 31,5 cm.',
 				},
 				{
 					id: 'C',
+					stage: '2. FAZA · KALUP ZA ULIVANJE',
 					href: '#jig',
-					title: 'Leseni kalup za ulivanje',
-					sub: 'Zajeralna žaga, samo kota 30° in 45°.',
+					title: 'Leseni kalup 30° / 45°',
+					sub: '13 letev na zajeralni žagi (samo kota 30° in 45°). Za beton ali mavec.',
 					featured: true,
 				},
 				{
 					id: 'D',
+					stage: '2. FAZA · ŠOLE IN 3D-TISK',
 					href: '#bricks',
 					title: '8 mm igrače-kocke',
-					sub: 'Za otroke, šole in 3D-tisk. Velikost 19,2 cm (1 list A4).',
+					sub: '13 ravnih kock + 13 zgornjih kotnikov na 1 listu A4 (19,2 cm).',
 				},
 			],
-			hintPrefix: 'Nimaš časa za risanje? ',
-			hintTemplateLink: 'Natisni 1:1 A4 šablono',
-			hintMiddle: ' in skoči naravnost na ',
-			hintStepC: 'leseni kalup (C)',
-			proofTitle: 'KAJ JE ŽE PREIZKUŠENO V PRAKSI',
-			proofSub: 'Kaj je potrjeno danes in kaj sam preizkusi, preden se lotiš velikega dvorišča',
+			proofTitle: 'KAJ PREVERIŠ PRI VSAKEM MERILU (OD MIZE DO ZIMSKEGA TESTA)',
+			proofSub: ' Kaj je že dokazano danes in kaj je načrtovano za terenske preizkuse trdnosti',
 			proofRows: [
 				{
 					level: 'ok',
 					badge: 'DOKAZANO',
-					bold: '13-strana geometrija ploščice',
-					rest: 'točna matematika monotile (2023) in zaprti stiki brez rež',
+					scaleTag: '19,2 cm · Šolska miza',
+					bold: 'Geometrija in ujemanje kod 0..5',
+					rest: '1 list A4, 8 mm kocke in zaprti stiki modro-rdečih propelerjev',
 				},
 				{
 					level: 'ok',
 					badge: 'DOKAZANO',
+					scaleTag: '31,5 cm · Polovična šablona',
 					bold: '1:1 A4 šablone in CNC/laserski SVG',
-					rest: 'preverjeno s kontrolnim merilom 100,0 mm na vsakem listu',
+					rest: 'preverjeno s kontrolnim merilom 100,0 mm in obratom A / zrcalna B',
 				},
 				{
 					level: 'mid',
 					badge: 'PREVERJENO NA MIZI',
-					bold: 'Vrvica, kotomer, leseni rezi 30°/45° in 8 mm kocke',
-					rest: 'preverjeno v CAD-u in delavniškem merilu',
+					scaleTag: '63,0 cm · Delavniški kalup',
+					bold: 'Vrvica, 2-luknjasta letev in rezi 30°/45°',
+					rest: '7 mer stenskih letev (25 × 15 mm) sestavi oba kalupa A in B',
 				},
 				{
 					level: 'wait',
-					badge: 'ŠE NI TESTIRANO',
-					bold: 'Zunanja zmrzal, dež in soljenje čez zimo',
-					rest: 'najprej odlij 1 ploščico in jo pusti zunaj čez zimo',
+					badge: 'NAČRTOVAN TEST',
+					scaleTag: '63,0 cm · 1 zunanji odlitek',
+					bold: 'Zmrzal, dež in cikli tajanja čez zimo',
+					rest: 'še ni testirano — najprej odlij 1 ploščico in jo pusti zunaj čez zimo',
 				},
 				{
 					level: 'wait',
-					badge: 'ŠE NI TESTIRANO',
-					bold: 'Povozna in konstrukcijska nosilnost',
-					rest: 'meritve za vozila in večje obremenitve še niso opravljene',
+					badge: 'NAČRTOVAN TEST',
+					scaleTag: '63,0 cm · Obremenitev',
+					bold: 'Upogibna trdnost ožine in povoznost',
+					rest: 'meritve nosilnosti z AR-mrežico in V-utori so v načrtu',
 				},
 				{
 					level: 'wait',
 					badge: 'SAMO SIMULACIJA',
-					bold: '12 m (809 ploščic) poslikana tla po naročilu',
-					rest: 'trenutno računalniška simulacija, še ne zgrajena tla',
+					scaleTag: 'Ø 12–15,3 m · 809–1.202 kos',
+					bold: 'Velika poslikana tla z motivi po naročilu',
+					rest: 'računalniška simulacija cilja, še ne zgrajena fizična tla',
 				},
 			],
 		},
 
 		carouselUi: {
 			zoomBtn: '⤢ Povečaj',
-			zoomTitle: 'Odpri skico v polni ločljivosti (1600 × 1040)',
-			slideWord: 'KORAK',
+			zoomTitle: 'Odpri skico v polni ločljivosti',
+			slideWord: 'SKICA',
 			prevAria: 'Prejšnja skica',
 			nextAria: 'Naslednja skica',
 			lbPrev: '← Nazaj',
@@ -342,8 +382,8 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 				},
 				{
 					num: '05',
-					title: 'Izreži enkrat, obrni za zrcalno B',
-					body: 'Poveži vseh 13 točk, izreži iz 4 mm vezane plošče in napiši »ZGORAJ«. Ko šablono obrneš okrog, dobiš točno zrcalno ploščico B.',
+					title: 'Izreži enkrat, obrni za modro zrcalno B',
+					body: 'Poveži vseh 13 točk, izreži iz 4 mm vezane plošče in označi »ZGORAJ + puščica korak 0 (12h)«. Obrnjena šablona da modro zrcalno B.',
 				},
 			],
 			carouselLabel: 'VRVICA IN ŽEBELJ · 4 ZAPOREDNI KORAKI',
@@ -365,7 +405,7 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 				},
 				{
 					pill: 'Zrcalni obrat',
-					caption: 'ENA 4 MM ŠABLONA ZA KALUP A IN ZRCALNI KALUP B',
+					caption: 'ENA 4 MM ŠABLONA ZA RDEČI KALUP A IN MODRI KALUP B',
 					alt: 'Korak 4 metode z vrvico: obrat iste 4 mm šablone za zrcalni kalup B',
 				},
 			],
@@ -408,7 +448,7 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 				{
 					num: '02',
 					title: 'Izreži eno 4 mm šablono',
-					body: 'Z lesenim šestilom ali natisnjeno 1:1 šablono izreži eno samo 4 mm vezano ploščo in označi »ZGORAJ«.',
+					body: 'Z lesenim šestilom ali natisnjeno 1:1 šablono izreži eno samo 4 mm vezano ploščo in označi smer koraka 0 (12h).',
 				},
 				{
 					num: '03',
@@ -422,8 +462,8 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 				},
 				{
 					num: '05',
-					title: 'Sestavi še zrcalni kalup B',
-					body: 'Obrni isto šablono z napisom navzgor in obrni nesimetrične letve. Potrebuješ približno 1 zrcalno ploščico B na vsakih 6 osnovnih A.',
+					title: 'Sestavi še modri zrcalni kalup B',
+					body: 'Obrni isto šablono z napisom navzgor in obrni nesimetrične letve. Tla potrebujejo ~6 rdečih osnovnih A na vsako 1 modro zrcalno B.',
 				},
 			],
 			tableHeaders: ['Kos', 'Št.', 'Notranja (mm)', 'Zunanja (mm)', 'Kot L / D'],
@@ -467,8 +507,8 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 		},
 
 		pourSec: {
-			eyebrow: 'ULIVANJE, ROČNO POLAGANJE IN VARNOST',
-			title: 'Ulij, označi smer 12h in polagaj po urah.',
+			eyebrow: 'ULIVANJE, SISTEM ORIENTACIJ 0..5 (DO 1.202 PLOŠČIC) IN VARNOST',
+			title: 'Ulij, označi korak 0 (12h) in polagaj poljubno število obročev.',
 			cards: [
 				{
 					kicker: '01 · PRIPRAVA IN MREŽICA',
@@ -479,39 +519,55 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 					body: 'Vlij beton z nizkim deležem vode (30–40 mm za vrtne plošče ali 15 mm za preizkus). Ob stranice za 30 s pritisni vibracijski brusilnik brez papirja, da iztisneš mehurčke.',
 				},
 				{
-					kicker: '03 · PUŠČICA 12h IN RAZMIK',
-					body: 'Po 48 urah ploščico razkalupi, na hrbtni strani s kredo preriši puščico 12h iz 1:1 šablone in polagaj od sredine navzven s 3,5 mm distančniki.',
+					kicker: '03 · PUŠČICA KORAKA 0 (12h)',
+					body: 'Po 48 urah ploščico razkalupi, na hrbtni strani s kredo označi puščico koraka 0 (A0 za rdečo A, B0 za modro B) in polagaj s 3,5 mm distančniki.',
 				},
 			],
-			layingEyebrow: 'NOVO · ROČNI POLAGALNI NAČRT ZA PRVE 4 OBROČE (58 PLOŠČIC = Ø ~3,4 M)',
-			layingTitle: 'Brez kotomera na dvorišču: vsaka ploščica kaže na eno od 6 ur.',
+			layingEyebrow: 'STRUKTURNO UPRAVLJANJE ROTACIJ 0..5 · OD 4 OBROČEV (58) DO 17 OBROČEV (1.202 PLOŠČIC = R 7,65 M)',
+			layingTitle: 'Pišemo 0..5 v desno za čisto strukturo, obračamo pa po najkrajši poti (1L / 2L).',
 			layingLead:
-				'Vsaka 1:1 šablona ima vtisnjeno puščico 12h (GOR). Za 3,4 m vrtni krog odliješ 51 svetlih osnovnih ploščic A in le 7 modrih zrcalnih ploščic B (#1, #16, #20, #24, #28, #33 in #52), nato pa vsako ploščico obrneš na 12h, 2h, 4h, 6h, 8h ali 10h.',
+				'Za zapis poljubno velikih tal (več kot 4 obroči!) vse zasuke pišemo v ENI SMERI urinega kazalca: 0, 1, 2, 3, 4, 5 (po +60°). Tako takoj opaziš, da vsaka modra zrcalna ploščica B(k) zaklene rdeči propeler sosed A(k+1), A(k+1), A(k+3) in A(k). Pri fizičnem zasuku v roki ali pogonu pa za korak 5 (+300°) preprosto obrneš 1L (-60° v levo), za korak 4 (+240°) pa 2L (-120°)!',
 			layingSteps: [
 				{
-					num: '12h',
-					title: 'Prenesi puščico 12h s šablone na ploščico',
-					body: 'Na dnu kalupa označi majhno zarezo ali puščico 12h, da ob vsaki razkalupitvi takoj veš, kam kaže vrh ploščice.',
+					num: '0..5',
+					title: 'Enotni zapis v desno: Rdeča A0..A5 in Modra B0..B5',
+					body: '0 = 12h (0°), 1 = 2h (+60°), 2 = 4h (+120°), 3 = 6h (+180°), 4 = 8h (+240° -> kratki zasuk 2L), 5 = 10h (+300° -> kratki zasuk 1L).',
 				},
 				{
-					num: '51+7',
-					title: '51× osnovna A + 7× zrcalna B = 58 ploščic',
-					body: 'Začni v središču z zrcalno ploščico #1B (obrnjeno na 12h) in po številkah #2..#58 polagaj v spirali navzven.',
+					num: 'B+4A',
+					title: 'Modro-rdeči propeler gradi večje sklope (kot DNK)',
+					body: 'Ko se celoten propeler zavrti za +2 klika, samo prišteješ +2 (po modulu 6) vsaki kodi. Mali propelerji sestavljajo super-propelerje brez ponavljanja.',
 				},
 				{
-					num: 'A4',
-					title: 'Natisni 1-stranski terenski seznam #1–#58',
-					body: 'A4 PDF vsebuje zemljevid vseh 58 ploščic in pregledno tabelo #01..#58 za sprotno odkljukavanje med polaganjem.',
+					num: '1202',
+					title: '3-stranski A4 priročnik: 58 (3,4 m) -> 809 (12 m) -> 1.202 ploščic (R = 7,65 m)',
+					body: 'Stran 1 vsebuje barvno karto prvih 4 obročev (58 kosov), strani 2 in 3 pa celoten seznam kod R00..R17 za 1.202 ploščic (Ø 15,3 m, 183,6 m²).',
 				},
 			],
-			layingPdfHref: '/templates/hat_4ring_58tile_polagalni_nacrt_A4_sl.pdf',
-			layingPdfBtn: 'Prenesi A4 polagalni načrt #1–#58 (PDF) ↓',
-			layingCarouselLabel: 'ROČNI POLAGALNI NAČRT · 4 OBROČI (58 PLOŠČIC)',
-			layingSlide: {
-				pill: 'Karta 58 ploščic',
-				caption: '51× OSNOVNA A + 7× ZRCALNA B · SMERI 12h, 2h, 4h, 6h, 8h, 10h',
-				alt: 'Orientacijski polagalni načrt za prve 4 obroče (58 ploščic) z označenimi urami 12h do 10h',
-			},
+			layingVideoSrc: '/videos/pattern_0to5_sl.mp4',
+			layingVideoLabel: '03:00 RAZLAGA · ZAKAJ PIŠEMO 0..5 V DESNO IN KAKO RASTEJO OBROČI DO 15,3 M',
+			layingVideoChapters: [
+				{ t: 0, label: '1 · Rdeča A, Modra B in 0..5' },
+				{ t: 36, label: '2 · 0..5 proti bližnjici 1L/2L' },
+				{ t: 70, label: '3 · Tesarski DNK recept' },
+				{ t: 106, label: '4 · Modro-rdeči propeler' },
+				{ t: 144, label: '5 · Rast do 1.202 ploščic' },
+			],
+			layingPdfHref: '/templates/hat_17ring_1202tile_prirocnik_0do5_A4_sl.pdf',
+			layingPdfBtn: 'Prenesi 3-stranski A4 priročnik 0..5 (58 do 1.202 ploščic · PDF) ↓',
+			layingCarouselLabel: 'KARTE ORIENTACIJ 0..5 · OD 4 OBROČEV (58) DO 17 OBROČEV (1.202 PLOŠČIC)',
+			layingSlides: [
+				{
+					pill: 'Obroči 0..4 (58)',
+					caption: '51× RDEČA A + 7× MODRA B · ENOTNE KODE A0..A5 IN B0..B5 (R = 1,70 M)',
+					alt: 'Rdeče-modra orientacijska karta za prve 4 obroče (58 ploščic) s kodami A0..A5 in B0..B5',
+				},
+				{
+					pill: 'Obroči 0..17 (1.202)',
+					caption: '1.026× RDEČA A + 176× MODRA B · POLMER R = 7,65 M / PREMER Ø 15,3 M (183,6 M²)',
+					alt: 'Rdeče-modri zemljevid vseh 17 koncentričnih obročev (1.202 ploščic, polmer 7,65 m)',
+				},
+			],
 			safetyTitle: 'PRED REZANJEM IN ULIVANJEM · ŠTIRI DELAVNIŠKA PRAVILA',
 			safetyRules: [
 				{
@@ -533,28 +589,28 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 			],
 			templates: [
 				{
-					href: '/templates/hat_4ring_58tile_polagalni_nacrt_A4_sl.pdf',
-					title: 'Polagalni načrt (58)',
-					sub: '4 obroči · Ø ~3,4 m (A4)',
+					href: '/templates/hat_17ring_1202tile_prirocnik_0do5_A4_sl.pdf',
+					title: 'Priročnik 0..5 (1.202)',
+					sub: '3 strani A4 · 58 do 1.202 kos (R 7,65 m)',
 					format: 'PDF',
 					featured: true,
 				},
 				{
 					href: '/templates/hat_63cm_tile_A_1to1_A4_tiled.pdf',
-					title: '63 cm ploščica A',
-					sub: 'A4 listi 1:1 + puščica 12h',
+					title: '63 cm Rdeča A',
+					sub: 'A4 listi 1:1 + korak 0 (A0)',
 					format: 'PDF',
 				},
 				{
 					href: '/templates/hat_63cm_tile_B_mirror_1to1_A4_tiled.pdf',
-					title: '63 cm zrcalna B',
-					sub: 'A4 listi 1:1 + puščica 12h',
+					title: '63 cm Modra B',
+					sub: 'A4 listi 1:1 + korak 0 (B0)',
 					format: 'PDF',
 				},
 				{
 					href: '/templates/hat_315mm_halfscale_AB_1to1_A4.pdf',
 					title: '31,5 cm par A + B',
-					sub: 'Preizkusno polovično merilo',
+					sub: 'Najhitrejši 10-min papirni test',
 					format: 'PDF',
 				},
 				{
@@ -566,7 +622,7 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 				{
 					href: '/templates/hat_63cm_and_315mm_laser_cnc.svg',
 					title: 'Laser / CNC izrez',
-					sub: '1:1 milimetrski vektor',
+					sub: '1:1 milimetrski vektor (A+B)',
 					format: 'SVG',
 				},
 			],
@@ -579,8 +635,16 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 				'13 standardnih ravnih 8 mm kock (6× 1×2, 6× 1×4 in 1× 1×6) + 13 majhnih 3D-natisnjenih kotnikov, ki se nataknejo od zgoraj na kateri koli ravni mizi. Kocke 1×1 služijo kot distančniki za enakomerno fugo, na koncu pa jih pobereš ven.',
 			lead2:
 				'Če ploščice natisneš v čistih barvah filamenta s prožno osnovo TPU 95A in V-utori, dobiš trpežen šolski mozaik brez kapljice barve.',
-			ytTitle: 'KALUP IZ 8 MM KOCK IN MOZAIK IZ 61 PLOŠČIC',
-			ytNote: 'Zgornji YouTube posnetek prikazuje celoten postopek sestave 19,2 cm kalupa in 61-delnega mozaika sonca.',
+			shortVideoSrc: '/videos/brick_mold_short_sl.mp4',
+			shortVideoLabel: 'HITRI PREGLED · KALUP IZ 8 MM KOCK IN 61-DELNI MOZAIK',
+			shortVideoChapters: [
+				{ t: 0, label: '13 kock + kotniki' },
+				{ t: 8, label: 'Prožni V-utori' },
+				{ t: 16, label: '61 ploščic + 1×1' },
+				{ t: 24, label: '0 odpadka + 3D igra' },
+			],
+			ytFullBtn: 'Glejte celotna podrobna navodila (02:15) na YouTubu →',
+			ytFullNote: 'Na strani se predvaja hiter 32-sekundni MP4 povzetek brez piškotkov; podrobni vodniki z možnostjo podpore so na YouTubu.',
 			carouselLabel: 'SISTEM 8 MM KOCK · 4 SKICE V VISOKI LOČLJIVOSTI',
 			slides: [
 				{
@@ -621,12 +685,17 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 			attrBeforeNames: ' 13-strani aperidični monotile einstein (»Hat«) so leta 2023 odkrili ',
 			attrNames: 'David Smith, Joseph Samuel Myers, Craig S. Kaplan in Chaim Goodman-Strauss',
 			attrAfterNames:
-				' (članek »An aperiodic monotile«). Naš prispevek na tej strani so odprtokodni delavniški postopki: risanje z vrvico in zvezdo, 13-koračna pot s kotomerom, leseni kalup s koti 30°/45°, 4-obročni ročni polagalni načrt ter okvir iz 8 mm kock.',
-			honestLeadBefore:
-				'809-delna 12-metrska poslikana tla na levi strani trenutno obstajajo ',
+				' (»An aperiodic monotile«). Naš prispevek so odprtokodni delavniški postopki: risanje z vrvico in zvezdo, 13-koračna pot s kotomerom, leseni kalup s koti 30°/45°, enotni večobročni polagalni sistem 0..5 (do 1.202 ploščic) ter okvir iz 8 mm kock.',
+			honestLeadBefore: '809-delna poslikana tla na levi strani trenutno obstajajo ',
 			honestLeadStrong: 'izključno kot naša računalniška simulacija',
 			honestLeadAfter:
-				'. Vse DIY šablone in načrte ohranjamo brezplačne, hkrati pa zbiramo podporo skupnosti za naslednji razvojni korak: zimske preizkuse trdnosti, vzdržljive kalupe in predrazvrščene zaboje za večje mozaike.',
+				'. Vse DIY šablone in priročnike ohranjamo 100 % brezplačne, hkrati pa zbiramo prostovoljno podporo skupnosti za naslednji razvojni cikel: zimske preizkuse trdnosti, trajne kalupe in predrazvrščene zaboje.',
+			tipScaleLabel: 'PROSTOVOLJNA LESTVICA PODPORE (REVOLUT · POLJUBEN ZNESEK):',
+			tipTiers: [
+				{ amount: '1 €', desc: 'Kava za delavnico' },
+				{ amount: '3 €', desc: 'Filament / beton za testni odlitek' },
+				{ amount: '5 €+', desc: 'Zimski testi in naslednji razvojni cikel' },
+			],
 			githubBtn: 'Vprašanja in razvoj na GitHubu →',
 			disclaimer:
 				'Donacije so namenjene fizičnim preizkusom v delavnici in razvoju orodij. Trenutno ne prodajamo in ne pošiljamo nobenih izdelkov; vse DIY šablone ostajajo brezplačne (BSD-3-Clause).',
@@ -634,8 +703,8 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 
 		footer: {
 			col1Dt: 'Portal',
-			col2Dt: 'Brezplačne šablone',
-			col2Dd: '1:1 PDF-ji, polagalni načrt in SVG',
+			col2Dt: 'Brezplačni priročniki',
+			col2Dd: '1:1 PDF-ji, karta 1.202 kosov in SVG',
 			col3Dt: 'Odprtokodni repozitorij',
 			col4Dt: 'Licenca in skupnost',
 			bottomLeft: 'EIN·STEIN · EN KAMEN · SAMO ENA PLOŠČICA',
@@ -645,9 +714,9 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 
 	en: {
 		lang: 'en',
-		metaTitle: 'ein·stein · Only One Tile — Free DIY Molds, 1:1 Templates & Hand-Laying Map',
+		metaTitle: 'ein·stein · Only One Tile — Free DIY Molds, 1:1 Templates & 0..5 Multi-Ring Manual (1,202 Tiles)',
 		metaDescription:
-			'One 13-sided einstein tile (German ein Stein = one stone) covers a floor in a pattern that never repeats. Free 1:1 printable templates, 4 DIY mold methods, 8 mm toy-brick frames, and a 4-ring hand-laying orientation map.',
+			'One 13-sided einstein tile (German ein Stein = one stone) covers any floor without repeating. Free 1:1 templates, 4 DIY mold methods, 8 mm brick kits, and a 3-page 0..5 laying manual up to 1,202 tiles (R = 7.65 m).',
 		canonicalUrl: 'https://einstein.smilepowered.org/en/',
 		ogImageUrl: 'https://einstein.smilepowered.org/og-image-en.png',
 		brandSuffix: 'ONLY 1 TILE',
@@ -656,7 +725,7 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 			string: 'String',
 			protractor: 'Protractor',
 			jig: 'Mold box',
-			laying: 'Hand-laying',
+			laying: '0..5 Pattern',
 			bricks: 'Toy bricks',
 		},
 		donateLabel: 'Donate ♥',
@@ -666,15 +735,13 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 			eyebrow: 'GERMAN "EIN STEIN" = ONE STONE (NOT THE PHYSICIST) · FREE & DIY FRIENDLY',
 			titleLine1: 'One tile.',
 			titleEm: 'A floor that never repeats.',
-			leadBeforeStrong:
-				'One 13-sided shape covers a floor without ever repeating its pattern: ',
+			leadBeforeStrong: 'One 13-sided shape covers a floor of any size without ever repeating its pattern: ',
 			leadStrong:
-				'roughly 6 tiles laid face-up, plus 1 in 7 using the exact same shape flipped over',
+				'roughly 6 Red standard A tiles laid face-up, plus 1 in 7 using the exact same cutout flipped over (Blue Mirror B)',
 			leadAfterStrong:
-				'. Build a test mold yourself this weekend; all plans, 1:1 templates, and the hand-laying map are free.',
-			ctaPrimary: 'Build the mold ↓',
+				'. Every plan, 1:1 template, and the multi-ring 0..5 laying manual (out to 1,202 tiles / R = 7.65 m) is free.',
+			ctaPrimary: 'Start in 10 minutes ↓',
 			videoSrc: '/videos/mold_howto_en.mp4',
-			videoPosterKey: 'en',
 			videoLabel: 'MOLD BUILD · START TO FINISH',
 			videoDownloadFallback: 'Download the video',
 			videoChaptersAria: 'Jump to video step',
@@ -688,85 +755,109 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 		},
 
 		methods: {
-			eyebrow: 'STEP 0 · PICK YOUR METHOD',
+			primerLabel: 'CORE GEOMETRY · RED TILE A + BLUE MIRROR B + FIRST PROPELLER CLUSTER',
+			primerSlide: {
+				pill: 'Understand the tile',
+				caption: 'ONLY 3 EDGE LENGTHS (105.0 · 181.9 · 210.0 MM) · FLIPPING THE SAME CUTOUT GIVES BLUE MIRROR B',
+				alt: 'Visual overview of Red Standard Tile A, flipped Blue Mirror Tile B, and their 5-tile Propeller cluster',
+			},
+			startEyebrow: 'FIRST ACTION · TRY THE SHAPE IN 10 MINUTES (TWO UNMISTAKABLE PATHS)',
+			startTitle: 'Get your 13-sided template first:',
+			startSub: 'Once you hold a paper or 4 mm plywood cutout in your hand, use it to frame the wooden concrete casting box (C) or 8 mm brick mold (D).',
+			startOption1Tag: 'PATH 1 · FASTEST BENCHTOP TEST',
+			startOption1Title: 'Print the half-scale 31.5 cm A + B PDF',
+			startOption1Body: 'Print at 100% (verify the 100.0 mm check bar), cut 6 Red A + 1 Blue B out of cardstock, and lock your first Propeller together.',
+			startOption1Btn: 'Download 31.5 cm A+B PDF ↓',
+			startOption2Tag: 'PATH 2 · NO PRINTER & NO POWER TOOLS',
+			startOption2Title: 'Draw the full 63 cm template with string & a nail',
+			startOption2Body: 'One nail, a 31.5 cm piece of string, and a pencil mark all 13 corners directly on plywood with no ruler or protractor.',
+			startOption2Btn: 'Jump to String & Nail (A) ↓',
+
+			eyebrow: 'ALL 4 WORKSHOP METHODS · FROM TEMPLATE TO CAST PAVER',
 			title: 'Four ways to the same shape.',
-			mutedLine: "Choose what's on your bench.",
+			mutedLine: 'A & B make the template · C & D cast or print real tiles.',
 			cards: [
 				{
 					id: 'A',
+					stage: 'STAGE 1 · TEMPLATE',
 					href: '#string',
 					title: 'String & nail',
 					sub: 'No ruler or power tools. 63 cm full size.',
 				},
 				{
 					id: 'B',
+					stage: 'STAGE 1 · TEMPLATE',
 					href: '#protractor',
-					title: 'Protractor',
+					title: 'Protractor walk',
 					sub: 'Fastest on paper. 31.5 cm test size.',
 				},
 				{
 					id: 'C',
+					stage: 'STAGE 2 · CASTING MOLD',
 					href: '#jig',
-					title: 'Wooden mold box',
-					sub: 'Miter saw, 30° & 45° only. For casting.',
+					title: 'Wooden 30° / 45° box',
+					sub: '13 strips on a miter saw (30° & 45° stops only). Concrete or plaster.',
 					featured: true,
 				},
 				{
 					id: 'D',
+					stage: 'STAGE 2 · CLASSROOMS & 3D',
 					href: '#bricks',
 					title: '8 mm toy bricks',
-					sub: 'Kids, classrooms & 3D printing. 19.2 cm (1 A4).',
+					sub: '13 straight bricks + 13 top-clip corners on 1 A4 sheet (19.2 cm).',
 				},
 			],
-			hintPrefix: 'Short on time? ',
-			hintTemplateLink: 'Print the 1:1 A4 template',
-			hintMiddle: ' and jump straight to ',
-			hintStepC: 'the wooden mold box (C)',
-			proofTitle: 'HOW FAR THIS IS PROVEN TODAY',
-			proofSub: 'What is verified today vs. what to test yourself before pouring a large patio',
+			proofTitle: 'WHAT IS PROVEN AT EACH SCALE (DESK MODEL TO WINTER TEST)',
+			proofSub: 'What is verified today vs. physical outdoor checks planned next',
 			proofRows: [
 				{
 					level: 'ok',
 					badge: 'PROVEN',
-					bold: '13-sided tile geometry',
-					rest: 'exact 2023 monotile math and closed interlocking seams',
+					scaleTag: '19.2 cm · Classroom desk',
+					bold: 'Geometry & 0..5 Propeller fit',
+					rest: 'single A4 sheet, 8 mm brick mold, and closed Red/Blue seams',
 				},
 				{
 					level: 'ok',
 					badge: 'PROVEN',
-					bold: '1:1 printable A4 & CNC templates',
-					rest: 'verified against a 100.0 mm scale check bar on every sheet',
+					scaleTag: '31.5 cm · Half-scale sheet',
+					bold: '1:1 printable A4 & CNC vector paths',
+					rest: 'verified against a 100.0 mm scale bar and A / Mirror B flip check',
 				},
 				{
 					level: 'mid',
 					badge: 'BENCH-VERIFIED',
-					bold: 'String, protractor, 30°/45° wood & 8 mm brick layouts',
-					rest: 'verified in CAD and workshop bench scale',
+					scaleTag: '63.0 cm · Workshop mold',
+					bold: 'String, 2-hole ruler & 30°/45° wood cuts',
+					rest: '7 batten sizes (25 × 15 mm) build both Mold A and Mirror Mold B',
 				},
 				{
 					level: 'wait',
-					badge: 'NOT TESTED YET',
-					bold: 'Outdoor winter frost & freeze-thaw cycles',
-					rest: 'cast one test tile and leave it outdoors through a winter first',
+					badge: 'PLANNED CHECK',
+					scaleTag: '63.0 cm · 1 outdoor paver',
+					bold: 'Winter frost & freeze-thaw cycles',
+					rest: 'not tested yet — cast 1 tile and leave it outdoors through a winter first',
 				},
 				{
 					level: 'wait',
-					badge: 'NOT TESTED YET',
-					bold: 'Vehicle or structural load-bearing',
-					rest: 'driveway and heavy load measurements have not been run yet',
+					badge: 'PLANNED CHECK',
+					scaleTag: '63.0 cm · Load test',
+					bold: 'Waist flexural strength & vehicle load',
+					rest: 'physical break tests with AR-glass mesh and V-grooves are planned',
 				},
 				{
 					level: 'wait',
 					badge: 'SIMULATION ONLY',
-					bold: '12 m (809-tile) custom-artwork floors',
-					rest: 'computer simulation today, not a built physical floor yet',
+					scaleTag: 'Ø 12–15.3 m · 809–1,202 pcs',
+					bold: 'Large custom-artwork floors',
+					rest: 'software simulation of our R&D goal, not a built physical floor yet',
 				},
 			],
 		},
 
 		carouselUi: {
 			zoomBtn: '⤢ Full size',
-			zoomTitle: 'Open full-resolution diagram (1600 × 1040)',
+			zoomTitle: 'Open full-resolution diagram',
 			slideWord: 'SLIDE',
 			prevAria: 'Previous slide',
 			nextAria: 'Next slide',
@@ -801,8 +892,8 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 				},
 				{
 					num: '05',
-					title: 'Cut once, flip over for Mirror B',
-					body: 'Connect all 13 corners, cut from 4 mm plywood, and write "TOP" on one face. Flipping the same cutout over gives Mirror Tile B.',
+					title: 'Cut once, flip over for Blue Mirror B',
+					body: 'Connect all 13 corners, cut from 4 mm plywood, and mark "TOP + Step 0 (12h) arrow". Flipping the cutout over gives Blue Mirror B.',
 				},
 			],
 			carouselLabel: 'STRING & NAIL · 4 SEQUENTIAL STEPS',
@@ -824,7 +915,7 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 				},
 				{
 					pill: 'Flip mirror',
-					caption: 'ONE 4 MM TEMPLATE BUILDS MOLD A & MIRROR MOLD B',
+					caption: 'ONE 4 MM TEMPLATE BUILDS RED MOLD A & BLUE MIRROR B',
 					alt: 'Step 4 of string method: flipping one plywood template over for Mirror Mold B',
 				},
 			],
@@ -851,7 +942,7 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 				['12', '52.5', '26.3', 'left 90°'],
 				['13', '90.9', '45.5', 'closes at start'],
 			],
-			hint: "Tip: for a full 63 cm tile, double every length in the first column. If your last line misses the start by more than 2 mm, re-check turns 4 and 8 (the only two 90° right turns).",
+			hint: 'Tip: for a full 63 cm tile, double every length in the first column. If your last line misses the start by more than 2 mm, re-check turns 4 and 8 (the only two 90° right turns).',
 		},
 
 		jigSec: {
@@ -867,7 +958,7 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 				{
 					num: '02',
 					title: 'Cut one 4 mm plywood template',
-					body: 'Use the 2-hole ruler or printed 1:1 sheet to cut one clean 4 mm plywood master and mark "TOP" on one face.',
+					body: 'Use the 2-hole ruler or printed 1:1 sheet to cut one clean 4 mm plywood master and mark the Step 0 (12h) arrow.',
 				},
 				{
 					num: '03',
@@ -881,8 +972,8 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 				},
 				{
 					num: '05',
-					title: 'Build Mirror Mold B with the same cuts',
-					body: 'Flip the template face-up and flip asymmetric strips end-for-end. A floor uses roughly 1 Mirror Tile B for every 6 standard Tile A.',
+					title: 'Build Blue Mirror Mold B with the same cuts',
+					body: 'Flip the template face-up and flip asymmetric strips end-for-end. A floor uses ~6 Red standard Tile A per 1 Blue Mirror Tile B.',
 				},
 			],
 			tableHeaders: ['Part', 'Qty', 'Inner (mm)', 'Outer (mm)', 'Miter L / R'],
@@ -926,8 +1017,8 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 		},
 
 		pourSec: {
-			eyebrow: 'POUR, HAND-LAYING & WORKSHOP SAFETY',
-			title: 'Pour, mark 12h, and lay by clock hours.',
+			eyebrow: 'POUR, 0..5 ROTATION SYSTEM (UP TO 1,202 TILES) & SAFETY',
+			title: 'Pour, mark Step 0 (12h), and scale to any ring count.',
 			cards: [
 				{
 					kicker: '01 · PREP & MESH',
@@ -938,39 +1029,55 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 					body: 'Use low-water concrete (30–40 mm for outdoor pavers, 15 mm for bench tests). Press an orbital sander (no pad) against the outside walls for 30 s to release air.',
 				},
 				{
-					kicker: '03 · MARK 12h & SPACING',
-					body: 'Demold after 48 h, chalk the 12h arrow from the 1:1 template on the back of each tile, and lay outward with 3.5 mm joint spacers.',
+					kicker: '03 · MARK STEP 0 (12h)',
+					body: 'Demold after 48 h, chalk the Step 0 (12h) arrow from the template (A0 on Red A, B0 on Blue Mirror B), and lay with 3.5 mm spacers.',
 				},
 			],
-			layingEyebrow: 'NEW · 4-RING HAND-LAYING ORIENTATION MAP (58 TILES = Ø ~3.4 M)',
-			layingTitle: 'No protractor on the patio: every tile points to one of 6 clock hours.',
+			layingEyebrow: 'STRUCTURAL ROTATION SYSTEM 0..5 · FROM 4 RINGS (58) TO 17 RINGS (1,202 TILES = R 7.65 M)',
+			layingTitle: 'Write 0..5 clockwise for clean pattern math; turn via the shortest path (1L / 2L).',
 			layingLead:
-				'Every 1:1 template now carries a 12h (UP) arrow. For a 3.4 m patio circle, cast 51 light standard A tiles and just 7 blue flipped Mirror B tiles (#1, #16, #20, #24, #28, #33, and #52), then point each tile’s arrow to 12h, 2h, 4h, 6h, 8h, or 10h.',
+				'To scale beyond 4 rings without confusion, we write every orientation in ONE clockwise direction: 0, 1, 2, 3, 4, 5 (+60° per click). That immediately reveals how every Blue Mirror tile B(k) locks a Red Propeller of neighbors A(k+1), A(k+1), A(k+3), and A(k). When rotating physically by hand or actuator, step 5 (+300°) simply turns 1L (-60° left) and step 4 (+240°) turns 2L (-120°)!',
 			layingSteps: [
 				{
-					num: '12h',
-					title: 'Transfer the 12h arrow from your mold',
-					body: 'Mark the 12h direction inside your mold box once so you can chalk the upward arrow on every cast tile as you pop it out.',
+					num: '0..5',
+					title: 'Single-direction codes: Red A0..A5 & Blue B0..B5',
+					body: '0 = 12h (0°), 1 = 2h (+60°), 2 = 4h (+120°), 3 = 6h (+180°), 4 = 8h (+240° -> physical shortcut 2L), 5 = 10h (+300° -> physical shortcut 1L).',
 				},
 				{
-					num: '51+7',
-					title: '51× standard Tile A + 7× Mirror Tile B = 58 tiles',
-					body: 'Start at the center with Mirror Tile #1B pointing to 12h, then lay #2..#58 outward ring by ring.',
+					num: 'B+4A',
+					title: 'Blue-Red Propellers nest like DNA without repeating',
+					body: 'Rotate an entire Propeller by +2 clicks and you just add +2 (mod 6) to every number. Small Propellers group into super-clusters indefinitely.',
 				},
 				{
-					num: 'A4',
-					title: 'Print the 1-page outdoor #1–#58 checklist',
-					body: 'The printable A4 map includes both the visual 58-tile diagram and a #01..#58 checklist table you can tick off outdoors.',
+					num: '1202',
+					title: '3-page A4 manual: 58 (3.4 m) -> 809 (12 m) -> 1,202 tiles (R = 7.65 m)',
+					body: 'Page 1 shows the 58-tile visual map; Pages 2 & 3 list all R00..R17 codes for 1,202 tiles (Ø 15.3 m, 183.6 m²).',
 				},
 			],
-			layingPdfHref: '/templates/hat_4ring_58tile_hand_laying_map_A4_en.pdf',
-			layingPdfBtn: 'Download A4 Hand-Laying Map #1–#58 (PDF) ↓',
-			layingCarouselLabel: 'HAND-LAYING ORIENTATION MAP · 4 RINGS (58 TILES)',
-			layingSlide: {
-				pill: '58-tile map',
-				caption: '51× TILE A + 7× MIRROR B · CLOCK DIRECTIONS 12h, 2h, 4h, 6h, 8h, 10h',
-				alt: 'Clock-face hand-laying orientation map for the first 4 rings (58 tiles) showing 12h to 10h directions',
-			},
+			layingVideoSrc: '/videos/pattern_0to5_en.mp4',
+			layingVideoLabel: '03:00 EXPLAINER · WHY WE WRITE 0..5 CLOCKWISE & HOW RINGS GROW TO 15.3 M',
+			layingVideoChapters: [
+				{ t: 0, label: '1 · Red A, Blue B & 0..5' },
+				{ t: 36, label: '2 · 0..5 vs 1L/2L shortcut' },
+				{ t: 70, label: '3 · Carpenter DNA recipe' },
+				{ t: 106, label: '4 · Blue-Red Propeller' },
+				{ t: 144, label: '5 · Scaling to 1,202 tiles' },
+			],
+			layingPdfHref: '/templates/hat_17ring_1202tile_manual_0to5_A4_en.pdf',
+			layingPdfBtn: 'Download 3-Page 0..5 Laying Manual (58 to 1,202 Tiles · PDF) ↓',
+			layingCarouselLabel: '0..5 ORIENTATION MAPS · FROM 4 RINGS (58) TO 17 RINGS (1,202 TILES)',
+			layingSlides: [
+				{
+					pill: 'Rings 0..4 (58)',
+					caption: '51× RED A + 7× BLUE MIRROR B · UNIFIED A0..A5 & B0..B5 CODES (R = 1.70 M)',
+					alt: 'Red and Blue 0..5 orientation map for the first 4 rings (58 tiles)',
+				},
+				{
+					pill: 'Rings 0..17 (1,202)',
+					caption: '1,026× RED A + 176× BLUE B · RADIUS R = 7.65 M / DIAMETER Ø 15.3 M (183.6 M²)',
+					alt: 'Red and Blue overview map of all 17 concentric rings (1,202 tiles, radius 7.65 m)',
+				},
+			],
 			safetyTitle: 'BEFORE YOU CUT OR POUR · FOUR WORKSHOP RULES',
 			safetyRules: [
 				{
@@ -992,28 +1099,28 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 			],
 			templates: [
 				{
-					href: '/templates/hat_4ring_58tile_hand_laying_map_A4_en.pdf',
-					title: 'Hand-laying map (58)',
-					sub: '4 rings · Ø ~3.4 m (A4)',
+					href: '/templates/hat_17ring_1202tile_manual_0to5_A4_en.pdf',
+					title: '0..5 Manual (1,202)',
+					sub: '3-page A4 · 58 to 1,202 pcs (R 7.65 m)',
 					format: 'PDF',
 					featured: true,
 				},
 				{
 					href: '/templates/hat_63cm_tile_A_1to1_A4_tiled.pdf',
-					title: '63 cm Tile A',
-					sub: 'A4 pages 1:1 + 12h arrow',
+					title: '63 cm Red Tile A',
+					sub: 'A4 pages 1:1 + Step 0 (A0)',
 					format: 'PDF',
 				},
 				{
 					href: '/templates/hat_63cm_tile_B_mirror_1to1_A4_tiled.pdf',
-					title: '63 cm Mirror B',
-					sub: 'A4 pages 1:1 + 12h arrow',
+					title: '63 cm Blue Mirror B',
+					sub: 'A4 pages 1:1 + Step 0 (B0)',
 					format: 'PDF',
 				},
 				{
 					href: '/templates/hat_315mm_halfscale_AB_1to1_A4.pdf',
 					title: '31.5 cm pair A + B',
-					sub: 'Half-scale test sheets',
+					sub: 'Fastest 10-min paper test',
 					format: 'PDF',
 				},
 				{
@@ -1025,7 +1132,7 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 				{
 					href: '/templates/hat_63cm_and_315mm_laser_cnc.svg',
 					title: 'Laser / CNC cut',
-					sub: '1:1 millimeter vector',
+					sub: '1:1 millimeter vector (A+B)',
 					format: 'SVG',
 				},
 			],
@@ -1038,8 +1145,16 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 				'13 standard 8 mm straight bricks (6× 1×2, 6× 1×4, and 1× 1×6) + 13 small 3D-printed corners that clip downward from above on any flat table. Standard 1×1 bricks act as even joint spacers, then pop right out to reuse.',
 			lead2:
 				'Co-printing tiles in solid filament colors over a thin flexible TPU 95A V-groove base creates a durable classroom mosaic with zero paint.',
-			ytTitle: '8 MM BRICK MOLD & 61-TILE SUN MOSAIC',
-			ytNote: 'The 02:15 walkthrough above shows the 19.2 cm top-clip brick mold and 61-tile solid-color sun assembly.',
+			shortVideoSrc: '/videos/brick_mold_short_en.mp4',
+			shortVideoLabel: 'QUICK SUMMARY · 8 MM BRICK MOLD & 61-TILE SUN MOSAIC',
+			shortVideoChapters: [
+				{ t: 0, label: '13 bricks + clips' },
+				{ t: 8, label: 'Flexible V-grooves' },
+				{ t: 16, label: '61 tiles + 1×1' },
+				{ t: 24, label: 'Zero waste + 3D play' },
+			],
+			ytFullBtn: 'Watch full 02:15 detailed instructions on YouTube →',
+			ytFullNote: 'A fast 32-second cookie-free MP4 teaser plays here; full step-by-step builds and creator support live on YouTube.',
 			carouselLabel: '8 MM BRICK SYSTEM · 4 HIGH-RES SLIDES',
 			slides: [
 				{
@@ -1080,12 +1195,17 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 			attrBeforeNames: ' The 13-sided aperiodic einstein ("Hat") monotile was discovered in 2023 by ',
 			attrNames: 'David Smith, Joseph Samuel Myers, Craig S. Kaplan, and Chaim Goodman-Strauss',
 			attrAfterNames:
-				' ("An aperiodic monotile"). What we contributed here are the open-source workshop builds: the string-and-star layout, 13-step protractor walk, 30°/45° miter-saw mold box, 4-ring clock-face hand-laying map, and 8 mm top-clip brick frame.',
-			honestLeadBefore:
-				'Right now, the 809-tile 12 m custom floors on the left exist ',
+				' ("An aperiodic monotile"). Our contribution here is the open-source workshop tooling: string-and-star layout, 13-step protractor walk, 30°/45° miter-saw mold box, single-direction 0..5 multi-ring system (up to 1,202 tiles), and 8 mm top-clip brick frame.',
+			honestLeadBefore: 'Right now, the 809-tile custom floors on the left exist ',
 			honestLeadStrong: 'only in our computer simulations',
 			honestLeadAfter:
-				'. We keep every DIY mold plan free while gathering community support for the next R&D cycle: winter durability tests, long-life molds, and pre-sorted motif crates.',
+				'. We keep every DIY mold plan and laying manual 100% free while gathering community support for the next R&D cycle: winter durability tests, long-life molds, and pre-sorted motif crates.',
+			tipScaleLabel: 'VOLUNTARY WORKSHOP TIP SCALE (REVOLUT · ANY AMOUNT):',
+			tipTiers: [
+				{ amount: '€1', desc: 'Workshop coffee' },
+				{ amount: '€3', desc: 'Filament / concrete for a test cast' },
+				{ amount: '€5+', desc: 'Winter tests & next R&D tooling cycle' },
+			],
 			githubBtn: 'Questions / Follow R&D on GitHub →',
 			disclaimer:
 				'Donations fund physical workshop tests and next-cycle tooling. No products are sold or shipped yet, and all DIY templates remain free (BSD-3-Clause).',
@@ -1093,8 +1213,8 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 
 		footer: {
 			col1Dt: 'Portal',
-			col2Dt: 'Free DIY Templates',
-			col2Dd: '1:1 PDFs, Hand-Laying Map & SVG',
+			col2Dt: 'Free DIY Manuals',
+			col2Dd: '1:1 PDFs, 1,202-Tile Manual & SVG',
 			col3Dt: 'Open Source Repo',
 			col4Dt: 'License & Ethos',
 			bottomLeft: 'EIN·STEIN · ONE STONE · SAMO ENA PLOŠČICA',

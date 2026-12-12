@@ -50,11 +50,15 @@ Prefer a ruler and protractor on paper, or a miter saw in the shop? Only **three
 
 ![Assembly map showing where all 13 wall strips sit around Mold A](src/assets/slides/en/jig_04_mold_a_assembly.png)
 
-### Hand-Laying Without a Protractor (`4` Rings = `58` Tiles, `Ø ~3.4 m`)
+### Structural `0..5` Multi-Ring Laying System (`58` to `1,202` Tiles = `R 7.65 m` / `Ø 15.3 m`)
 
-Every `1:1` template carries a **`12h` (UP) arrow**. Chalk that arrow on each cast tile when you pop it out of the mold, then lay outward from center tile `#1B` by pointing each tile's arrow to one of **six clock hours (`12h, 2h, 4h, 6h, 8h, 10h`)**:
+Every `1:1` template carries a **`Step 0` (`12h · 0°`) arrow**. To scale beyond `4` rings cleanly, we write all tile orientations in **one clockwise direction** (`A0..A5` for Red Standard Tile A, `B0..B5` for Blue Mirror Tile B, `+60°` per click) — revealing how every Blue `B(k)` locks a Red Propeller `A(k+1, k+1, k+3, k)` (`mod 6`), while physical rotation by hand or actuator takes the shortest path (`Step 5 = 1L`, `Step 4 = 2L`):
 
-![4-ring 58-tile clock-face hand-laying orientation map](src/assets/slides/en/lay_01_58tile_map.png)
+![Understand the tile: Red Tile A, flipped Blue Mirror B, and 5-tile Propeller cluster](src/assets/slides/en/intro_01_understand_tile.png)
+
+![4-ring 58-tile Red/Blue 0..5 orientation map](src/assets/slides/en/lay_01_58tile_map.png)
+
+![17-ring 1,202-tile Red/Blue overview map out to R = 7.65 m](src/assets/slides/en/lay_02_1202tile_rings.png)
 
 ### D · Classrooms, Kids & Standard `8 mm` Toy Bricks
 
@@ -70,15 +74,15 @@ Because six walls of the tile run at `30° / 60°` diagonals, they cannot snap o
 
 Print `1:1` tile templates at **100% / Actual Size** (never _Fit to page_) and verify the `100.0 mm` check bar with a ruler:
 
-| Scale / Guide                                 | File                                                                                                               | Use Case                                                              |
-| :-------------------------------------------- | :----------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------- |
-| **4-Ring Hand-Laying Map (`SL`, `58` tiles)** | [`hat_4ring_58tile_polagalni_nacrt_A4_sl.pdf`](public/templates/hat_4ring_58tile_polagalni_nacrt_A4_sl.pdf)        | 1-page A4 clock-face map + `#1–#58` checklist (`51 A + 7 B`, `3,4 m`) |
-| **4-Ring Hand-Laying Map (`EN`, `58` tiles)** | [`hat_4ring_58tile_hand_laying_map_A4_en.pdf`](public/templates/hat_4ring_58tile_hand_laying_map_A4_en.pdf)        | 1-page A4 clock-face map + `#1–#58` checklist (`51 A + 7 B`, `3.4 m`) |
-| **`63.0 cm` Patio (`Tile A`)**                | [`hat_63cm_tile_A_1to1_A4_tiled.pdf`](public/templates/hat_63cm_tile_A_1to1_A4_tiled.pdf)                          | Full-size paver mold (`~85.7%` of floor, `12h` arrow, 9 A4 sheets)    |
-| **`63.0 cm` Patio (`Mirror B`)**              | [`hat_63cm_tile_B_mirror_1to1_A4_tiled.pdf`](public/templates/hat_63cm_tile_B_mirror_1to1_A4_tiled.pdf)            | Flipped companion mold (`~14.3%` of floor, `12h` arrow, 9 A4 sheets)  |
-| **`31.5 cm` Half-Scale (`A + B`)**            | [`hat_315mm_halfscale_AB_1to1_A4.pdf`](public/templates/hat_315mm_halfscale_AB_1to1_A4.pdf)                        | Quick benchtop test & garden stepping stones                          |
-| **`19.2 cm` Brick Scale (`1U = 8 mm`)**       | [`hat_8mm_brick_school_kindergarten_1to1_A4.pdf`](public/templates/hat_8mm_brick_school_kindergarten_1to1_A4.pdf)  | Single A4 sheet per side matching standard `8 mm` toy bricks          |
-| **Laser / CNC Master Vectors**                | [`hat_63cm_and_315mm_laser_cnc.svg`](public/templates/hat_63cm_and_315mm_laser_cnc.svg)                            | Exact millimeter vector paths (`630 mm` & `315 mm` + `12h` arrows)    |
+| Scale / Guide                                       | File                                                                                                               | Use Case                                                                               |
+| :-------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------- |
+| **Multi-Ring `0..5` Manual (`SL`, `58–1,202` pcs)** | [`hat_17ring_1202tile_prirocnik_0do5_A4_sl.pdf`](public/templates/hat_17ring_1202tile_prirocnik_0do5_A4_sl.pdf)    | 3-page A4 Red/Blue `0..5` map (`58` pcs) + all `R00..R17` codes (`1,202` pcs, `7,65m`) |
+| **Multi-Ring `0..5` Manual (`EN`, `58–1,202` pcs)** | [`hat_17ring_1202tile_manual_0to5_A4_en.pdf`](public/templates/hat_17ring_1202tile_manual_0to5_A4_en.pdf)          | 3-page A4 Red/Blue `0..5` map (`58` pcs) + all `R00..R17` codes (`1,202` pcs, `7.65m`) |
+| **`63.0 cm` Patio (`Red Tile A`)**                  | [`hat_63cm_tile_A_1to1_A4_tiled.pdf`](public/templates/hat_63cm_tile_A_1to1_A4_tiled.pdf)                          | Full-size paver mold (`~85.7%` of floor, `Step 0 / A0` arrow, 9 A4 sheets)             |
+| **`63.0 cm` Patio (`Blue Mirror B`)**               | [`hat_63cm_tile_B_mirror_1to1_A4_tiled.pdf`](public/templates/hat_63cm_tile_B_mirror_1to1_A4_tiled.pdf)            | Flipped companion mold (`~14.3%` of floor, `Step 0 / B0` arrow, 9 A4 sheets)           |
+| **`31.5 cm` Half-Scale (`A + B`)**                  | [`hat_315mm_halfscale_AB_1to1_A4.pdf`](public/templates/hat_315mm_halfscale_AB_1to1_A4.pdf)                        | Fastest 10-minute benchtop paper test & garden stepping stones                         |
+| **`19.2 cm` Brick Scale (`1U = 8 mm`)**             | [`hat_8mm_brick_school_kindergarten_1to1_A4.pdf`](public/templates/hat_8mm_brick_school_kindergarten_1to1_A4.pdf)  | Single A4 sheet per side matching standard `8 mm` toy bricks                           |
+| **Laser / CNC Master Vectors**                      | [`hat_63cm_and_315mm_laser_cnc.svg`](public/templates/hat_63cm_and_315mm_laser_cnc.svg)                            | Exact millimeter vector paths (`630 mm` & `315 mm` + `Step 0` arrows)                  |
 
 ---
 
