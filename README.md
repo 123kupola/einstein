@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 
-# ein·stein — Samo ena ploščica / One Tile, A Floor That Never Repeats
+# ein·stein · Samo ena ploščica / One Tile, A Floor That Never Repeats
 
-[![ein·stein — Samo ena ploščica](public/og-image-en.png)](https://einstein.smilepowered.org)
+[![ein·stein · Samo ena ploščica](public/og-image-en.png)](https://einstein.smilepowered.org)
 
 **[Slovenska stran (`/`) → einstein.smilepowered.org](https://einstein.smilepowered.org/)** · **[English Edition (`/en/`) → einstein.smilepowered.org/en/](https://einstein.smilepowered.org/en/)** · **[Free 1:1 Templates & Laying Maps](public/templates/)** · **[Donate ♥](https://revolut.me/clawdie)**
 
@@ -10,9 +10,9 @@
 
 ## What Is an _Einstein_ Tile?
 
-The term comes from the German words _**ein Stein**_ — literally **"one stone"** (_samo ena ploščica_) — and has no connection to the physicist Albert Einstein.
+The term comes from the German words _**ein Stein**_, meaning literally **"one stone"** (_samo ena ploščica_), and has no connection to the physicist Albert Einstein.
 
-For centuries, anyone tiling a floor with **a single tile shape** had to accept a repeating grid — squares, bricks, or hexagons marching in predictable rows. In 2023, **David Smith, Joseph Samuel Myers, Craig S. Kaplan, and Chaim Goodman-Strauss** (_"An aperiodic monotile"_) discovered a simple **13-sided shape** (the "Hat", built from eight joined kites on a `60°` grid) whose substitution-clustering rule interlocks across an infinite floor **without ever repeating its pattern**.
+For centuries, anyone tiling a floor with **a single tile shape** had to accept a repeating grid, such as squares, bricks, or hexagons marching in predictable rows. In 2023, **David Smith, Joseph Samuel Myers, Craig S. Kaplan, and Chaim Goodman-Strauss** (_"An aperiodic monotile"_) discovered a simple **13-sided shape** (the "Hat", built from eight joined kites on a `60°` grid) whose substitution-clustering rule interlocks across an infinite floor **without ever repeating its pattern**.
 
 Even better for real-world builders: you only need **one shape**. Roughly **6 out of 7 tiles (`~85.7%`)** are laid face-up (`Tile A`), and **1 out of 7 (`~14.3%`)** is the exact same outline flipped over (`Mirror Tile B`).
 
@@ -20,9 +20,9 @@ Even better for real-world builders: you only need **one shape**. Roughly **6 ou
 
 ## What We Represent
 
-We didn't invent this 2023 geometry — we are builders turning brand-new mathematics into **practical, DIY-friendly workshop plans** that anyone can replicate at home, in a classroom, or under a geodesic dome.
+We did not invent this 2023 geometry. We are builders turning brand-new mathematics into **practical, DIY-friendly workshop plans** that anyone can replicate at home, in a classroom, or under a geodesic dome.
 
-- **DIY First & Free Forever:** Every `1:1` printable template, string layout, protractor table, `30°/45°` wooden cut list, and 4-ring hand-laying orientation map in this repository is open-source (**[BSD 3-Clause](LICENSE)**) with zero royalties.
+- **DIY First & Free Forever:** Every `1:1` printable template, string layout, protractor table, `30°/45°` wooden cut list, and multi-ring hand-laying orientation map in this repository is open-source (**[BSD 3-Clause](LICENSE)**) with zero royalties.
 - **Real Tools, Zero Nonsense:** You don't need a CNC router to try aperiodic geometry. Every corner of this 13-sided mold lands on `60°`, `90°`, and `120°` angles you can mark with a piece of string or cut on standard `30°` and `45°` miter-saw stops.
 - **Open About What's Proven vs. Next:** Our mold geometry and `1:1` templates are proven and bench-verified, outdoor winter frost & heavy load tests are openly marked as pending, and our `12 m` custom-artwork floors are shared honestly as computer simulations we are working toward step by step.
 
@@ -36,7 +36,7 @@ Live guides (with localized videos, high-res step carousels, and chapter jumps):
 
 ### A · String & Nail (No Power Tools)
 
-Drive one nail, tie a pencil to a `31.5 cm` string, draw a circle, walk the same radius around the rim six times into a hexagon, connect every second point into a 6-point star, and use the `10.5 cm` (`1/3` radius) star crossing to step out the final corners. Cut the shape once from `4 mm` plywood — **flip it over** and you also have the mirror template.
+Drive one nail, tie a pencil to a `31.5 cm` string, draw a circle, walk the same radius around the rim six times into a hexagon, connect every second point into a 6-point star, and use the `10.5 cm` (`1/3` radius) star crossing to step out the final corners. Cut the shape once from `4 mm` plywood. When you **flip it over**, you also have the mirror template.
 
 ![String & nail Step 1: 31.5 cm circle & hexagon walk](src/assets/slides/en/string_01_circle_hexagon.png)
 
@@ -50,9 +50,9 @@ Prefer a ruler and protractor on paper, or a miter saw in the shop? Only **three
 
 ![Assembly map showing where all 13 wall strips sit around Mold A](src/assets/slides/en/jig_04_mold_a_assembly.png)
 
-### Structural `1..6` Multi-Ring Laying System (`58` to `1,202` Tiles = `R 7.65 m` / `Ø 15.3 m`)
+### Clockwise `1..6` Multi-Ring Laying System (`58` to `1,202` Tiles = `R 7.65 m` / `Ø 15.3 m`)
 
-Every `1:1` template carries a **`Position 1` (`12h · 0°`) home arrow**. To scale beyond `4` rings without computer `0`-indexing, we count the `6` clock positions **from `1` to `6` in one clockwise direction** (`A1..A6` for Red Standard Tile A, `B1..B6` for Blue Mirror Tile B, `+60°` per click) — revealing how Center Blue `B1` locks a Red Propeller `A2, A2, A4, A1` (stepping `+1` per click and wrapping `6 -> 1`), while physical rotation by hand or actuator takes the shortest path (`Position 6 = 1L`, `Position 5 = 2L`):
+The easiest way to mark the center blue tile orientation is clockwise around a watch face. We set **`12 o'clock` (`0°`)** as our starting reference (`B1` / `A1`), because the arrow on the tile points straight up. Since all edges meet on a `60°` grid, a full `360°` circle divides into six `60°` steps, and each `60°` turn advances two hours on the clock (`12h, 2h, 4h, 6h, 8h, 10h` -> `B1..B6` and `A1..A6`). Center Blue `B1` locks four Red neighbors `A2, A2, A4, A1`, while your hands take the shortest turn (`Position 6 = 1L`, `Position 5 = 2L`):
 
 ![Understand the tile: Red Tile A, flipped Blue Mirror B, and 5-tile Propeller cluster](src/assets/slides/en/intro_01_understand_tile.png)
 
@@ -90,7 +90,7 @@ Print `1:1` tile templates at **100% / Actual Size** (never _Fit to page_) and v
 
 ![Simulated 809-tile 12 m colour mandala and pre-sorted crate concept](src/assets/custom_floor_goal_poster_en.png)
 
-Because this 13-sided shape is so new, practical tooling around it barely exists yet. Right now, large custom-motif floors — like slicing a hand-drawn `12 m` mandala or sun across `809` pre-sorted tiles — exist **only in our computer simulations**.
+Because this 13-sided shape is so new, practical tooling around it barely exists yet. Right now, large custom-motif floors (such as slicing a hand-drawn `12 m` mandala or sun across `809` pre-sorted tiles) exist **only in our computer simulations**.
 
 We are keeping all DIY mold plans **100% free and open-source** while gathering community resources for the next development cycle: physical winter & strength tests, durable molds, and pre-sorted motif crates.
 

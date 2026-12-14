@@ -147,6 +147,8 @@ export interface PortalCopy {
 		layingEyebrow: string;
 		layingTitle: string;
 		layingLead: string;
+		clockLoopSrc: string;
+		clockLoopCaption: string;
 		layingSteps: RuleStep[];
 		layingVideoSrc: string;
 		layingVideoLabel: string;
@@ -205,7 +207,7 @@ export interface PortalCopy {
 export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 	sl: {
 		lang: 'sl',
-		metaTitle: 'ein·stein · Samo ena ploščica — Brezplačni DIY kalupi, šablone 1:1 in priročnik 1..6 (do 1.202 ploščic)',
+		metaTitle: 'ein·stein · Samo ena ploščica: brezplačni DIY kalupi, šablone 1:1 in priročnik 1..6 (do 1.202 ploščic)',
 		metaDescription:
 			'Ena 13-strana ploščica pokrije poljubno velika tla brez ponavljanja vzorca. Brezplačne 1:1 šablone, 4 načini izdelave kalupa, 8 mm kocke in večobročni polagalni priročnik 1..6 za 58 do 1.202 ploščic (R = 7,65 m).',
 		canonicalUrl: 'https://einstein.smilepowered.org/',
@@ -233,7 +235,7 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 				'. Vsi načrti, 1:1 šablone in večobročni priročnik (vse do 1.202 ploščic / R = 7,65 m) so brezplačni.',
 			originLabel: 'Zakaj ime »einstein« in kdo je odkril obliko:',
 			originBeforeNames:
-				'Ime izhaja iz nemške besedne zveze »ein Stein« — dobesedno »en kamen« oziroma ena sama ploščica — in nima nobene povezave s fizikom Albertom Einsteinom. To 13-strano aperiodično obliko (»Hat«) so leta 2023 s pravilom nadomeščanja in združevanja sklopov odkrili ',
+				'Ime izhaja iz nemške besedne zveze »ein Stein«, ki dobesedno pomeni »en kamen« oziroma ena sama ploščica, in nima nobene povezave s fizikom Albertom Einsteinom. To 13-strano aperiodično obliko (»Hat«) so leta 2023 s pravilom nadomeščanja in združevanja sklopov odkrili ',
 			originNames: 'David Smith, Joseph Samuel Myers, Craig S. Kaplan in Chaim Goodman-Strauss',
 			originAfterNames: ' (»An aperiodic monotile«).',
 			ctaPrimary: 'Začni v 10 minutah ↓',
@@ -310,43 +312,43 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 					level: 'ok',
 					badge: 'DOKAZANO',
 					scaleTag: '19,2 cm · Šolska miza',
-					bold: 'Geometrija in ujemanje kod 1..6',
-					rest: '1 list A4, 8 mm kocke in zaprti stiki modro-rdečih propelerjev',
+					bold: 'Geometrija in ujemanje kod 1..6:',
+					rest: '1 list A4, 8 mm kocke in zaprti stiki modro-rdečih propelerjev.',
 				},
 				{
 					level: 'ok',
 					badge: 'DOKAZANO',
 					scaleTag: '31,5 cm · Polovična šablona',
-					bold: '1:1 A4 šablone in CNC/laserski SVG',
-					rest: 'preverjeno s kontrolnim merilom 100,0 mm in obratom A / zrcalna B',
+					bold: '1:1 A4 šablone in CNC/laserski SVG:',
+					rest: 'preverjeno s kontrolnim merilom 100,0 mm in obratom A / zrcalna B.',
 				},
 				{
 					level: 'mid',
 					badge: 'PREVERJENO NA MIZI',
 					scaleTag: '63,0 cm · Delavniški kalup',
-					bold: 'Vrvica, 2-luknjasta letev in rezi 30°/45°',
-					rest: '7 mer stenskih letev (25 × 15 mm) sestavi oba kalupa A in B',
+					bold: 'Vrvica, 2-luknjasta letev in rezi 30°/45°:',
+					rest: '7 mer stenskih letev (25 × 15 mm) sestavi oba kalupa A in B.',
 				},
 				{
 					level: 'wait',
 					badge: 'NAČRTOVAN TEST',
 					scaleTag: '63,0 cm · 1 zunanji odlitek',
-					bold: 'Zmrzal, dež in cikli tajanja čez zimo',
-					rest: 'še ni testirano — najprej odlij 1 ploščico in jo pusti zunaj čez zimo',
+					bold: 'Zmrzal, dež in cikli tajanja čez zimo:',
+					rest: 'še ni testirano. Najprej odlij 1 ploščico in jo pusti zunaj čez zimo.',
 				},
 				{
 					level: 'wait',
 					badge: 'NAČRTOVAN TEST',
 					scaleTag: '63,0 cm · Obremenitev',
-					bold: 'Upogibna trdnost ožine in povoznost',
-					rest: 'meritve nosilnosti z AR-mrežico in V-utori so v načrtu',
+					bold: 'Upogibna trdnost ožine in povoznost:',
+					rest: 'meritve nosilnosti z AR-mrežico in V-utori so v načrtu.',
 				},
 				{
 					level: 'wait',
 					badge: 'SAMO SIMULACIJA',
 					scaleTag: 'Ø 12–15,3 m · 809–1.202 kos',
-					bold: 'Velika poslikana tla z motivi po naročilu',
-					rest: 'računalniška simulacija cilja, še ne zgrajena fizična tla',
+					bold: 'Velika poslikana tla z motivi po naročilu:',
+					rest: 'računalniška simulacija cilja, še ne zgrajena fizična tla.',
 				},
 			],
 		},
@@ -529,25 +531,27 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 					body: 'Po 48 urah ploščico razkalupi, na hrbtni strani s kredo označi puščico lege 1 (A1 za rdečo A, B1 za modro B) in polagaj s 3,5 mm distančniki.',
 				},
 			],
-			layingEyebrow: 'STRUKTURNO UPRAVLJANJE ROTACIJ 1..6 · SREDIŠČE #1 + OBROČI 1–4 (58) VSE DO OBROČA 17 (1.202 PLOŠČIC = R 7,65 M)',
-			layingTitle: 'Štejemo lege 1..6 v desno po človeško, obračamo pa po najkrajši poti (1L / 2L).',
+			layingEyebrow: 'USMERJENOST PO URI (1..6) · SREDIŠČE #1 + OBROČI 1–4 (58) VSE DO OBROČA 17 (1.202 PLOŠČIC = R 7,65 M)',
+			layingTitle: 'Usmerjenost sredinske modre ploščice najlažje označujemo po smeri urinega kazalca.',
 			layingLead:
-				'Za zapis poljubno velikih tal (več kot 4 obroči!) 6 leg na uri štejemo od 1 do 6 v ENI SMERI urinega kazalca: 1 (12h · 0°), 2 (2h · +60°), 3 (4h · +120°), 4 (6h · +180°), 5 (8h · +240°), 6 (10h · +300°). Tako takoj opaziš, da središčna modra ploščica B1 zaklene rdeči propeler sosed A2, A2, A4 in A1 (ko se sklop zavrti za +1 klik, vsaka številka 1..6 napreduje za +1, po 6 pa sledi 1). Pri fizičnem zasuku v roki ali pogonu pa za lego 6 (+300°) preprosto obrneš 1L (-60° v levo), za lego 5 (+240°) pa 2L (-120°)!',
+				'Začetni položaj postavimo na 12. uro (0°), ker takrat puščica na ploščici kaže naravnost navzgor. Ker se vse stranice ploščice stikajo na 60-stopinjski mreži, celoten krog 360° razdelimo na šest enakih korakov po 60°. Na številčnici ure vsak korak za 60° pomeni premik za dve uri naprej: 12h (0°, lega 1), 2h (+60°, lega 2), 4h (+120°, lega 3), 6h (+180°, lega 4), 8h (+240°, lega 5) in 10h (+300°, lega 6). Enako številčnico uporabimo tudi za rdeče ploščice A (A1..A6). Pri samem polaganju v roki pa ploščice za lego 6 (+300°) ne vrtimo petkrat v desno, temveč jo obrnemo za en korak v levo (1L = -60°), za lego 5 (+240°) pa za dva koraka v levo (2L = -120°).',
+			clockLoopSrc: '/videos/clock_to_tile_sl.mp4',
+			clockLoopCaption: 'PREPROSTO PRAVILO URE: 12. URA JE ZAČETEK (0° NAVZGOR) · VSAKIH +60° POMENI +2 URI IN NASLEDNJO ŠTEVILKO 1..6',
 			layingSteps: [
 				{
-					num: '1..6',
-					title: 'Človeško štetje od 1 do 6 v desno: Rdeča A1..A6 in Modra B1..B6',
-					body: '1 = 12h (0° naravnost), 2 = 2h (+60°), 3 = 4h (+120°), 4 = 6h (+180°), 5 = 8h (+240° -> kratki zasuk 2L), 6 = 10h (+300° -> kratki zasuk 1L).',
+					num: '12h',
+					title: 'Zakaj začnemo pri 12. uri in zakaj korak za +60° pomeni +2 uri',
+					body: '12. ura (0°) je naravna pokončna lega šablone s puščico navzgor (B1 oziroma A1). Polni krog ima 360° in 12 ur, zato vsak 60-stopinjski zasuk pomeni natanko 2 uri v smeri urinega kazalca. Pri legah 5 (8h) in 6 (10h) v roki uporabimo hitro levo bližnjico 2L (-120°) oziroma 1L (-60°).',
 				},
 				{
 					num: 'B+4A',
-					title: 'Modro-rdeči propelerji sestavljajo večje sklope po pravilu nadomeščanja',
-					body: 'Ko se celoten propeler zavrti za +1 klik, vsaki številki 1..6 prišteješ +1 (6 -> 1). Zapis zaporedja črk A in B (A -> AB, B -> A) na pogled spominja na zapis zaporedja črk v verigi DNK: je 100 % določen, a se nikoli ne ponovi.',
+					title: 'Sredinska modra B zaklene štiri rdeče sosede A po istem urnem pravilu',
+					body: 'Sredinska modra ploščica B1 (12h) zaklene rdeči propeler sosed A2 (2h), A2 (2h), A4 (6h) in A1 (12h). Ko se celoten propeler zavrti za en korak (+60°), se vsaka številka 1..6 preprosto poveča za +1 (po 6 sledi spet 1). Zaporedje črk A in B (A -> AB, B -> A) na pogled spominja na zapis zaporedja črk v verigi DNK, saj je 100 % določeno in se nikoli ne ponovi.',
 				},
 				{
 					num: '1202',
 					title: '3-stranski A4 priročnik: 58 (3,4 m) -> 809 (12 m) -> 1.202 ploščic (R = 7,65 m)',
-					body: 'Stran 1 vsebuje barvno karto središča #1 + obročev 1–4 (58 kosov), strani 2 in 3 pa celoten seznam kod za središče #1 + obroče R01..R17 (1.202 kos, Ø 15,3 m, 183,6 m²).',
+					body: 'Stran 1 vsebuje barvno karto središča #1 in obročev 1–4 (58 kosov), strani 2 in 3 pa celoten seznam kod za središče #1 in obroče R01..R17 (1.202 kosov, premer 15,3 m, površina 183,6 m²).',
 				},
 			],
 			layingVideoSrc: '/videos/pattern_1to6_sl.mp4',
@@ -688,7 +692,7 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 			title: 'Kam želimo pripeljati projekt:',
 			mutedLine: 'predrazvrščeni zaboji z motivi in prava poslikana tla.',
 			contribLead:
-				'Naš praktični prispevek k odkritju iz leta 2023 so odprtokodni delavniški postopki za samograditelje: risanje z vrvico in zvezdo, 13-koračna pot s kotomerom, leseni kalup s koti 30°/45°, človeški večobročni polagalni sistem 1..6 (do 1.202 ploščic) ter okvir iz 8 mm kock.',
+				'Naš praktični prispevek k odkritju iz leta 2023 so odprtokodni delavniški postopki za samograditelje: risanje z vrvico in zvezdo, 13-koračna pot s kotomerom, leseni kalup s koti 30°/45°, večobročni polagalni sistem po številčnici ure 1..6 (do 1.202 ploščic) ter okvir iz 8 mm kock.',
 			honestLeadBefore: '809-delna poslikana tla na levi strani trenutno obstajajo ',
 			honestLeadStrong: 'izključno kot naša računalniška simulacija',
 			honestLeadAfter:
@@ -717,7 +721,7 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 
 	en: {
 		lang: 'en',
-		metaTitle: 'ein·stein · Only One Tile — Free DIY Molds, 1:1 Templates & 1..6 Multi-Ring Manual (1,202 Tiles)',
+		metaTitle: 'ein·stein · Only One Tile: Free DIY Molds, 1:1 Templates & 1..6 Multi-Ring Manual (1,202 Tiles)',
 		metaDescription:
 			'One 13-sided tile covers any floor without ever repeating its pattern. Free 1:1 templates, 4 DIY mold methods, 8 mm brick kits, and a 3-page 1..6 laying manual up to 1,202 tiles (R = 7.65 m).',
 		canonicalUrl: 'https://einstein.smilepowered.org/en/',
@@ -745,7 +749,7 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 				'. Every plan, 1:1 template, and the multi-ring 1..6 laying manual (out to 1,202 tiles / R = 7.65 m) is free.',
 			originLabel: 'Why "einstein" & who discovered the shape:',
 			originBeforeNames:
-				'The term comes from the German words "ein Stein" — literally "one stone" (a single tile shape) — and is not named after the physicist Albert Einstein. This 13-sided aperiodic monotile ("Hat") and its substitution-clustering mechanism were discovered in 2023 by ',
+				'The term comes from the German words "ein Stein", meaning literally "one stone" (a single tile shape), and has no connection to the physicist Albert Einstein. This 13-sided aperiodic monotile ("Hat") and its substitution-clustering mechanism were discovered in 2023 by ',
 			originNames: 'David Smith, Joseph Samuel Myers, Craig S. Kaplan, and Chaim Goodman-Strauss',
 			originAfterNames: ' ("An aperiodic monotile").',
 			ctaPrimary: 'Start in 10 minutes ↓',
@@ -822,43 +826,43 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 					level: 'ok',
 					badge: 'PROVEN',
 					scaleTag: '19.2 cm · Classroom desk',
-					bold: 'Geometry & 1..6 Propeller fit',
-					rest: 'single A4 sheet, 8 mm brick mold, and closed Red/Blue seams',
+					bold: 'Geometry & 1..6 Propeller fit:',
+					rest: 'single A4 sheet, 8 mm brick mold, and closed Red/Blue seams.',
 				},
 				{
 					level: 'ok',
 					badge: 'PROVEN',
 					scaleTag: '31.5 cm · Half-scale sheet',
-					bold: '1:1 printable A4 & CNC vector paths',
-					rest: 'verified against a 100.0 mm scale bar and A / Mirror B flip check',
+					bold: '1:1 printable A4 & CNC vector paths:',
+					rest: 'verified against a 100.0 mm scale bar and A / Mirror B flip check.',
 				},
 				{
 					level: 'mid',
 					badge: 'BENCH-VERIFIED',
 					scaleTag: '63.0 cm · Workshop mold',
-					bold: 'String, 2-hole ruler & 30°/45° wood cuts',
-					rest: '7 batten sizes (25 × 15 mm) build both Mold A and Mirror Mold B',
+					bold: 'String, 2-hole ruler & 30°/45° wood cuts:',
+					rest: '7 batten sizes (25 × 15 mm) build both Mold A and Mirror Mold B.',
 				},
 				{
 					level: 'wait',
 					badge: 'PLANNED CHECK',
 					scaleTag: '63.0 cm · 1 outdoor paver',
-					bold: 'Winter frost & freeze-thaw cycles',
-					rest: 'not tested yet — cast 1 tile and leave it outdoors through a winter first',
+					bold: 'Winter frost & freeze-thaw cycles:',
+					rest: 'not tested yet. Cast 1 tile and leave it outdoors through a winter first.',
 				},
 				{
 					level: 'wait',
 					badge: 'PLANNED CHECK',
 					scaleTag: '63.0 cm · Load test',
-					bold: 'Waist flexural strength & vehicle load',
-					rest: 'physical break tests with AR-glass mesh and V-grooves are planned',
+					bold: 'Waist flexural strength & vehicle load:',
+					rest: 'physical break tests with AR-glass mesh and V-grooves are planned.',
 				},
 				{
 					level: 'wait',
 					badge: 'SIMULATION ONLY',
 					scaleTag: 'Ø 12–15.3 m · 809–1,202 pcs',
-					bold: 'Large custom-artwork floors',
-					rest: 'software simulation of our R&D goal, not a built physical floor yet',
+					bold: 'Large custom-artwork floors:',
+					rest: 'software simulation of our R&D goal, not a built physical floor yet.',
 				},
 			],
 		},
@@ -1041,25 +1045,27 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 					body: 'Demold after 48 h, chalk the Position 1 (12h) arrow from the template (A1 on Red A, B1 on Blue Mirror B), and lay with 3.5 mm spacers.',
 				},
 			],
-			layingEyebrow: 'STRUCTURAL ROTATION SYSTEM 1..6 · CENTER #1 + RINGS 1–4 (58) UP TO RING 17 (1,202 TILES = R 7.65 M)',
-			layingTitle: 'Count positions 1..6 clockwise like humans; turn via the shortest path (1L / 2L).',
+			layingEyebrow: 'CLOCKWISE ORIENTATION (1..6) · CENTER #1 + RINGS 1–4 (58) UP TO RING 17 (1,202 TILES = R 7.65 M)',
+			layingTitle: 'The easiest way to mark the center blue tile orientation is clockwise around a watch face.',
 			layingLead:
-				'To scale beyond 4 rings without computer 0-indexing, we count the 6 clock orientations from 1 to 6 in ONE clockwise direction: 1 (12h · 0°), 2 (2h · +60°), 3 (4h · +120°), 4 (6h · +180°), 5 (8h · +240°), 6 (10h · +300°). That immediately reveals how Center Blue Mirror tile B1 locks a Red Propeller of neighbors A2, A2, A4, and A1 (rotate any Propeller +1 click and every number 1..6 simply steps +1, wrapping 6 -> 1). When rotating physically by hand or actuator, position 6 (+300°) simply turns 1L (-60° left) and position 5 (+240°) turns 2L (-120°)!',
+				'We set 12 o\'clock (0°) as our starting reference because the chalked arrow on the tile points straight up. Since every tile edge meets on a 60-degree grid, a full 360° circle divides cleanly into six equal 60° steps. On a watch face, each 60° step moves two hours clockwise: 12h (0°, Position 1), 2h (+60°, Position 2), 4h (+120°, Position 3), 6h (+180°, Position 4), 8h (+240°, Position 5), and 10h (+300°, Position 6). We use the exact same six clock codes for Red Tile A (A1..A6). When rotating a tile in your hands, you never need to turn five steps right to reach Position 6 (+300°); one quick turn to the left (1L = -60°) lands on the exact same pose, and two steps left (2L = -120°) reach Position 5 (+240°).',
+			clockLoopSrc: '/videos/clock_to_tile_en.mp4',
+			clockLoopCaption: 'WATCH-TO-TILE RULE: 12 O\'CLOCK IS THE TOP REFERENCE (0°) · EACH +60° STEP ADVANCES +2 HOURS TO THE NEXT POSE 1..6',
 			layingSteps: [
 				{
-					num: '1..6',
-					title: 'Human 1-to-6 clockwise codes: Red A1..A6 & Blue B1..B6',
-					body: '1 = 12h (0° upright), 2 = 2h (+60°), 3 = 4h (+120°), 4 = 6h (+180°), 5 = 8h (+240° -> physical shortcut 2L), 6 = 10h (+300° -> physical shortcut 1L).',
+					num: '12h',
+					title: 'Why 12 o\'clock is the start and why +60° equals +2 hours',
+					body: '12 o\'clock (0°) is the upright home position with the tile arrow pointing straight up (B1 or A1). A full circle has 360° and 12 hours, so every 60° turn moves exactly 2 hours clockwise. For Positions 5 (8h) and 6 (10h), your hands simply take the short left turn 2L (-120°) or 1L (-60°).',
 				},
 				{
 					num: 'B+4A',
-					title: 'Blue-Red Propellers group into super-clusters by a substitution rule',
-					body: 'Rotate an entire Propeller by +1 click and every position number 1..6 steps +1 (6 -> 1). Written out in A and B letter sequences (A -> AB, B -> A), this substitution pattern visually resembles how letter sequences appear in a DNA strand — 100% deterministic, yet never repeating.',
+					title: 'Center Blue B locks four Red A neighbors by the same clock rule',
+					body: 'Center Blue B1 (12h) locks four Red neighbors at A2 (2h), A2 (2h), A4 (6h), and A1 (12h). Rotate an entire Propeller by one 60° click and every number 1..6 increases by +1 (after 6 comes 1 again). Written as A and B letter sequences (A -> AB, B -> A), this substitution rule visually resembles letter sequences in a DNA strand because it is 100% deterministic yet never repeats.',
 				},
 				{
 					num: '1202',
 					title: '3-page A4 manual: 58 (3.4 m) -> 809 (12 m) -> 1,202 tiles (R = 7.65 m)',
-					body: 'Page 1 shows the 58-tile visual map (Center #1 + Rings 1–4); Pages 2 & 3 list all Center #1 + R01..R17 codes for 1,202 tiles (Ø 15.3 m, 183.6 m²).',
+					body: 'Page 1 shows the 58-tile visual map (Center #1 and Rings 1–4); Pages 2 and 3 list all Center #1 and R01..R17 codes for 1,202 tiles (15.3 m diameter, 183.6 m²).',
 				},
 			],
 			layingVideoSrc: '/videos/pattern_1to6_en.mp4',
@@ -1200,7 +1206,7 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 			title: 'Where we want to take this:',
 			mutedLine: 'pre-sorted motif crates & real custom floors.',
 			contribLead:
-				'Our practical contribution to the 2023 monotile discovery is open-source workshop tooling for DIY builders: the string-and-star layout, 13-step protractor walk, 30°/45° miter-saw mold box, human 1..6 multi-ring laying system (up to 1,202 tiles), and 8 mm top-clip brick frame.',
+				'Our practical contribution to the 2023 monotile discovery is open-source workshop tooling for DIY builders: the string-and-star layout, 13-step protractor walk, 30°/45° miter-saw mold box, clockwise 1..6 multi-ring laying system (up to 1,202 tiles), and 8 mm top-clip brick frame.',
 			honestLeadBefore: 'Right now, the 809-tile custom floors on the left exist ',
 			honestLeadStrong: 'only in our computer simulations',
 			honestLeadAfter:
