@@ -13,6 +13,8 @@ import brickShortPosterSl from '../assets/brick_mold_short_poster_sl.jpg';
 import brickShortPosterEn from '../assets/brick_mold_short_poster_en.jpg';
 import goalPosterSl from '../assets/custom_floor_goal_poster_sl.png';
 import goalPosterEn from '../assets/custom_floor_goal_poster_en.png';
+import clockPosterSl from '../assets/clock_to_tile_poster_sl.png';
+import clockPosterEn from '../assets/clock_to_tile_poster_en.png';
 
 // SL slides
 import slIntro01 from '../assets/slides/sl/intro_01_understand_tile.png';
@@ -67,6 +69,7 @@ const ASSETS = {
 		patternPoster: patternPosterSl,
 		brickShortPoster: brickShortPosterSl,
 		goalPoster: goalPosterSl,
+		clockPoster: clockPosterSl,
 		intro: slIntro01,
 		str: [slStr01, slStr02, slStr03, slStr04],
 		jig: [slJig01, slJig02, slJig03, slJig04, slJig05],
@@ -78,6 +81,7 @@ const ASSETS = {
 		patternPoster: patternPosterEn,
 		brickShortPoster: brickShortPosterEn,
 		goalPoster: goalPosterEn,
+		clockPoster: clockPosterEn,
 		intro: enIntro01,
 		str: [enStr01, enStr02, enStr03, enStr04],
 		jig: [enJig01, enJig02, enJig03, enJig04, enJig05],
@@ -197,7 +201,7 @@ const brickSlides = t.bricksSec.slides.map((s, idx) => ({ img: ASSETS.brk[idx], 
 								<span class={`badge ${p.level}`}>{p.badge}</span>
 								<div>
 									<span class="scale-chip">{p.scaleTag}</span>
-									<strong>{p.bold}</strong> — {p.rest}
+									<strong>{p.bold}</strong> {p.rest}
 								</div>
 							</div>
 						))
@@ -333,13 +337,29 @@ const brickSlides = t.bricksSec.slides.map((s, idx) => ({ img: ASSETS.brk[idx], 
 				}
 			</div>
 
-			<!-- 1..6 STRUCTURAL ROTATION SYSTEM (02:28 RED/BLUE VIDEO + 2-SLIDE CAROUSEL + 3-PAGE 1,202-TILE PDF) -->
+			<!-- 1..6 CLOCKWISE ORIENTATION SYSTEM (WATCH-TO-TILE LOOP + 02:28 VIDEO + 2-SLIDE CAROUSEL + 3-PAGE 1,202-TILE PDF) -->
 			<div id="laying" class="laying-box">
-				<p class="eyebrow" style="margin-top:0;">{t.pourSec.layingEyebrow}</p>
-				<h3 class="laying-title">{t.pourSec.layingTitle}</h3>
-				<p class="lead" style="font-size:1.02rem;max-width:960px;">{t.pourSec.layingLead}</p>
+				<div class="clock-intro-grid">
+					<div>
+						<p class="eyebrow" style="margin-top:0;">{t.pourSec.layingEyebrow}</p>
+						<h3 class="laying-title">{t.pourSec.layingTitle}</h3>
+						<p class="lead" style="font-size:1.01rem;margin-bottom:0;">{t.pourSec.layingLead}</p>
+					</div>
+					<figure class="clock-gif-card">
+						<video
+							src={t.pourSec.clockLoopSrc}
+							poster={ASSETS.clockPoster.src}
+							autoplay
+							loop
+							muted
+							playsinline
+							preload="metadata"
+						></video>
+						<figcaption>{t.pourSec.clockLoopCaption}</figcaption>
+					</figure>
+				</div>
 
-				<div class="grid-2" style="align-items:start;margin-top:18px;">
+				<div class="grid-2" style="align-items:start;margin-top:22px;">
 					<div>
 						<VideoPlayer
 							src={t.pourSec.layingVideoSrc}
@@ -708,6 +728,36 @@ const brickSlides = t.bricksSec.slides.map((s, idx) => ({ img: ASSETS.brk[idx], 
 		letter-spacing: -0.02em;
 		color: var(--ink-strong);
 	}
+	.clock-intro-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+		gap: 24px;
+		align-items: center;
+	}
+	.clock-gif-card {
+		margin: 0;
+		background: #081324;
+		border: 1.5px solid #24406e;
+		border-radius: 16px;
+		overflow: hidden;
+		box-shadow: 0 10px 26px rgba(8, 19, 36, 0.16);
+	}
+	.clock-gif-card video {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	.clock-gif-card figcaption {
+		padding: 9px 14px;
+		font-family: var(--font-mono);
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		color: #cbd9ee;
+		background: #0b182e;
+		border-top: 1px solid #1e355c;
+		line-height: 1.35;
+	}
 
 	.dl-strip-6 {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -772,7 +822,8 @@ const brickSlides = t.bricksSec.slides.map((s, idx) => ({ img: ASSETS.brk[idx], 
 
 	@media (max-width: 1040px) {
 		.method-grid,
-		.proof-grid {
+		.proof-grid,
+		.clock-intro-grid {
 			grid-template-columns: 1fr;
 		}
 		.dl-strip-6 {
