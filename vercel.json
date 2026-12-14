@@ -20,7 +20,11 @@
     { "source": "/lab/falsification-experiments", "destination": "/#proven", "statusCode": 301 },
     { "source": "/lab/falsification-experiments/", "destination": "/#proven", "statusCode": 301 },
     { "source": "/support/front-seat-roadmap", "destination": "/#goal", "statusCode": 301 },
-    { "source": "/support/front-seat-roadmap/", "destination": "/#goal", "statusCode": 301 }
+    { "source": "/support/front-seat-roadmap/", "destination": "/#goal", "statusCode": 301 },
+    { "source": "/templates/hat_17ring_1202tile_prirocnik_0do5_A4_sl.pdf", "destination": "/templates/hat_17ring_1202tile_prirocnik_1do6_A4_sl.pdf", "statusCode": 301 },
+    { "source": "/templates/hat_17ring_1202tile_manual_0to5_A4_en.pdf", "destination": "/templates/hat_17ring_1202tile_manual_1to6_A4_en.pdf", "statusCode": 301 },
+    { "source": "/videos/pattern_0to5_sl.mp4", "destination": "/videos/pattern_1to6_sl.mp4", "statusCode": 301 },
+    { "source": "/videos/pattern_0to5_en.mp4", "destination": "/videos/pattern_1to6_en.mp4", "statusCode": 301 }
   ],
   "headers": [
     {

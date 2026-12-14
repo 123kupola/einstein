@@ -58,6 +58,10 @@ export interface PortalCopy {
 		leadBeforeStrong: string;
 		leadStrong: string;
 		leadAfterStrong: string;
+		originLabel: string;
+		originBeforeNames: string;
+		originNames: string;
+		originAfterNames: string;
 		ctaPrimary: string;
 		videoSrc: string;
 		videoLabel: string;
@@ -177,10 +181,7 @@ export interface PortalCopy {
 		eyebrow: string;
 		title: string;
 		mutedLine: string;
-		attrLabel: string;
-		attrBeforeNames: string;
-		attrNames: string;
-		attrAfterNames: string;
+		contribLead: string;
 		honestLeadBefore: string;
 		honestLeadStrong: string;
 		honestLeadAfter: string;
@@ -206,7 +207,7 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 		lang: 'sl',
 		metaTitle: 'ein·stein · Samo ena ploščica — Brezplačni DIY kalupi, šablone 1:1 in priročnik 1..6 (do 1.202 ploščic)',
 		metaDescription:
-			'Ena 13-strana ploščica einstein (nem. ein Stein = en kamen) pokrije tla brez ponavljanja. Brezplačne 1:1 šablone, 4 načini izdelave kalupa, 8 mm kocke in večobročni polagalni priročnik 1..6 za 58 do 1.202 ploščic (R = 7,65 m).',
+			'Ena 13-strana ploščica pokrije poljubno velika tla brez ponavljanja vzorca. Brezplačne 1:1 šablone, 4 načini izdelave kalupa, 8 mm kocke in večobročni polagalni priročnik 1..6 za 58 do 1.202 ploščic (R = 7,65 m).',
 		canonicalUrl: 'https://einstein.smilepowered.org/',
 		ogImageUrl: 'https://einstein.smilepowered.org/og-image-sl.png',
 		brandSuffix: 'SAMO ENA PLOŠČICA',
@@ -222,7 +223,7 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 		langSwitchAria: 'Izbira jezika',
 
 		hero: {
-			eyebrow: 'NEMŠKO »EIN STEIN« = EN KAMEN (NE PO FIZIKU) · BREZPLAČNO IN PRIJAZNO ZA SAMOGRADITELJE',
+			eyebrow: 'NEMŠKO »EIN STEIN« = EN KAMEN · BREZPLAČNO IN PRIJAZNO ZA SAMOGRADITELJE',
 			titleLine1: 'Ena ploščica.',
 			titleEm: 'Tla, ki se nikoli ne ponovijo.',
 			leadBeforeStrong: 'Ena sama 13-strana oblika pokrije poljubno velika tla brez ponavljanja vzorca: ',
@@ -230,6 +231,11 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 				'približno 6 rdečih osnovnih ploščic A obrneš z licem navzgor, približno 1 od 7 pa je ista šablona, obrnjena zrcalno (modra B)',
 			leadAfterStrong:
 				'. Vsi načrti, 1:1 šablone in večobročni priročnik (vse do 1.202 ploščic / R = 7,65 m) so brezplačni.',
+			originLabel: 'Zakaj ime »einstein« in kdo je odkril obliko:',
+			originBeforeNames:
+				'Ime izhaja iz nemške besedne zveze »ein Stein« — dobesedno »en kamen« oziroma ena sama ploščica — in nima nobene povezave s fizikom Albertom Einsteinom. To 13-strano aperiodično obliko (»Hat«) so leta 2023 s pravilom nadomeščanja in združevanja sklopov odkrili ',
+			originNames: 'David Smith, Joseph Samuel Myers, Craig S. Kaplan in Chaim Goodman-Strauss',
+			originAfterNames: ' (»An aperiodic monotile«).',
 			ctaPrimary: 'Začni v 10 minutah ↓',
 			videoSrc: '/videos/mold_howto_sl.mp4',
 			videoLabel: 'IZDELAVA KALUPA · OD ZAČETKA DO KONCA',
@@ -535,8 +541,8 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 				},
 				{
 					num: 'B+4A',
-					title: 'Modro-rdeči propeler gradi večje sklope (kot DNK)',
-					body: 'Ko se celoten propeler zavrti za +1 klik, vsaki številki 1..6 prišteješ +1 (6 -> 1). Mali propelerji sestavljajo super-propelerje brez ponavljanja.',
+					title: 'Modro-rdeči propelerji sestavljajo večje sklope po pravilu nadomeščanja',
+					body: 'Ko se celoten propeler zavrti za +1 klik, vsaki številki 1..6 prišteješ +1 (6 -> 1). Zapis zaporedja črk A in B (A -> AB, B -> A) na pogled spominja na zapis zaporedja črk v verigi DNK: je 100 % določen, a se nikoli ne ponovi.',
 				},
 				{
 					num: '1202',
@@ -544,16 +550,16 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 					body: 'Stran 1 vsebuje barvno karto središča #1 + obročev 1–4 (58 kosov), strani 2 in 3 pa celoten seznam kod za središče #1 + obroče R01..R17 (1.202 kos, Ø 15,3 m, 183,6 m²).',
 				},
 			],
-			layingVideoSrc: '/videos/pattern_0to5_sl.mp4',
+			layingVideoSrc: '/videos/pattern_1to6_sl.mp4',
 			layingVideoLabel: '03:00 RAZLAGA · ZAKAJ ŠTEJEMO LEGE 1..6 V DESNO IN KAKO RASTEJO OBROČI DO 15,3 M',
 			layingVideoChapters: [
 				{ t: 0, label: '1 · Rdeča A, Modra B in 1..6' },
 				{ t: 36, label: '2 · 1..6 proti bližnjici 1L/2L' },
-				{ t: 70, label: '3 · Tesarski DNK recept' },
+				{ t: 70, label: '3 · Pravilo nadomeščanja (A -> AB)' },
 				{ t: 106, label: '4 · Modro-rdeči propeler' },
 				{ t: 144, label: '5 · Rast do 1.202 ploščic' },
 			],
-			layingPdfHref: '/templates/hat_17ring_1202tile_prirocnik_0do5_A4_sl.pdf',
+			layingPdfHref: '/templates/hat_17ring_1202tile_prirocnik_1do6_A4_sl.pdf',
 			layingPdfBtn: 'Prenesi 3-stranski A4 priročnik 1..6 (58 do 1.202 ploščic · PDF) ↓',
 			layingCarouselLabel: 'KARTE ORIENTACIJ 1..6 · SREDIŠČE #1 + OBROČI 1–4 (58) DO OBROČA 17 (1.202 PLOŠČIC)',
 			layingSlides: [
@@ -589,7 +595,7 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 			],
 			templates: [
 				{
-					href: '/templates/hat_17ring_1202tile_prirocnik_0do5_A4_sl.pdf',
+					href: '/templates/hat_17ring_1202tile_prirocnik_1do6_A4_sl.pdf',
 					title: 'Priročnik 1..6 (1.202)',
 					sub: '3 strani A4 · 58 do 1.202 kos (R 7,65 m)',
 					format: 'PDF',
@@ -681,11 +687,8 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 			eyebrow: 'NAŠ DOLGOROČNI CILJ · DANES RAČUNALNIŠKA SIMULACIJA',
 			title: 'Kam želimo pripeljati projekt:',
 			mutedLine: 'predrazvrščeni zaboji z motivi in prava poslikana tla.',
-			attrLabel: 'Avtorstvo oblike:',
-			attrBeforeNames: ' 13-strani aperidični monotile einstein (»Hat«) so leta 2023 odkrili ',
-			attrNames: 'David Smith, Joseph Samuel Myers, Craig S. Kaplan in Chaim Goodman-Strauss',
-			attrAfterNames:
-				' (»An aperiodic monotile«). Naš prispevek so odprtokodni delavniški postopki: risanje z vrvico in zvezdo, 13-koračna pot s kotomerom, leseni kalup s koti 30°/45°, enotni večobročni polagalni sistem 1..6 (do 1.202 ploščic) ter okvir iz 8 mm kock.',
+			contribLead:
+				'Naš praktični prispevek k odkritju iz leta 2023 so odprtokodni delavniški postopki za samograditelje: risanje z vrvico in zvezdo, 13-koračna pot s kotomerom, leseni kalup s koti 30°/45°, človeški večobročni polagalni sistem 1..6 (do 1.202 ploščic) ter okvir iz 8 mm kock.',
 			honestLeadBefore: '809-delna poslikana tla na levi strani trenutno obstajajo ',
 			honestLeadStrong: 'izključno kot naša računalniška simulacija',
 			honestLeadAfter:
@@ -716,7 +719,7 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 		lang: 'en',
 		metaTitle: 'ein·stein · Only One Tile — Free DIY Molds, 1:1 Templates & 1..6 Multi-Ring Manual (1,202 Tiles)',
 		metaDescription:
-			'One 13-sided einstein tile (German ein Stein = one stone) covers any floor without repeating. Free 1:1 templates, 4 DIY mold methods, 8 mm brick kits, and a 3-page 1..6 laying manual up to 1,202 tiles (R = 7.65 m).',
+			'One 13-sided tile covers any floor without ever repeating its pattern. Free 1:1 templates, 4 DIY mold methods, 8 mm brick kits, and a 3-page 1..6 laying manual up to 1,202 tiles (R = 7.65 m).',
 		canonicalUrl: 'https://einstein.smilepowered.org/en/',
 		ogImageUrl: 'https://einstein.smilepowered.org/og-image-en.png',
 		brandSuffix: 'ONLY 1 TILE',
@@ -732,7 +735,7 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 		langSwitchAria: 'Language selector',
 
 		hero: {
-			eyebrow: 'GERMAN "EIN STEIN" = ONE STONE (NOT THE PHYSICIST) · FREE & DIY FRIENDLY',
+			eyebrow: 'GERMAN "EIN STEIN" = ONE STONE · FREE & DIY FRIENDLY',
 			titleLine1: 'One tile.',
 			titleEm: 'A floor that never repeats.',
 			leadBeforeStrong: 'One 13-sided shape covers a floor of any size without ever repeating its pattern: ',
@@ -740,6 +743,11 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 				'roughly 6 Red standard A tiles laid face-up, plus 1 in 7 using the exact same cutout flipped over (Blue Mirror B)',
 			leadAfterStrong:
 				'. Every plan, 1:1 template, and the multi-ring 1..6 laying manual (out to 1,202 tiles / R = 7.65 m) is free.',
+			originLabel: 'Why "einstein" & who discovered the shape:',
+			originBeforeNames:
+				'The term comes from the German words "ein Stein" — literally "one stone" (a single tile shape) — and is not named after the physicist Albert Einstein. This 13-sided aperiodic monotile ("Hat") and its substitution-clustering mechanism were discovered in 2023 by ',
+			originNames: 'David Smith, Joseph Samuel Myers, Craig S. Kaplan, and Chaim Goodman-Strauss',
+			originAfterNames: ' ("An aperiodic monotile").',
 			ctaPrimary: 'Start in 10 minutes ↓',
 			videoSrc: '/videos/mold_howto_en.mp4',
 			videoLabel: 'MOLD BUILD · START TO FINISH',
@@ -1045,8 +1053,8 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 				},
 				{
 					num: 'B+4A',
-					title: 'Blue-Red Propellers nest like DNA without repeating',
-					body: 'Rotate an entire Propeller by +1 click and every position number 1..6 steps +1 (6 -> 1). Small Propellers group into super-clusters indefinitely.',
+					title: 'Blue-Red Propellers group into super-clusters by a substitution rule',
+					body: 'Rotate an entire Propeller by +1 click and every position number 1..6 steps +1 (6 -> 1). Written out in A and B letter sequences (A -> AB, B -> A), this substitution pattern visually resembles how letter sequences appear in a DNA strand — 100% deterministic, yet never repeating.',
 				},
 				{
 					num: '1202',
@@ -1054,16 +1062,16 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 					body: 'Page 1 shows the 58-tile visual map (Center #1 + Rings 1–4); Pages 2 & 3 list all Center #1 + R01..R17 codes for 1,202 tiles (Ø 15.3 m, 183.6 m²).',
 				},
 			],
-			layingVideoSrc: '/videos/pattern_0to5_en.mp4',
+			layingVideoSrc: '/videos/pattern_1to6_en.mp4',
 			layingVideoLabel: '03:00 EXPLAINER · WHY WE COUNT POSITIONS 1..6 CLOCKWISE & HOW RINGS GROW TO 15.3 M',
 			layingVideoChapters: [
 				{ t: 0, label: '1 · Red A, Blue B & 1..6' },
 				{ t: 36, label: '2 · 1..6 vs 1L/2L shortcut' },
-				{ t: 70, label: '3 · Carpenter DNA recipe' },
+				{ t: 70, label: '3 · Substitution rule (A -> AB)' },
 				{ t: 106, label: '4 · Blue-Red Propeller' },
 				{ t: 144, label: '5 · Scaling to 1,202 tiles' },
 			],
-			layingPdfHref: '/templates/hat_17ring_1202tile_manual_0to5_A4_en.pdf',
+			layingPdfHref: '/templates/hat_17ring_1202tile_manual_1to6_A4_en.pdf',
 			layingPdfBtn: 'Download 3-Page 1..6 Laying Manual (58 to 1,202 Tiles · PDF) ↓',
 			layingCarouselLabel: '1..6 ORIENTATION MAPS · CENTER #1 + RINGS 1–4 (58) TO RING 17 (1,202 TILES)',
 			layingSlides: [
@@ -1099,7 +1107,7 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 			],
 			templates: [
 				{
-					href: '/templates/hat_17ring_1202tile_manual_0to5_A4_en.pdf',
+					href: '/templates/hat_17ring_1202tile_manual_1to6_A4_en.pdf',
 					title: '1..6 Manual (1,202)',
 					sub: '3-page A4 · 58 to 1,202 pcs (R 7.65 m)',
 					format: 'PDF',
@@ -1191,11 +1199,8 @@ export const PORTAL_COPY: Record<Locale, PortalCopy> = {
 			eyebrow: 'OUR LONG-TERM GOAL · COMPUTER SIMULATION TODAY',
 			title: 'Where we want to take this:',
 			mutedLine: 'pre-sorted motif crates & real custom floors.',
-			attrLabel: 'Shape attribution:',
-			attrBeforeNames: ' The 13-sided aperiodic einstein ("Hat") monotile was discovered in 2023 by ',
-			attrNames: 'David Smith, Joseph Samuel Myers, Craig S. Kaplan, and Chaim Goodman-Strauss',
-			attrAfterNames:
-				' ("An aperiodic monotile"). Our contribution here is the open-source workshop tooling: string-and-star layout, 13-step protractor walk, 30°/45° miter-saw mold box, human 1..6 multi-ring rotation system (up to 1,202 tiles), and 8 mm top-clip brick frame.',
+			contribLead:
+				'Our practical contribution to the 2023 monotile discovery is open-source workshop tooling for DIY builders: the string-and-star layout, 13-step protractor walk, 30°/45° miter-saw mold box, human 1..6 multi-ring laying system (up to 1,202 tiles), and 8 mm top-clip brick frame.',
 			honestLeadBefore: 'Right now, the 809-tile custom floors on the left exist ',
 			honestLeadStrong: 'only in our computer simulations',
 			honestLeadAfter:

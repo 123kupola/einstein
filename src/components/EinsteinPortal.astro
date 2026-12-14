@@ -7,8 +7,8 @@ import { PORTAL_COPY, type Locale } from '../i18n/content';
 
 import moldPosterSl from '../assets/mold_howto_poster_sl.jpg';
 import moldPosterEn from '../assets/mold_howto_poster_en.jpg';
-import patternPosterSl from '../assets/pattern_0to5_poster_sl.png';
-import patternPosterEn from '../assets/pattern_0to5_poster_en.png';
+import patternPosterSl from '../assets/pattern_1to6_poster_sl.png';
+import patternPosterEn from '../assets/pattern_1to6_poster_en.png';
 import brickShortPosterSl from '../assets/brick_mold_short_poster_sl.jpg';
 import brickShortPosterEn from '../assets/brick_mold_short_poster_en.jpg';
 import goalPosterSl from '../assets/custom_floor_goal_poster_sl.png';
@@ -103,6 +103,9 @@ const brickSlides = t.bricksSec.slides.map((s, idx) => ({ img: ASSETS.brk[idx], 
 					<h1 class="hero-title">{t.hero.titleLine1}<br /><em>{t.hero.titleEm}</em></h1>
 					<p class="lead">
 						{t.hero.leadBeforeStrong}<strong>{t.hero.leadStrong}</strong>{t.hero.leadAfterStrong}
+					</p>
+					<p class="hero-origin">
+						<strong>{t.hero.originLabel}</strong> {t.hero.originBeforeNames}<strong>{t.hero.originNames}</strong>{t.hero.originAfterNames}
 					</p>
 					<div class="hero-cta-row">
 						<a class="btn btn-primary" href="#methods">{t.hero.ctaPrimary}</a>
@@ -454,7 +457,7 @@ const brickSlides = t.bricksSec.slides.map((s, idx) => ({ img: ASSETS.brk[idx], 
 					{t.goalSec.title}<span class="muted-line">{t.goalSec.mutedLine}</span>
 				</h2>
 				<p class="lead">
-					<strong>{t.goalSec.attrLabel}</strong>{t.goalSec.attrBeforeNames}<strong>{t.goalSec.attrNames}</strong>{t.goalSec.attrAfterNames}
+					{t.goalSec.contribLead}
 				</p>
 				<p class="lead">
 					{t.goalSec.honestLeadBefore}<strong>{t.goalSec.honestLeadStrong}</strong>{t.goalSec.honestLeadAfter}
@@ -486,6 +489,19 @@ const brickSlides = t.bricksSec.slides.map((s, idx) => ({ img: ASSETS.brk[idx], 
 </ColibriLayout>
 
 <style>
+	.hero-origin {
+		margin: 14px 0 0 0;
+		padding: 12px 15px;
+		border-radius: 12px;
+		background: rgba(255, 255, 255, 0.045);
+		border: 1px solid rgba(91, 156, 255, 0.28);
+		font-size: 0.94rem;
+		line-height: 1.5;
+		color: #cbd9ec;
+	}
+	.hero-origin strong {
+		color: #ffffff;
+	}
 	.start-box {
 		background: #ffffff;
 		border: 1.5px solid var(--card-border);
