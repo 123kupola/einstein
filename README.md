@@ -8,11 +8,11 @@
 
 ---
 
-## What Is an _Einstein_ ("One Stone") Tile?
+## What Is an _Einstein_ Tile?
 
-The name comes from the German phrase _**ein Stein**_ — literally **"one stone"** (_samo ena ploščica_), not the physicist.
+The term comes from the German words _**ein Stein**_ — literally **"one stone"** (_samo ena ploščica_) — and has no connection to the physicist Albert Einstein.
 
-For centuries, anyone tiling a floor with **a single tile shape** had to accept a repeating grid — squares, bricks, or hexagons marching in predictable rows. In 2023, David Smith, Joseph Samuel Myers, Craig S. Kaplan, and Chaim Goodman-Strauss discovered a simple **13-sided shape** (built from eight joined kites on a `60°` grid) that interlocks across an infinite floor **without ever repeating its pattern**.
+For centuries, anyone tiling a floor with **a single tile shape** had to accept a repeating grid — squares, bricks, or hexagons marching in predictable rows. In 2023, **David Smith, Joseph Samuel Myers, Craig S. Kaplan, and Chaim Goodman-Strauss** (_"An aperiodic monotile"_) discovered a simple **13-sided shape** (the "Hat", built from eight joined kites on a `60°` grid) whose substitution-clustering rule interlocks across an infinite floor **without ever repeating its pattern**.
 
 Even better for real-world builders: you only need **one shape**. Roughly **6 out of 7 tiles (`~85.7%`)** are laid face-up (`Tile A`), and **1 out of 7 (`~14.3%`)** is the exact same outline flipped over (`Mirror Tile B`).
 
@@ -76,8 +76,8 @@ Print `1:1` tile templates at **100% / Actual Size** (never _Fit to page_) and v
 
 | Scale / Guide                                       | File                                                                                                               | Use Case                                                                               |
 | :-------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------- |
-| **Multi-Ring `1..6` Manual (`SL`, `58–1,202` pcs)** | [`hat_17ring_1202tile_prirocnik_0do5_A4_sl.pdf`](public/templates/hat_17ring_1202tile_prirocnik_0do5_A4_sl.pdf)    | 3-page A4 Red/Blue `1..6` map (`58` pcs) + Center `#1` & `R01..R17` (`1,202` pcs, `7,65m`) |
-| **Multi-Ring `1..6` Manual (`EN`, `58–1,202` pcs)** | [`hat_17ring_1202tile_manual_0to5_A4_en.pdf`](public/templates/hat_17ring_1202tile_manual_0to5_A4_en.pdf)          | 3-page A4 Red/Blue `1..6` map (`58` pcs) + Center `#1` & `R01..R17` (`1,202` pcs, `7.65m`) |
+| **Multi-Ring `1..6` Manual (`SL`, `58–1,202` pcs)** | [`hat_17ring_1202tile_prirocnik_1do6_A4_sl.pdf`](public/templates/hat_17ring_1202tile_prirocnik_1do6_A4_sl.pdf)    | 3-page A4 Red/Blue `1..6` map (`58` pcs) + Center `#1` & `R01..R17` (`1,202` pcs, `7,65m`) |
+| **Multi-Ring `1..6` Manual (`EN`, `58–1,202` pcs)** | [`hat_17ring_1202tile_manual_1to6_A4_en.pdf`](public/templates/hat_17ring_1202tile_manual_1to6_A4_en.pdf)          | 3-page A4 Red/Blue `1..6` map (`58` pcs) + Center `#1` & `R01..R17` (`1,202` pcs, `7.65m`) |
 | **`63.0 cm` Patio (`Red Tile A`)**                  | [`hat_63cm_tile_A_1to1_A4_tiled.pdf`](public/templates/hat_63cm_tile_A_1to1_A4_tiled.pdf)                          | Full-size paver mold (`~85.7%` of floor, `Pos 1 / A1` arrow, 9 A4 sheets)              |
 | **`63.0 cm` Patio (`Blue Mirror B`)**               | [`hat_63cm_tile_B_mirror_1to1_A4_tiled.pdf`](public/templates/hat_63cm_tile_B_mirror_1to1_A4_tiled.pdf)            | Flipped companion mold (`~14.3%` of floor, `Pos 1 / B1` arrow, 9 A4 sheets)            |
 | **`31.5 cm` Half-Scale (`A + B`)**                  | [`hat_315mm_halfscale_AB_1to1_A4.pdf`](public/templates/hat_315mm_halfscale_AB_1to1_A4.pdf)                        | Fastest 10-minute benchtop paper test & garden stepping stones                         |
